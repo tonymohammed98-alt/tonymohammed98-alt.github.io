@@ -15,6 +15,11 @@ if [ ! -f .env ]; then
   chmod 600 .env
 fi
 . ./.env
+# Oracle Cloud Ubuntu images block ports with iptables: open 3000 for the dashboard
+if command -v iptables >/dev/null && ! iptables -C INPUT -p tcp --dport 3000 -j ACCEPT 2>/dev/null; then
+  iptables -I INPUT 6 -p tcp --dport 3000 -j ACCEPT || iptables -I INPUT -p tcp --dport 3000 -j ACCEPT
+  command -v netfilter-persistent >/dev/null && netfilter-persistent save || true
+fi
 docker rm -f waha 2>/dev/null || true
 docker run -d --name waha --restart unless-stopped -p 3000:3000 \
   -v /opt/mtbokra/sessions:/app/.sessions \
