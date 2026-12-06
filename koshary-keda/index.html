@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كشري كده | KOSHARY KEDA</title>
+<meta name="description" content="كشري كده - مطعم كشري في ١ شارع محمد فراج، اللبيني، شارع فيصل. الكشري زي ما بتحبه… كده! طبق سخن، صلصة ودقة على مزاجك، وطواجن وحلو.">
+<meta property="og:title" content="كشري كده | KOSHARY KEDA">
+<meta property="og:description" content="الكشري زي ما بتحبه… كده! طبق سخن، صلصة ودقة على مزاجك، وطواجن وحلو.">
+<meta property="og:image" content="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T_3cvFoWqGIcfECWO5NBzxfPNhmOjqhL8wQGpmv2Xl6CTRYfl7GScSFBm0fITaXcdWipBkziF0miondb2oVJdzQal-HNlQ-vUKI0HFHG7ADe7H6H4M0T19cXO2spCoWBOnu4zkMSDwaVXA=w1600">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf2;--ink:#2a1208;--card:#ffffff;--acc:#d7261e;--acc2:#f5b400;--dark:#2a1208;--soft:#fff0d6;--on:#ffffff;--line:#f4dfbf}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+.disp{font-family:'Lalezar','Cairo',sans-serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.ribbon{background:linear-gradient(90deg,var(--acc),var(--acc2));color:var(--on);text-align:center;font-size:13.5px;font-weight:700;padding:7px 12px}
+.ribbon a{font-weight:800;text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark) 95%,transparent);backdrop-filter:blur(8px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand .mini{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}
+.brand .mini{display:grid;place-items:center;background:var(--acc);color:var(--on);font-weight:800;font-size:20px}
+.brand b{font-size:22px;color:var(--acc2)}
+.links{display:flex;gap:22px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;color:var(--acc2)}
+.order{background:var(--acc);color:var(--on);text-decoration:none;font-weight:800;padding:9px 18px;border-radius:999px;font-size:14px;white-space:nowrap}
+@media(max-width:760px){.links{display:none}}
+
+.hero{position:relative;min-height:min(88vh,720px);display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--dark)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--dark) 96%,transparent) 8%,color-mix(in srgb,var(--dark) 55%,transparent) 50%,rgba(0,0,0,.12))}
+.hero .wrap{position:relative;z-index:2;padding-bottom:64px;padding-top:140px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end}
+.logo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid var(--acc);box-shadow:0 18px 40px rgba(0,0,0,.45);background:#fff;animation:spinIn 1.2s cubic-bezier(.2,.8,.2,1) both,float 5s ease-in-out 1.2s infinite}
+.logo.mono{display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--on);font-size:72px;font-weight:800}
+@keyframes spinIn{from{transform:rotate(-200deg) scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero h1{font-size:clamp(44px,8vw,90px);line-height:1.05;color:var(--acc2);text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.hero .en{font-weight:800;letter-spacing:.5px;font-size:15px;opacity:.85;margin:8px 0 12px}
+.hero p{font-size:19px;max-width:580px;opacity:.95}
+.hero h1,.hero .en,.hero p,.hero .cta{animation:up .9s ease both}
+.hero .en{animation-delay:.15s}.hero p{animation-delay:.3s}.hero .cta{animation-delay:.45s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.spark{position:absolute;z-index:1;border-radius:50%;background:var(--acc2);opacity:.5;animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.6}to{transform:translateY(-110vh) scale(1.2);opacity:0}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:16px;min-height:48px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn.o{background:var(--acc);color:var(--on)}
+.btn.g{border:2px solid rgba(255,255,255,.8);color:#fff}
+.btn.w{background:#25d366;color:#fff}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}.logo{width:110px;height:110px}.logo.mono{font-size:54px}.cta{justify-content:center}}
+
+.strip{background:var(--acc);color:var(--on);font-weight:800;overflow:hidden;white-space:nowrap}
+.strip .track{display:inline-flex;gap:48px;padding-block:16px;animation:slide 28s linear infinite}
+@keyframes slide{to{transform:translateX(50%)}}
+
+section{padding:76px 0}
+.h2{font-size:clamp(34px,5vw,52px);line-height:1.15}
+.h2 span{color:var(--acc)}
+.lead{opacity:.75;margin:8px 0 34px;font-size:17px}
+
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
+.about .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about .pics img{border-radius:22px;aspect-ratio:3/4;object-fit:cover;box-shadow:0 14px 30px rgba(0,0,0,.18);transition:transform .5s}
+.about .pics img:nth-child(2){margin-top:44px}
+.about .pics img:hover{transform:rotate(-2deg) scale(1.04)}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+
+.menuSec{background:var(--soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:2px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:7px 18px;font:700 15px 'Cairo';cursor:pointer;min-height:44px}
+.tab.on{background:var(--ink);color:var(--bg)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
+.item h3{font-size:17px}.item small{opacity:.6;font-size:13.5px}
+.price{background:var(--soft);color:var(--ink);border-radius:10px;padding:4px 10px;font-weight:800;white-space:nowrap}
+.note{font-size:13px;opacity:.6;margin-top:14px}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:18px;cursor:zoom-in;transition:transform .4s,filter .4s}
+.gal img:hover{transform:scale(1.03);filter:saturate(1.2)}
+.gal img:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px}}
+.lb{position:fixed;inset:0;background:rgba(10,8,6,.92);display:none;place-items:center;z-index:50;padding:20px}
+.lb.on{display:grid}.lb img{max-height:88vh;border-radius:14px}
+
+.svc{background:var(--dark);color:#fff;border-radius:32px;padding:44px 30px;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--acc);opacity:.16;top:-130px;left:-110px;animation:float 7s ease-in-out infinite}
+.svc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:24px;position:relative}
+.svc .box{background:rgba(255,255,255,.07);border:1px solid color-mix(in srgb,var(--acc2) 40%,transparent);border-radius:18px;padding:20px;transition:transform .3s,background .3s}
+.svc .box:hover{transform:translateY(-6px);background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.svc .box b{display:block;color:var(--acc2);font-size:18px}
+.svc .box span{font-size:14px;opacity:.8}
+
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--soft);border-radius:26px;padding:28px}
+.card p{margin:8px 0;display:flex;gap:10px}
+.card p b{min-width:96px}
+.shop{border-radius:26px;overflow:hidden;position:relative;min-height:300px}
+.shop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.visit{grid-template-columns:1fr}}
+
+.custom{border:3px dashed var(--acc);border-radius:30px;padding:36px 28px;text-align:center;background:var(--card)}
+.custom ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 6px}
+.custom li{background:var(--soft);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14.5px}
+
+footer{background:var(--dark);color:#fff;text-align:center;padding:30px 20px;font-size:14px;opacity:.97}
+footer b{color:var(--acc2)}
+.wa{position:fixed;bottom:18px;left:18px;z-index:30;background:#25d366;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+</style>
+</head>
+<body>
+<div class="ribbon">نموذج تجريبي مقدَّم من <b>MT Bokra</b> — أي تعديل في الصور أو الألوان أو الأسعار أو الأقسام بنعمله حسب طلبكم · <a href="#custom">اعرف أكتر</a></div>
+
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><span class="mini">ك</span><b class="disp">كشري كده</b></a>
+  <nav class="links"><a href="#about">عننا</a><a href="#menu">الأسعار</a><a href="#gallery">صور</a><a href="#visit">العنوان</a></nav>
+  <a class="order" href="https://wa.me/201201799994" target="_blank">احجز / اطلب</a>
+</div></header>
+
+<div class="hero" id="top">
+  <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T_3cvFoWqGIcfECWO5NBzxfPNhmOjqhL8wQGpmv2Xl6CTRYfl7GScSFBm0fITaXcdWipBkziF0miondb2oVJdzQal-HNlQ-vUKI0HFHG7ADe7H6H4M0T19cXO2spCoWBOnu4zkMSDwaVXA=w1600" alt="كشري كده">
+  <div class="wrap">
+    <div class="logo mono">ك</div>
+    <div>
+      <h1 class="disp">كشري كده</h1>
+      <div class="en">KOSHARY KEDA</div>
+      <p>الكشري زي ما بتحبه… كده! طبق سخن، صلصة ودقة على مزاجك، وطواجن وحلو.</p>
+      <div class="cta">
+        <a class="btn o" href="#menu">شوف الأسعار</a>
+        <a class="btn w" href="https://wa.me/201201799994" target="_blank">كلمنا على واتساب</a>
+        <a class="btn g" href="#visit">إزاي توصلنا</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><div class="track" id="track"><span>🍝 كشري طازة</span><span>🔥 طواجن بالفرن</span><span>🛵 دليفري</span><span>📍 شارع فيصل</span><span>⭐ أكتر من ١٠٠٠ تقييم</span></div></div>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <h2 class="h2 disp">طبق <span>يفرّح</span></h2>
+    <p class="lead">كشري طازة كل يوم، مكرونة بالكبدة، طواجن بالفرن، ومكان نضيف ومكيّف تقعد فيه انت والعيلة.</p>
+    <div class="cta"><a class="btn o" href="#menu">الأسعار</a><a class="btn w" href="https://wa.me/201201799994" target="_blank">واتساب</a></div>
+  </div>
+  <div class="pics"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QOeula-JDsfw8qTF4qdvQejO9NBoCpF_gd24n7LGAlCR2OyEySsDL-FlxLJpDhJIdIDLnGLu1fGJzuaW9ywD_sPe8eU1kjtwIbPV0amofUnYr06tAQAIe8-bDtn2FqhnqG6lkx4yXmx1PK=w800" alt="كشري كده" loading="lazy"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QoH4MTHcQS09AN5-jLrtcQ_kP0e414zZteLruHkqyKkPgF-6j07BuJ_3xjadZvHf7O0wRE8GMipArAUiaAXBKWV4CUH5bupLm9r_rNnfZ8kjYVRlIPLh_EzzBNpXHPlQW5dALRrX9l2W3t=w800" alt="كشري كده" loading="lazy"></div>
+</div></section>
+
+<section id="menu" class="menuSec"><div class="wrap">
+  <h2 class="h2 disp">الخدمات <span>والأسعار</span></h2>
+  <p class="lead">اختار القسم، ودوس على أي حاجة تطلبها على واتساب على طول</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu" id="menuList"></div>
+  <p class="note">* الأسعار للعرض فقط — بتتحدث بالأسعار الحقيقية للمكان.</p>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2 class="h2 disp">من <span>عندنا</span></h2>
+  <p class="lead">اضغط على أي صورة تكبرها</p>
+  <div class="gal" id="gal"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T_3cvFoWqGIcfECWO5NBzxfPNhmOjqhL8wQGpmv2Xl6CTRYfl7GScSFBm0fITaXcdWipBkziF0miondb2oVJdzQal-HNlQ-vUKI0HFHG7ADe7H6H4M0T19cXO2spCoWBOnu4zkMSDwaVXA=w900" alt="كشري كده" loading="lazy"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QOeula-JDsfw8qTF4qdvQejO9NBoCpF_gd24n7LGAlCR2OyEySsDL-FlxLJpDhJIdIDLnGLu1fGJzuaW9ywD_sPe8eU1kjtwIbPV0amofUnYr06tAQAIe8-bDtn2FqhnqG6lkx4yXmx1PK=w600" alt="كشري كده" loading="lazy"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QoH4MTHcQS09AN5-jLrtcQ_kP0e414zZteLruHkqyKkPgF-6j07BuJ_3xjadZvHf7O0wRE8GMipArAUiaAXBKWV4CUH5bupLm9r_rNnfZ8kjYVRlIPLh_EzzBNpXHPlQW5dALRrX9l2W3t=w600" alt="كشري كده" loading="lazy"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SPAidyH09SkQeVEtt3c8zmADY38vmeV4TdXZjydCr62NG4uSLg-ZCTHYLqIJbyROukJ6GL4U27ODu3SHV-FcQUqHMOD73qAMesC2hP7t08ww6wRQDjDvW8BvqfEtxcyvMurIbXJv9XTR8U=w600" alt="كشري كده" loading="lazy"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TI0Cs-1SY_eC7Ry8bchtnGbKSpr4pLOlKnFP-eJ3LJAK6cQixgYZP3oayFma67XiQt9X0qFAdiO4b9BTU2MGo3nb9J_wKvafHBqdJukXu5gINM5qgJH7wg02ZWh9dszeKSU9PfZobpSGop=w600" alt="كشري كده" loading="lazy"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QaMlKADx1vbX2YPR1UXqqfROQ6lpB2qfrncs9g_PwnG6RNHYr2Mt2ZbzB_AxrL6d-zc_edNOQIM7GYLNvv9iQCAUDzWkiYcPJv5Ux8MfVqSMvrHCjM5wS-NZqL2yU-WS5A1CtpcYvqtXo9=w600" alt="كشري كده" loading="lazy"></div>
+</div></section>
+<div class="lb" id="lb"><img alt=""></div>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="svc">
+    <h2 class="h2 disp" style="color:#fff">ليه <span>كده</span>؟</h2>
+    <div class="grid"><div class="box"><b>طازة يوميًا</b><span>بيتعمل قدامك</span></div><div class="box"><b>أسعار في المتناول</b><span>شبع من غير ما تتقل على جيبك</span></div><div class="box"><b>مكان عائلي</b><span>قعدة نضيفة ومكيفة</span></div><div class="box"><b>دليفري سريع</b><span>اطلب على واتساب</span></div></div>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap">
+  <h2 class="h2 disp">زورنا</h2>
+  <p class="lead">مستنيينك</p>
+  <div class="visit">
+    <div class="card">
+      <p><b>العنوان</b><span>١ شارع محمد فراج، اللبيني، شارع فيصل</span></p>
+      <p><b>المواعيد</b><span>كلمنا على واتساب</span></p>
+      <p><b>تليفون</b><span dir="ltr">012 0179 9994</span></p>
+      <div class="cta">
+        <a class="btn o" href="https://www.google.com/maps/place/?q=place_id:ChIJXRO71b1FWBQRf_gHQ1jhP3o" target="_blank">افتح على الخريطة</a>
+        <a class="btn w" href="https://wa.me/201201799994" target="_blank">واتساب</a>
+      </div>
+    </div>
+    <div class="shop"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T_3cvFoWqGIcfECWO5NBzxfPNhmOjqhL8wQGpmv2Xl6CTRYfl7GScSFBm0fITaXcdWipBkziF0miondb2oVJdzQal-HNlQ-vUKI0HFHG7ADe7H6H4M0T19cXO2spCoWBOnu4zkMSDwaVXA=w1000" alt="كشري كده" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section id="custom" style="padding-top:0"><div class="wrap">
+  <div class="custom">
+    <h2 class="h2 disp">الموقع ده <span>زي ما تحب</span></h2>
+    <p class="lead" style="margin-bottom:0">ده نموذج أولي — وأي تعديل تحتاجه بنعمله في أي وقت حسب طلبك:</p>
+    <ul>
+      <li>صور جديدة</li><li>الأسعار الحقيقية</li><li>عروض وخصومات</li>
+      <li>ألوان وخطوط</li><li>أقسام جديدة</li><li>دومين باسم المحل</li><li>حجز وطلبات على واتساب</li>
+    </ul>
+    <p style="font-size:14px;opacity:.7">تصميم وتنفيذ MT Bokra · by Mohamed Tony</p>
+  </div>
+</div></section>
+
+<footer>© <b>كشري كده</b> · موقع تجريبي من <b>MT Bokra</b> by Mohamed Tony</footer>
+
+<a class="wa" href="https://wa.me/201201799994" target="_blank" aria-label="واتساب"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+{
+const M={"كشري": [["كشري لوكس", "", "١٢ ج"], ["كشري كده", "", "١٥ ج"], ["كشري سوبر", "", "٢٠ ج"], ["كشري بالكبدة", "", "٣٠ ج"]], "طواجن": [["طاجن مكرونة بشاميل", "", "٤٥ ج"], ["طاجن ميكس", "", "٥٥ ج"]], "حلو": [["أرز باللبن", "", "١٥ ج"], ["أم علي", "", "٣٠ ج"]]};
+const WA='201201799994';
+const tabs=document.getElementById('tabs'),list=document.getElementById('menuList');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=k=>{
+  tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));
+  list.innerHTML=M[k].map(([n,d,p])=>`<a class="item" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('عايز: '+n)}"><div><h3>${esc(n)}</h3>${d?`<small>${esc(d)}</small>`:''}</div><span class="price">${esc(p)}</span></a>`).join('');
+  list.querySelectorAll('.item').forEach((el,i)=>{el.style.animation=`up .5s ease ${i*.06}s both`});
+};
+tabs.innerHTML=Object.keys(M).map(k=>`<button class="tab" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.k)});
+show(Object.keys(M)[0]);
+const lb=document.getElementById('lb');
+document.getElementById('gal').addEventListener('click',e=>{if(e.target.tagName==='IMG'){lb.querySelector('img').src=e.target.src.replace(/=w\d+$/,'=w1600');lb.classList.add('on')}});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML+tr.innerHTML;
+const hero=document.querySelector('.hero');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ for(let i=0;i<16;i++){const b=document.createElement('span');b.className='spark';const s=6+Math.random()*14;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:-20px;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*14}s`;hero.appendChild(b);}
+}
+document.querySelectorAll('section .h2,section .lead,.about .pics img,.gal img,.svc .box,.card,.shop,.custom').forEach((el,i)=>el.classList.add('rv','d'+(i%4)));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
