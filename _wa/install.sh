@@ -19,7 +19,7 @@ docker rm -f waha 2>/dev/null || true
 docker run -d --name waha --restart unless-stopped -p 3000:3000 \
   -v /opt/mtbokra/sessions:/app/.sessions \
   -e WHATSAPP_API_KEY="$KEY" -e WAHA_DASHBOARD_USERNAME=admin -e WAHA_DASHBOARD_PASSWORD="$PASS" \
-  -e WHATSAPP_DEFAULT_ENGINE=WEBJS devlikeapro/waha
+  -e WHATSAPP_DEFAULT_ENGINE=NOWEB devlikeapro/waha
 curl -fsSL "https://raw.githubusercontent.com/tonymohammed98-alt/tonymohammed98-alt.github.io/main/_wa/sender.py" -o sender.py
 ( crontab -l 2>/dev/null | grep -v mtbokra ; echo "*/10 * * * * cd /opt/mtbokra && curl -fsSL https://raw.githubusercontent.com/tonymohammed98-alt/tonymohammed98-alt.github.io/main/_wa/sender.py -o sender.py; flock -n /tmp/mtbokra.lock python3 sender.py >> sender.log 2>&1" ) | crontab -
 IP=$(curl -fsS https://api.ipify.org || hostname -I | awk '{print $1}')
