@@ -105,6 +105,32 @@ section{padding:76px 0}
 .custom ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 6px}
 .custom li{background:var(--cream);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14.5px}
 
+/* motion */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+.hero .logo{animation:spinIn 1.2s cubic-bezier(.2,.8,.2,1) both,float 5s ease-in-out 1.2s infinite}
+@keyframes spinIn{from{transform:rotate(-200deg) scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero h1,.hero .en,.hero p,.hero .cta{animation:up .9s ease both}
+.hero .en{animation-delay:.15s}.hero p{animation-delay:.3s}.hero .cta{animation-delay:.45s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.bean{position:absolute;z-index:1;width:18px;height:26px;border-radius:50%;background:#7a4a2e;opacity:.55;animation:fall linear infinite}
+.bean::after{content:"";position:absolute;left:50%;top:10%;bottom:10%;width:2px;background:#3b2116;transform:translateX(-50%) rotate(8deg);border-radius:2px}
+@keyframes fall{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:48px;padding-block:16px;animation:slide 26s linear infinite}
+.marquee span{white-space:nowrap}
+@keyframes slide{to{transform:translateX(50%)}}
+.gal img{transition:transform .4s,filter .4s}.gal img:hover{transform:scale(1.03);filter:saturate(1.2)}
+.drinks .pics img{transition:transform .5s}.drinks .pics img:hover{transform:rotate(-2deg) scale(1.04)}
+.svc .box{transition:transform .3s,background .3s}.svc .box:hover{transform:translateY(-6px);background:rgba(236,138,44,.18)}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.steam{position:absolute;top:-34px;left:50%;width:60px;height:40px;transform:translateX(-50%)}
+.steam i{position:absolute;bottom:0;width:6px;height:30px;border-radius:6px;background:rgba(255,255,255,.7);filter:blur(2px);animation:steam 2.6s ease-in-out infinite}
+.steam i:nth-child(1){left:12px}.steam i:nth-child(2){left:27px;animation-delay:.6s}.steam i:nth-child(3){left:42px;animation-delay:1.2s}
+@keyframes steam{0%{transform:translateY(0) scaleY(.6);opacity:0}40%{opacity:.8}100%{transform:translateY(-26px) scaleY(1.2);opacity:0}}
+.logoWrap{position:relative}
 footer{background:#2a160d;color:var(--cream);text-align:center;padding:30px 20px;font-size:14px}
 footer b{color:var(--orange2)}
 .wa{position:fixed;bottom:18px;left:18px;z-index:30;background:#25d366;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
@@ -124,7 +150,7 @@ footer b{color:var(--orange2)}
 <div class="hero" id="top">
   <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QQ7lJBAUJEDaZQtDx_QAKg7R4X1ItLGinf2CQhh_CeDxAf2ZZNOyn7ibI-NrKUuVtdGpcKpUMl4MQVmftBBptkypcc5KdMqYKOmJ_bbVGWIB9YYrJrzzChxkh0pVB4S5pbh0rz=w1600" alt="واجهة كافيه علي كيفك">
   <div class="wrap">
-    <img class="logo" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RQjFTwAomWwORP64Fn7_4E73fn2QfbRfZL0CEqjmnhl8robJOEE7KgZ9gW8BdY87X0T3voeNBKRnvj2o4Q33SUkx6iz37ZVx3DwK9F9AOtwqtHHaEc3viEcwE16dWR-EagiAGvjw=w400" alt="لوجو علي كيفك">
+    <div class="logoWrap"><div class="steam"><i></i><i></i><i></i></div><img class="logo" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RQjFTwAomWwORP64Fn7_4E73fn2QfbRfZL0CEqjmnhl8robJOEE7KgZ9gW8BdY87X0T3voeNBKRnvj2o4Q33SUkx6iz37ZVx3DwK9F9AOtwqtHHaEc3viEcwE16dWR-EagiAGvjw=w400" alt="لوجو علي كيفك"></div>
     <div>
       <h1>علي كيفك</h1>
       <div class="en">3ALA KEFAK · COFFEE & FAST FOOD</div>
@@ -138,7 +164,7 @@ footer b{color:var(--orange2)}
   </div>
 </div>
 
-<div class="strip"><div class="wrap"><span>☕ قهوة طازة كل يوم</span><span>🛵 دليفري وتيك أواي</span><span>🕙 من ١٠ الصبح لـ ١٠ بالليل</span><span>📍 ٢٢٥ شارع فيصل</span></div></div>
+<div class="strip marquee"><div class="track" id="track"><span>☕ قهوة طازة كل يوم</span><span>🛵 دليفري وتيك أواي</span><span>🕙 من ١٠ الصبح لـ ١٠ بالليل</span><span>📍 ٢٢٥ شارع فيصل</span><span>🧾 شحن رصيد ودفع فواتير</span><span>🖨️ تصوير مستندات</span></div></div>
 
 <section id="drinks"><div class="wrap drinks">
   <div>
@@ -241,6 +267,18 @@ show('قهوة');
 const lb=document.getElementById('lb');
 document.getElementById('gal').addEventListener('click',e=>{if(e.target.tagName==='IMG'){lb.querySelector('img').src=e.target.src.replace(/=w\d+$/,'=w1600');lb.classList.add('on')}});
 lb.addEventListener('click',()=>lb.classList.remove('on'));
+// marquee: duplicate content for seamless loop
+const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;
+// falling coffee beans in hero
+const hero=document.querySelector('.hero');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ for(let i=0;i<14;i++){const b=document.createElement('span');b.className='bean';b.style.left=Math.random()*100+'%';b.style.animationDuration=(7+Math.random()*8)+'s';b.style.animationDelay=(-Math.random()*12)+'s';const s=.6+Math.random()*.8;b.style.width=18*s+'px';b.style.height=26*s+'px';hero.appendChild(b);}
+}
+// scroll reveal
+document.querySelectorAll('section .h2,section .lead,.drinks .pics img,.item,.gal img,.svc .box,.card,.shop,.custom').forEach((el,i)=>{el.classList.add('rv');el.classList.add('d'+(i%4))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));watch();
+tabs.addEventListener('click',()=>setTimeout(()=>{list.querySelectorAll('.item').forEach((el,i)=>{el.classList.add('rv','d'+(i%4));requestAnimationFrame(()=>el.classList.add('in'))})},0));
 }
 </script>
 </body>
