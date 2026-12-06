@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>على كيفك - ALA Kaifak | كافيه فيصل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bean:#2b1a12;--crema:#f4e7d6;--milk:#fffaf3;--caramel:#c8833f;--mint:#3f6f5e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Cairo',sans-serif;background:var(--milk);color:var(--bean);line-height:1.7}
+  .demo{background:var(--bean);color:var(--crema);text-align:center;font-size:13px;padding:6px 12px}
+  .demo b{color:var(--caramel)}
+  header{position:sticky;top:0;z-index:5;background:rgba(255,250,243,.94);backdrop-filter:blur(6px);border-bottom:1px solid #ecdcc6}
+  .nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+  .logo{font-family:'Reem Kufi',sans-serif;font-size:26px;font-weight:700}
+  .logo span{color:var(--caramel);font-size:14px;font-family:'Cairo';margin-inline-start:6px;letter-spacing:1px}
+  .nav a.cta{background:var(--bean);color:var(--crema);text-decoration:none;padding:8px 18px;border-radius:999px;font-weight:600;font-size:14px}
+  .hero{max-width:1080px;margin:auto;padding:56px 20px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+  .hero h1{font-family:'Reem Kufi',sans-serif;font-size:clamp(38px,6vw,64px);line-height:1.15}
+  .hero h1 em{font-style:normal;color:var(--caramel)}
+  .hero p{font-size:18px;margin:16px 0 26px;max-width:460px;opacity:.85}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700}
+  .btn.p{background:var(--caramel);color:#fff}
+  .btn.s{border:2px solid var(--bean);color:var(--bean)}
+  .cup{background:var(--crema);border-radius:32px;aspect-ratio:1/1;display:grid;place-items:center}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .chip{background:var(--crema);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  section{max-width:1080px;margin:auto;padding:48px 20px}
+  h2{font-family:'Reem Kufi',sans-serif;font-size:34px;margin-bottom:8px}
+  .sub{opacity:.7;margin-bottom:28px}
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .item{background:#fff;border:1px solid #ecdcc6;border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+  .item h3{font-size:18px}.item small{opacity:.65}
+  .price{background:var(--crema);border-radius:10px;padding:4px 10px;font-weight:800;white-space:nowrap}
+  .extra{background:var(--mint);color:#fff;border-radius:28px}
+  .extra .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}
+  .extra .box{background:rgba(255,255,255,.12);border-radius:16px;padding:18px;font-weight:600}
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card{background:var(--crema);border-radius:22px;padding:26px}
+  .card p{margin:6px 0}
+  iframe{width:100%;height:100%;min-height:260px;border:0;border-radius:22px}
+  footer{text-align:center;padding:28px 20px;font-size:14px;opacity:.75}
+  .wa{position:fixed;bottom:18px;left:18px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  @media(max-width:760px){.hero,.visit{grid-template-columns:1fr}.cup{max-width:300px;margin:auto}}
+</style>
+</head>
+<body>
+<div class="demo">نموذج تجريبي مقترح من <b>MT Bokra</b> — تصميم Mohamed Tony · ليس الموقع الرسمي للمكان</div>
+<header><div class="nav">
+  <div class="logo">على كيفك<span>ALA KAIFAK</span></div>
+  <a class="cta" href="#visit">زورنا</a>
+</div></header>
+
+<div class="hero">
+  <div>
+    <h1>قهوتك <em>على كيفك</em><br>في قلب فيصل</h1>
+    <p>كافيه هادي ودافي، ناسه بتعرفك من أول زيارة. قهوة مظبوطة، آيس لاتيه، كابتشينو — وكمان خدمات يومك كلها في مكان واحد.</p>
+    <div class="btns">
+      <a class="btn p" href="#menu">شوف المنيو</a>
+      <a class="btn s" href="https://wa.me/201224581954" target="_blank">اطلب دليفري</a>
+    </div>
+    <div class="chips"><span class="chip">قعدة جوه</span><span class="chip">تيك أواي</span><span class="chip">دليفري</span><span class="chip">مناسب للمجموعات</span></div>
+  </div>
+  <div class="cup">
+    <svg viewBox="0 0 200 200" width="70%" aria-hidden="true">
+      <path d="M80 30c-8 12 8 18 0 30M105 25c-8 12 8 18 0 30M130 30c-8 12 8 18 0 30" stroke="#c8833f" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M45 75h110l-10 80a20 20 0 0 1-20 18H75a20 20 0 0 1-20-18z" fill="#2b1a12"/>
+      <path d="M155 92h12a18 18 0 0 1 0 36h-16" stroke="#2b1a12" stroke-width="10" fill="none"/>
+      <ellipse cx="100" cy="78" rx="55" ry="9" fill="#c8833f"/>
+      <rect x="35" y="178" width="130" height="8" rx="4" fill="#3f6f5e"/>
+    </svg>
+  </div>
+</div>
+
+<section id="menu">
+  <h2>المنيو</h2>
+  <p class="sub">أسعار تقريبية للعرض — بتتعدّل حسب المنيو الحقيقي</p>
+  <div class="menu">
+    <div class="item"><div><h3>قهوة تركي</h3><small>سادة · مظبوط · زيادة</small></div><span class="price">٢٥ ج</span></div>
+    <div class="item"><div><h3>كابتشينو</h3><small>إسبريسو ولبن مرغي</small></div><span class="price">٤٥ ج</span></div>
+    <div class="item"><div><h3>آيس لاتيه</h3><small>بارد ومنعش</small></div><span class="price">٥٥ ج</span></div>
+    <div class="item"><div><h3>آيس كوفي كلاسيك</h3><small>الأكثر طلبًا</small></div><span class="price">٥٠ ج</span></div>
+    <div class="item"><div><h3>شاي بأنواعه</h3><small>كشري · فتلة · بالنعناع</small></div><span class="price">١٥ ج</span></div>
+    <div class="item"><div><h3>إسبريسو</h3><small>سنجل · دبل</small></div><span class="price">٣٥ ج</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="extra" style="padding:36px 28px">
+    <h2>مش بس قهوة</h2>
+    <p style="opacity:.85">خلّص مشاويرك وانت بتشرب قهوتك</p>
+    <div class="grid">
+      <div class="box">تصوير مستندات</div>
+      <div class="box">أدوات مكتبية</div>
+      <div class="box">شحن رصيد</div>
+      <div class="box">دفع الفواتير</div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <h2>زورنا</h2>
+  <p class="sub">مستنينك</p>
+  <div class="visit">
+    <div class="card">
+      <p><b>العنوان:</b> ٢٢٥ شارع الملك فيصل، أولى، الجيزة</p>
+      <p><b>المواعيد:</b> السبت – الخميس، ١٠ص – ١٠م</p>
+      <p><b>الجمعة:</b> مغلق</p>
+      <p><b>دليفري وتيك أواي:</b> كلمنا على واتساب</p>
+      <div class="btns" style="margin-top:16px">
+        <a class="btn p" href="https://maps.google.com/maps?cid=15800656735146505525" target="_blank">افتح على الخريطة</a>
+      </div>
+    </div>
+    <div class="card" style="background:var(--bean);color:var(--crema)">
+      <p style="font-size:20px;font-weight:800">اطلب دلوقتي</p>
+      <p>واتساب / تليفون: <b dir="ltr">012 2458 1954</b></p>
+      <div class="btns" style="margin-top:16px"><a class="btn p" href="https://wa.me/201224581954" target="_blank">ابعت على واتساب</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© على كيفك — ALA Kaifak · تصميم وتنفيذ MT Bokra by Mohamed Tony</footer>
+<a class="wa" href="https://wa.me/201224581954" target="_blank" aria-label="واتساب"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+</body>
+</html>
