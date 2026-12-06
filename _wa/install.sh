@@ -4,6 +4,8 @@
 # The optional argument is YOUR personal WhatsApp number (country code, no +) that receives the send reports.
 set -euo pipefail
 REPORT_TO="${1:-}"
+# 1 GB servers: add 2 GB swap so Docker has room
+if [ ! -f /swapfile ]; then fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo '/swapfile none swap sw 0 0' >> /etc/fstab; fi
 apt-get update -y
 DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io python3 curl openssl cron util-linux
 systemctl enable --now docker cron
