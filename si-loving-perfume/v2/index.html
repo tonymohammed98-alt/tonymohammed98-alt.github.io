@@ -388,7 +388,7 @@ const VIEWS=['home','collections','finder','inside','branches','panel'],ALIAS={t
 function route(){let h=(location.hash||'#home').slice(1);h=ALIAS[h]||h;if(!VIEWS.includes(h))h='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===h));
  document.querySelectorAll('#vtabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
- document.body.classList.toggle('home',h==='home');
+ document.body.classList.toggle('home',h==='home');setRib();
  const t=document.querySelector('#vtabs a.on');if(t)t.scrollIntoView({inline:'center',block:'nearest'});
  scrollTo(0,0);document.querySelectorAll('.view.on .rv').forEach(el=>{el.classList.remove('in');io.observe(el)});
  dispatchEvent(new Event('scroll'))}
