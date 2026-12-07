@@ -42,7 +42,7 @@ header.solid{top:0;background:#0b0a0dee;backdrop-filter:blur(14px);border-color:
 .slides img{object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity 1.8s ease,transform 8s linear}
 .slides img.on{opacity:1;transform:scale(1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0b0a0d99 0%,#0b0a0d33 30%,#0b0a0d88 70%,#0b0a0d 100%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 50%,#0b0a0d77 0,transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 55%,#0b0a0daa 0,#0b0a0d55 45%,transparent 75%)}
 .hin{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 22px 120px}
 .emb{width:min(250px,58vw);margin-bottom:6px;filter:drop-shadow(0 10px 40px #0008)}
 .emb .ring{fill:none;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s cubic-bezier(.6,0,.2,1) forwards}
@@ -50,6 +50,7 @@ header.solid{top:0;background:#0b0a0dee;backdrop-filter:blur(14px);border-color:
 .emb text{opacity:0;animation:fade 1s 1.3s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
 .kick{font-size:12px;color:var(--gold);margin-bottom:10px;opacity:0;animation:up 1s 1.6s forwards}
+.hero h1,.hero p,.kick{text-shadow:0 2px 18px #000c}
 .hero h1{font-family:Amiri,serif;font-weight:700;font-size:clamp(44px,8.5vw,92px);line-height:1.15;opacity:0;animation:up 1s 1.8s forwards}
 .hero p{max-width:560px;color:#ddd5ca;font-size:clamp(16px,2.2vw,19px);margin:16px auto 30px;opacity:0;animation:up 1s 2s forwards}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:up 1s 2.2s forwards}
