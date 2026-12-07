@@ -49,9 +49,9 @@ button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14p
 <main>
   <section id="login" class="card login hide">
     <h2>🔐 دخول صاحب المحل</h2>
-    <p>اكتب إيميلك، وهيوصلك كود من ٦ أرقام.</p>
+    <p>اكتب إيميلك، وهيوصلك إيميل فيه لينك دخول. افتح اللينك من نفس الموبايل.</p>
     <label>الإيميل</label><input id="email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
-    <button class="btn" id="sendCode" style="width:100%;margin-top:12px">ابعتلي الكود</button>
+    <button class="btn" id="sendCode" style="width:100%;margin-top:12px">ابعتلي لينك الدخول</button>
     <div id="codeBox" class="hide">
       <label>الكود اللي وصلك</label><input id="code" inputmode="numeric" dir="ltr" maxlength="8" placeholder="123456">
       <button class="btn" id="verify" style="width:100%;margin-top:12px">دخول</button>
@@ -123,7 +123,7 @@ $("#sendCode").onclick = async () => {
   const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href } });
   $("#sendCode").disabled = false;
   if (error) { $("#loginMsg").textContent = "حصلت مشكلة، جرب تاني بعد دقيقة."; return; }
-  $("#codeBox").classList.remove("hide"); $("#loginMsg").textContent = "بعتنا الكود على إيميلك (بص في الـ Spam لو مش لاقيه). تقدر كمان تدوس على اللينك اللي في الإيميل.";
+  $("#loginMsg").textContent = "✅ بعتنالك إيميل فيه لينك الدخول (بص في الـ Spam لو مش لاقيه). دوس عليه وهتدخل على طول.";
 };
 $("#verify").onclick = async () => {
   const { error } = await sb.auth.verifyOtp({ email: $("#email").value.trim(), token: $("#code").value.trim(), type: "email" });
