@@ -44,7 +44,7 @@ header.solid{top:0;background:#0b0a0dee;backdrop-filter:blur(14px);border-color:
 .slides img.on{opacity:1;transform:scale(1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0b0a0d99 0%,#0b0a0d33 30%,#0b0a0d88 70%,#0b0a0d 100%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 55%,#0b0a0daa 0,#0b0a0d55 45%,transparent 75%)}
-.hin{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 22px 120px}
+.hin{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 22px 120px}
 .emb{width:min(250px,58vw);margin-bottom:6px;filter:drop-shadow(0 10px 40px #0008)}
 .emb .ring{fill:none;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s cubic-bezier(.6,0,.2,1) forwards}
 .emb .r2{animation-delay:.25s}.emb .r3{animation-delay:.5s}.emb .r4{animation-delay:.75s}
@@ -65,7 +65,7 @@ header.solid{top:0;background:#0b0a0dee;backdrop-filter:blur(14px);border-color:
 .scroll{position:absolute;z-index:3;bottom:30px;right:34px;font-size:11px;color:#ffffffaa;display:flex;flex-direction:column;align-items:center;gap:8px}
 .scroll i{width:1px;height:44px;background:#ffffff66;animation:drop 2.2s infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:820px){.scroll{display:none}.emb{width:min(170px,44vw)}.hin{padding:80px 20px 110px}.hero p{margin:10px auto 22px}}
+@media(max-width:820px){.scroll{display:none}.emb{width:min(170px,44vw)}.hin{padding:130px 20px 110px}.hero p{margin:10px auto 22px}}
 
 /* marquee */
 .mq{background:var(--y);color:#111;overflow:hidden;white-space:nowrap;padding:15px 0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;letter-spacing:.24em}
@@ -191,7 +191,14 @@ footer .soc{margin:8px 0 14px;direction:ltr;letter-spacing:.08em}
 .view:not([data-view=home]) section{padding-top:30px}
 .vback{margin-bottom:6px}.vback a{color:var(--mute);font-size:14px;font-weight:700}.vback a:hover{color:var(--y)}
 .vtabs{position:fixed;top:74px;inset-inline:0;z-index:45;background:#0b0a0dee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:none}
-body:not(.home) .vtabs{display:block}
+.vtabs{display:block;transition:top .3s,background .4s}
+body.home .vtabs{top:calc(var(--ribh,34px) + 74px);background:#0b0a0d33;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:#ffffff12}
+body.home.scrolled .vtabs{top:74px;background:#0b0a0dcc}
+body.home .vtabs .wrap{justify-content:center}
+body.home .vtabs a{color:#ffffffc0;font-size:13px;padding:10px 14px}
+body.home .vtabs a:hover{color:#fff}
+body.home .vtabs a.on{color:var(--y);border-color:transparent}
+@media(max-width:820px){body.home .vtabs .wrap{justify-content:flex-start}}
 .vtabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.vtabs .wrap::-webkit-scrollbar{display:none}
 .vtabs a{white-space:nowrap;padding:13px 16px;font-weight:700;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;transition:.2s}
 .vtabs a.on{color:var(--y);border-color:var(--y)}.vtabs a:hover{color:var(--ink)}
@@ -363,7 +370,7 @@ const WA='201063981639';
 // header + ribbon
 const hd=document.getElementById('hd'),rib=document.getElementById('rib');
 const setRib=()=>document.documentElement.style.setProperty('--ribh',rib.offsetHeight+'px');setRib();addEventListener('resize',setRib);
-addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>rib.offsetHeight+10),{passive:true});
+addEventListener('scroll',()=>{const y=scrollY>rib.offsetHeight+10;hd.classList.toggle('solid',y);document.body.classList.toggle('scrolled',y)},{passive:true});
 // slides
 const sl=[...document.querySelectorAll('#slides img')],dots=document.getElementById('dots');let k=0,tm;
 dots.innerHTML=sl.map((_,i)=>`<button aria-label="صورة ${i+1}"${i?'':' class="on"'}></button>`).join('');
