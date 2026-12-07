@@ -22,7 +22,9 @@ class H(BaseHTTPRequestHandler):
             p = ev.get("payload", {})
             if p.get("fromMe"): return
             chat = p.get("from", ""); num = chat.split("@")[0]
-            sent = json.load(open("sent.json")) if os.path.exists("sent.json") else {}
+            sent = {}
+            for f in ("extra.json", "sent.json"):
+                if os.path.exists(f): sent.update(json.load(open(f)))
             if num not in sent: return
             rec = {"at": time.strftime("%Y-%m-%d %H:%M"), "num": num, "id": sent[num]["id"], "name": sent[num]["name"],
                    "text": p.get("body") or ("[" + (p.get("_data", {}).get("message", {}) and "media") + "]")}
