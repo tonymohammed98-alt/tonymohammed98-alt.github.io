@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم · MT Bokra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ef;--card:#fff;--ink:#1d1b18;--mute:#77706a;--acc:#1f9e6e;--line:#e7e1d8;--red:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:90px}
+header{background:#14120f;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:17px}header small{opacity:.65;display:block;font-size:12px}
+header a{color:#fff;font-size:13px;border:1px solid #ffffff44;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:70px}
+input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px}
+.item{display:grid;grid-template-columns:1.3fr 1fr .8fr auto;gap:6px;margin-bottom:8px}
+.cat{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:12px}
+.cat .head{display:flex;gap:8px;margin-bottom:8px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+.btn{background:var(--acc);color:#fff}.ghost{background:#f0ece6;color:var(--ink)}.x{background:#fdeaea;color:var(--red);padding:8px 11px}
+.add{background:none;color:var(--acc);padding:6px 0}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ph{position:relative;border-radius:12px;overflow:hidden;background:#eee;aspect-ratio:1}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .tools{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;padding:6px;background:linear-gradient(transparent,#000a)}
+.ph .tools button{padding:5px 8px;font-size:13px;background:#fffffff0;color:#111}
+.ph .main{position:absolute;top:6px;right:6px;background:var(--acc);color:#fff;font-size:12px;border-radius:999px;padding:2px 9px}
+.up{border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--mute);aspect-ratio:1;cursor:pointer;font-size:14px;text-align:center}
+.up b{font-size:30px;color:var(--acc)}
+.save{position:fixed;inset:auto 0 0 0;background:#fffffff2;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;justify-content:center;backdrop-filter:blur(6px)}
+.save .btn{flex:1;max-width:420px;font-size:17px;padding:13px}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#14120f;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;opacity:0;transition:.3s;z-index:9;pointer-events:none}
+.toast.on{opacity:1}
+.login{max-width:420px;margin:8vh auto}.login p{color:var(--mute);margin:0 0 6px}
+.hint{font-size:13px;color:var(--mute)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div><b id="shopName">لوحة التحكم</b><small>تعديل الموقع · MT Bokra</small></div><a id="viewSite" href="#" target="_blank">شوف الموقع ↗</a></header>
+<main>
+  <section id="login" class="card login hide">
+    <h2>🔐 دخول صاحب المحل</h2>
+    <p>اكتب إيميلك، وهيوصلك كود من ٦ أرقام.</p>
+    <label>الإيميل</label><input id="email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
+    <button class="btn" id="sendCode" style="width:100%;margin-top:12px">ابعتلي الكود</button>
+    <div id="codeBox" class="hide">
+      <label>الكود اللي وصلك</label><input id="code" inputmode="numeric" dir="ltr" maxlength="8" placeholder="123456">
+      <button class="btn" id="verify" style="width:100%;margin-top:12px">دخول</button>
+    </div>
+    <p class="hint" id="loginMsg" style="margin-top:10px"></p>
+  </section>
+
+  <div id="app" class="hide">
+    <section class="card">
+      <h2>🏪 البيانات الأساسية</h2>
+      <label>اسم المحل</label><input id="f_name">
+      <label>جملة تعريفية (تحت الاسم)</label><textarea id="f_tagline"></textarea>
+      <label>رقم التليفون</label><input id="f_phone" inputmode="tel" dir="ltr">
+      <label>رقم الواتساب (لو مختلف)</label><input id="f_whatsapp" inputmode="tel" dir="ltr">
+      <label>العنوان</label><input id="f_addr">
+    </section>
+
+    <section class="card">
+      <h2>📸 الصور</h2>
+      <p class="hint">أول صورة هي الصورة الرئيسية في أول الموقع. تقدر ترفع صور من الموبايل على طول.</p>
+      <div class="photos" id="photos"></div>
+      <input type="file" id="file" accept="image/*" multiple class="hide">
+    </section>
+
+    <section class="card">
+      <h2>💰 الأسعار والخدمات</h2>
+      <p class="hint">لكل صنف: الاسم، وصف قصير (اختياري)، والسعر بالجنيه.</p>
+      <div id="menu"></div>
+      <button class="add" id="addCat">+ قسم جديد</button>
+    </section>
+
+    <section class="card">
+      <h2>🕐 المواعيد</h2>
+      <div id="hours"></div>
+      <button class="add" id="addHour">+ سطر مواعيد</button>
+    </section>
+    <p class="hint" style="text-align:center"><a href="#" id="logout">تسجيل خروج</a></p>
+  </div>
+</main>
+<div class="save hide" id="saveBar"><button class="btn" id="save">حفظ التعديلات ✅</button></div>
+<div class="toast" id="toast"></div>
+
+<script src="/_live/config.js"></script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const slug = new URLSearchParams(location.search).get("shop") || location.pathname.split("/").filter(Boolean).slice(-2, -1)[0];
+const sb = createClient(MTB.url, MTB.key);
+const $ = s => document.querySelector(s);
+const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 2600); };
+$("#viewSite").href = `/${slug}/`;
+let D = null;
+
+async function start() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { $("#login").classList.remove("hide"); return; }
+  const { data, error } = await sb.from("shops").select("data,owner_email").eq("slug", slug).single();
+  if (error || !data) { toast("المحل مش موجود"); return; }
+  if ((data.owner_email || "").toLowerCase() !== (session.user.email || "").toLowerCase()) {
+    $("#login").classList.remove("hide"); $("#loginMsg").textContent = "الإيميل ده مش مسجل كصاحب المحل ده. كلم MT Bokra."; await sb.auth.signOut(); return;
+  }
+  D = data.data; render();
+  $("#login").classList.add("hide"); $("#app").classList.remove("hide"); $("#saveBar").classList.remove("hide");
+}
+
+$("#sendCode").onclick = async () => {
+  const email = $("#email").value.trim(); if (!email) return;
+  $("#sendCode").disabled = true;
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href } });
+  $("#sendCode").disabled = false;
+  if (error) { $("#loginMsg").textContent = "حصلت مشكلة، جرب تاني بعد دقيقة."; return; }
+  $("#codeBox").classList.remove("hide"); $("#loginMsg").textContent = "بعتنا الكود على إيميلك (بص في الـ Spam لو مش لاقيه). تقدر كمان تدوس على اللينك اللي في الإيميل.";
+};
+$("#verify").onclick = async () => {
+  const { error } = await sb.auth.verifyOtp({ email: $("#email").value.trim(), token: $("#code").value.trim(), type: "email" });
+  if (error) { $("#loginMsg").textContent = "الكود غلط أو خلص، اطلب كود جديد."; return; }
+  start();
+};
+$("#logout").onclick = async e => { e.preventDefault(); await sb.auth.signOut(); location.reload(); };
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" && !D) start(); });
+
+function render() {
+  $("#shopName").textContent = D.name || "لوحة التحكم";
+  for (const k of ["name", "tagline", "phone", "whatsapp", "addr"]) { const el = $("#f_" + k); el.value = D[k] || ""; el.oninput = () => D[k] = el.value; }
+  renderPhotos(); renderMenu(); renderHours();
+}
+function renderPhotos() {
+  const P = D.photos ||= [];
+  $("#photos").innerHTML = P.map((u, i) => `<div class="ph"><img src="${u}">${i === 0 ? '<span class="main">الرئيسية</span>' : ""}<div class="tools">${i ? `<button data-a="main" data-i="${i}">⭐ رئيسية</button>` : "<span></span>"}<button data-a="del" data-i="${i}">🗑</button></div></div>`).join("") +
+    `<label class="up" for="file"><b>+</b>إضافة صور</label>`;
+}
+$("#photos").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i;
+  if (b.dataset.a === "del") { if (confirmDel()) D.photos.splice(i, 1); }
+  else D.photos.unshift(D.photos.splice(i, 1)[0]);
+  renderPhotos();
+};
+const confirmDel = () => true;
+function shrink(file) {
+  return new Promise(res => { const img = new Image(); img.onload = () => {
+    const m = 1600, s = Math.min(1, m / Math.max(img.width, img.height)); const c = document.createElement("canvas");
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    c.toBlob(b => res(b), "image/jpeg", .82); }; img.src = URL.createObjectURL(file); });
+}
+$("#file").onchange = async e => {
+  const files = [...e.target.files]; if (!files.length) return; toast("جاري رفع الصور…");
+  for (const f of files) {
+    const blob = await shrink(f); const path = `${slug}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+    const { error } = await sb.storage.from("shop-photos").upload(path, blob, { contentType: "image/jpeg" });
+    if (error) { toast("مشكلة في رفع صورة"); continue; }
+    D.photos.push(sb.storage.from("shop-photos").getPublicUrl(path).data.publicUrl); renderPhotos();
+  }
+  e.target.value = ""; toast("الصور اترفعت — متنساش تدوس حفظ");
+};
+function renderMenu() {
+  const M = D.menu ||= {};
+  $("#menu").innerHTML = Object.entries(M).map(([cat, items], ci) => `<div class="cat" data-c="${ci}">
+    <div class="head"><input class="catName" value="${attr(cat)}" placeholder="اسم القسم"><button class="x" data-a="delCat">🗑</button></div>
+    ${items.map(([n, d, p], ii) => `<div class="item" data-i="${ii}"><input data-f="0" value="${attr(n)}" placeholder="الاسم"><input data-f="1" value="${attr(d)}" placeholder="وصف"><input data-f="2" value="${attr(p)}" placeholder="السعر" inputmode="numeric"><button class="x" data-a="delItem">✕</button></div>`).join("")}
+    <button class="add" data-a="addItem">+ صنف</button></div>`).join("");
+}
+const attr = s => String(s ?? "").replace(/"/g, "&quot;");
+function menuFromDom() {
+  const M = {}; document.querySelectorAll("#menu .cat").forEach(c => {
+    const name = c.querySelector(".catName").value.trim() || "قسم"; M[name] = [...c.querySelectorAll(".item")].map(r => [...r.querySelectorAll("input")].map(i => i.value.trim()));
+  }); D.menu = M;
+}
+$("#menu").oninput = menuFromDom;
+$("#menu").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return; menuFromDom();
+  const keys = Object.keys(D.menu), c = keys[+b.closest(".cat").dataset.c];
+  if (b.dataset.a === "addItem") D.menu[c].push(["", "", ""]);
+  if (b.dataset.a === "delItem") D.menu[c].splice(+b.closest(".item").dataset.i, 1);
+  if (b.dataset.a === "delCat") delete D.menu[c];
+  renderMenu();
+};
+$("#addCat").onclick = () => { menuFromDom(); let n = "قسم جديد", i = 2; while (D.menu[n]) n = "قسم جديد " + i++; D.menu[n] = [["", "", ""]]; renderMenu(); };
+function renderHours() {
+  const H = D.hours ||= [];
+  $("#hours").innerHTML = H.map(([a, b], i) => `<div class="row" data-i="${i}"><input value="${attr(a)}" placeholder="الأيام (مثلاً: كل يوم)"><input value="${attr(b)}" placeholder="المواعيد (مثلاً: ٩ص – ١٢م)"><button class="x">✕</button></div>`).join("");
+}
+$("#hours").oninput = () => { D.hours = [...document.querySelectorAll("#hours .row")].map(r => [...r.querySelectorAll("input")].map(i => i.value)); };
+$("#hours").onclick = e => { const b = e.target.closest("button"); if (!b) return; D.hours.splice(+b.closest(".row").dataset.i, 1); renderHours(); };
+$("#addHour").onclick = () => { D.hours.push(["", ""]); renderHours(); };
+$("#save").onclick = async () => {
+  menuFromDom(); $("#save").disabled = true;
+  const { error } = await sb.from("shops").update({ data: D, updated_at: new Date().toISOString() }).eq("slug", slug);
+  $("#save").disabled = false; toast(error ? "مقدرتش أحفظ، جرب تاني" : "اتحفظ ✅ الموقع اتحدث");
+};
+start();
+</script>
+</body>
+</html>
