@@ -107,9 +107,10 @@ let D = null;
 async function start() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { $("#login").classList.remove("hide"); return; }
-  const { data, error } = await sb.from("shops").select("data,owner_email").eq("slug", slug).single();
+  const { data, error } = await sb.from("shops").select("data").eq("slug", slug).single();
   if (error || !data) { toast("المحل مش موجود"); return; }
-  if ((data.owner_email || "").toLowerCase() !== (session.user.email || "").toLowerCase()) {
+  const { data: ok } = await sb.rpc("is_owner", { s: slug });
+  if (!ok) {
     $("#login").classList.remove("hide"); $("#loginMsg").textContent = "الإيميل ده مش مسجل كصاحب المحل ده. كلم MT Bokra."; await sb.auth.signOut(); return;
   }
   D = data.data; render();
