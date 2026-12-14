@@ -553,7 +553,7 @@ function list(){
 function card(p){const f=FAV.includes(p.id);return `<article class="p rv in" data-id="${p.id}">
  <button class="fav${f?' on':''}" data-fav aria-label="${f?'شيلي من':'ضيفي إلى'} المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
  <button class="pimg" data-open aria-label="تفاصيل ${esc(p.n)}">${p.tag?`<span class="tag${p.tg?' g':''}">${p.tag}</span>`:''}${thumb(p,p.v&&p.v[0])}</button>
- <div class="pb"><span class="br">${esc(p.br)}</span><h3 data-open>${esc(p.n)}</h3><span class="sz">${esc(p.sz)}${p.v?` · ${p.v.length} اختيارات`:''}</span>
+ <div class="pb"><span class="br">${esc(p.br)}</span><h3 data-open>${esc(p.n)}</h3><span class="sz"><bdi>${esc(p.sz)}</bdi>${p.v?` · ${p.v.length} اختيارات`:''}</span>
  <div class="pf">${priceHTML(p)}<button class="add" data-add>أضيفي للسلة</button></div></div></article>`}
 function draw(){
  drawTabs();const r=list(),g=document.getElementById('grid');
@@ -604,7 +604,7 @@ function openM(id){const p=P.find(p=>p.id===id);let vi=0,q=1;const box=document.
  const imgs=()=>[...new Set([imgOf(p,p.v&&p.v[vi]),p.img,...(p.more||[])].filter(Boolean))];
  const r=()=>{const v=p.v&&p.v[vi],ims=imgs();box.innerHTML=`<button class="mclose" data-mx aria-label="إغلاق">×</button>
   <div class="mimg" id="mimg">${thumb(p,v,false)}${ims.length>1?`<div class="mthumbs">${ims.map((s,i)=>`<button class="${i?'':'on'}" data-t="${i}"><img src="${s}" alt=""></button>`).join('')}</div>`:''}</div>
-  <div class="mtxt"><span class="br">${esc(p.br)}</span><h3 class="gold">${esc(p.n)}</h3><div class="msz">${esc(p.sz)}</div><div class="mp">${p.pr?p.pr+' جنيه':'<span style="font-size:15px;color:var(--mute)">السعر عند الطلب</span>'}</div>
+  <div class="mtxt"><span class="br">${esc(p.br)}</span><h3 class="gold">${esc(p.n)}</h3><div class="msz"><bdi>${esc(p.sz)}</bdi></div><div class="mp">${p.pr?p.pr+' جنيه':'<span style="font-size:15px;color:var(--mute)">السعر عند الطلب</span>'}</div>
   <p class="d">${esc((v&&v.d)||p.d||'')}</p>${p.b?`<ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${p.v?`<div class="vl">اختاري الريحة</div><div class="vars">${p.v.map((x,i)=>`<button class="v${i===vi?' on':''}" data-v="${i}">${esc(x.n)}</button>`).join('')}</div>`:''}
   <div class="mrow"><div class="qty"><button data-q="1">+</button><span>${q}</span><button data-q="-1">−</button></div><button class="add" data-madd>أضيفي للسلة</button></div>
