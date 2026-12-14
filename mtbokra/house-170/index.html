@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="بيت 170 م² — جولة 3D | MT Bokra">
+<meta property="og:description" content="اتمشى جوه البيت قبل ما يتبني. Design concept by Mohamed Tony">
+<meta property="og:image" content="https://tonymohammed98-alt.github.io/mtbokra/house-170/preview.jpg">
+<meta property="og:type" content="website">
+<title>House 170 m² — 3D walkthrough</title>
+<style>
+:root{color-scheme:light;--bg:#f6f1ea;--ink:#2c2621;--mute:#7a6e62;--chip:#fff;--line:#e2d7c9;--acc:#9a5541}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Tahoma,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+header{padding:16px max(4vw,12px) 6px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+h1{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.2}
+.by{color:var(--mute);font-size:13px;direction:ltr}
+nav{display:flex;flex-wrap:wrap;gap:7px;padding:6px max(4vw,12px) 10px}
+nav button{font:inherit;font-size:14px;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+nav button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+nav input{width:100px;accent-color:var(--acc)}
+#wrap{position:relative;margin:0 max(4vw,12px) 14px;height:min(76vh,760px);min-height:440px;border-radius:14px;overflow:hidden;background:#e9e4dc;touch-action:none;direction:ltr}
+#hint{position:absolute;top:10px;left:10px;right:10px;font-size:13px;color:#2c2621;background:rgba(255,255,255,.86);padding:5px 10px;border-radius:8px;pointer-events:none;direction:rtl}
+#st{position:absolute;bottom:12px;right:12px;font-size:13px;background:rgba(255,255,255,.86);padding:4px 10px;border-radius:8px;direction:rtl}
+.pad{position:absolute;bottom:14px;width:52px;height:52px;border-radius:50%;border:none;background:rgba(255,255,255,.9);color:#2c2621;font-size:22px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+footer{padding:0 max(4vw,12px) 26px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>بيت 170 م² — جولة 3D</h1><span class="by">Design concept by Mohamed Tony · MT Bokra</span></header>
+<nav id="nav">
+<button data-r="0" class="on">نظرة عامة</button>
+<button data-r="1">غرفة نوم 1</button>
+<button data-r="2">غرفة نوم 2</button>
+<button data-r="3">غرفة النوم الرئيسية</button>
+<button data-r="4">صالة المعيشة</button>
+<button data-r="5">صالون رجال</button>
+<button data-r="6">المطبخ</button>
+<button data-r="7">المدخل</button>
+<button id="hq" class="on" aria-pressed="true">HD</button>
+<label>الإضاءة <input id="ex" type="range" min="0.6" max="1.6" step="0.05" value="1"></label>
+</nav>
+<div id="wrap">
+<div id="pads" style="display:none">
+<button class="pad" id="bL" style="left:14px" aria-label="لف شمال">&#8634;</button>
+<button class="pad" id="bF" style="left:74px;bottom:72px" aria-label="امشي لقدام">&#8593;</button>
+<button class="pad" id="bB" style="left:74px" aria-label="ارجع لورا">&#8595;</button>
+<button class="pad" id="bR" style="left:134px" aria-label="لف يمين">&#8635;</button>
+</div>
+<div id="hint">اسحب عشان تلف الموديل. اختار أوضة عشان تتمشى جواها.</div>
+<div id="st">بيحمّل الموديل…</div>
+</div>
+<footer>المقاسات ماشية على المخطط وتقريبية. الخامات والموديلات من مكتبة MT Bokra 3D (خامات Poly Haven برخصة CC0). لو الجولة تقيلة على الموبايل اقفل HD. اسحب عشان تبص حواليك، واستخدم الأسهم (أو W A S D) عشان تمشي.</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const wrap=document.getElementById('wrap'),st=document.getElementById('st'),hint=document.getElementById('hint'),pads=document.getElementById('pads');
+let W=wrap.clientWidth,H=wrap.clientHeight;
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(W,H);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;R.outputColorSpace=THREE.SRGBColorSpace;
+wrap.insertBefore(R.domElement,wrap.firstChild);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#e9e4dc');
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.45;
+const cam=new THREE.PerspectiveCamera(60,W/H,0.05,120);
+const composer=new EffectComposer(R);composer.addPass(new RenderPass(scene,cam));
+const gtao=new GTAOPass(scene,cam,W,H);gtao.updateGtaoMaterial({radius:0.4,scale:1.2});composer.addPass(gtao);composer.addPass(new OutputPass());
+new ResizeObserver(()=>{W=wrap.clientWidth;H=wrap.clientHeight;R.setSize(W,H);composer.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();}).observe(wrap);
+const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=1.35;ctl.minDistance=4;ctl.maxDistance=40;
+// light: sky, sun with soft shadows, warm room lights (plan x, plan y -> three x, z)
+scene.add(new THREE.HemisphereLight('#fff7ec','#b9a48c',0.55));
+const sun=new THREE.DirectionalLight('#fff1dc',2.2);sun.position.set(-6,16,22);sun.target.position.set(6,0,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:60});sun.shadow.bias=-0.0005;sun.shadow.radius=3;scene.add(sun,sun.target);
+[[2.2,2.1],[2.2,6.3],[9.6,2.7],[5.7,1.2],[5.7,3.9],[8.3,7.8],[5.8,7.8],[2.6,12.9],[6.35,13.0],[9.8,12.0],[2.85,9.3]].forEach(([x,z])=>{const l=new THREE.PointLight('#ffcf9a',7,6.5,2);l.position.set(x,2.3,z);scene.add(l);});
+// ceiling, shown only while walking inside
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(12.4,16),new THREE.MeshStandardMaterial({color:'#fbf8f3',roughness:0.95,side:THREE.DoubleSide}));ceil.rotation.x=Math.PI/2;ceil.position.set(6.1,2.565,7.85);ceil.visible=false;scene.add(ceil);
+let coll=[];
+fetch('scene_meta.json').then(r=>r.json()).then(m=>{coll=m.coll;m.lights.forEach(([x,y,z])=>{const l=new THREE.PointLight('#ffb870',1.6,3,2);l.position.set(x,y,z);scene.add(l);});}).catch(()=>{});
+const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+loader.load('house.json',g=>{const s=g.scene;s.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;const m=o.material;if(m&&m.transmission>0){m.transparent=true;m.opacity=0.35;m.transmission=0;m.roughness=0.05;o.castShadow=false;}}});scene.add(s);st.style.display='none';window.__loaded=true;},
+ e=>{if(e.total)st.textContent='بيحمّل الموديل… '+Math.round(100*e.loaded/e.total)+'%';},
+ e=>{st.textContent='الموديل مش راضي يحمّل. جرّب تفتح الصفحة تاني.';console.error(e);});
+// rooms: [x, z, lookX, lookZ] in plan metres
+const ROOMS={1:[3.8,3.45,1.4,1.0],2:[3.8,4.9,1.4,7.6],3:[7.55,4.85,9.6,1.0],4:[7.2,9.6,10.2,7.0],5:[3.7,11.0,2.6,14.6],6:[8.3,10.6,11.2,13.2],7:[6.35,15.1,6.35,9.0]};
+const me={x:0,z:0,yaw:0,pitch:-0.12};let walk=false,anim=null;const keys={};
+const yawTo=(x,z,tx,tz)=>Math.atan2(-(tx-x),-(tz-z));
+const navB=[...document.querySelectorAll('#nav button[data-r]')];
+function goRoom(i){navB.forEach(b=>b.classList.toggle('on',+b.dataset.r===i));
+ if(i===0){walk=false;anim=null;pads.style.display='none';ceil.visible=false;ctl.enabled=true;cam.fov=45;cam.updateProjectionMatrix();cam.position.set(6.1,24,17.5);ctl.target.set(6.1,0,7.6);ctl.update();hint.textContent='اسحب عشان تلف الموديل. اختار أوضة عشان تتمشى جواها.';return;}
+ const r=ROOMS[i],t={x:r[0],z:r[1],yaw:yawTo(r[0],r[1],r[2],r[3]),pitch:-0.12};
+ ctl.enabled=false;ceil.visible=true;pads.style.display='block';cam.fov=68;cam.updateProjectionMatrix();hint.textContent='اسحب عشان تبص حواليك. استخدم الأسهم عشان تمشي وتلف.';
+ if(!walk){Object.assign(me,t);walk=true;anim=null;}else{let dy=t.yaw-me.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));anim={f:{...me},t:{...t,yaw:me.yaw+dy},s:performance.now()};}}
+navB.forEach(b=>b.addEventListener('click',()=>goRoom(+b.dataset.r)));
+const hq=document.getElementById('hq');let HD=true;hq.addEventListener('click',()=>{HD=!HD;hq.classList.toggle('on',HD);hq.setAttribute('aria-pressed',HD);});
+document.getElementById('ex').addEventListener('input',e=>{R.toneMappingExposure=+e.target.value;});
+function hit(x,z){const r=0.2;return coll.some(c=>x>c[0]-r&&x<c[1]+r&&z>c[2]-r&&z<c[3]+r);}
+function bind(id,k){const b=document.getElementById(id),on=e=>{e.preventDefault();keys[k]=true;},off=()=>{keys[k]=false;};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);}
+bind('bF','f');bind('bB','b');bind('bL','l');bind('bR','r');
+const km={ArrowUp:'f',w:'f',W:'f',ArrowDown:'b',s:'b',S:'b',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
+addEventListener('keydown',e=>{const k=km[e.key];if(k&&walk){keys[k]=true;e.preventDefault();}});addEventListener('keyup',e=>{const k=km[e.key];if(k)keys[k]=false;});
+let drag=null;R.domElement.addEventListener('pointerdown',e=>{if(walk){drag={x:e.clientX,y:e.clientY};anim=null;}});
+addEventListener('pointermove',e=>{if(!drag||!walk)return;me.yaw+=(e.clientX-drag.x)*0.005;me.pitch=Math.max(-0.9,Math.min(0.6,me.pitch+(e.clientY-drag.y)*0.004));drag={x:e.clientX,y:e.clientY};});
+addEventListener('pointerup',()=>{drag=null;});
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+ if(walk){if(anim){const k=Math.min(1,(now-anim.s)/900),e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;['x','z','yaw','pitch'].forEach(p=>me[p]=anim.f[p]+(anim.t[p]-anim.f[p])*e);if(k>=1)anim=null;}
+  if(keys.l)me.yaw+=1.6*dt;if(keys.r)me.yaw-=1.6*dt;
+  const mv=(keys.f?1:0)-(keys.b?1:0);if(mv){anim=null;const s=1.4*dt*mv,dx=-Math.sin(me.yaw)*s,dz=-Math.cos(me.yaw)*s;if(!hit(me.x+dx,me.z))me.x+=dx;if(!hit(me.x,me.z+dz))me.z+=dz;}
+  cam.position.set(me.x,1.6,me.z);cam.lookAt(me.x-Math.sin(me.yaw)*Math.cos(me.pitch),1.6+Math.sin(me.pitch),me.z-Math.cos(me.yaw)*Math.cos(me.pitch));}
+ else ctl.update();
+ if(HD&&walk)composer.render();else R.render(scene,cam);requestAnimationFrame(loop);}
+goRoom(0);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
