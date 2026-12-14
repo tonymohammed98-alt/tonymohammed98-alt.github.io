@@ -56,7 +56,7 @@ header{position:sticky;top:0;z-index:50;background:#fbeef2ee;backdrop-filter:blu
 @media(max-width:900px){.links{display:none}.menu{display:grid}.nav{height:66px;grid-template-columns:1fr auto}.brand img{height:40px}.brand small{font-size:8px}}
 
 .hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:28px 0 0;background:radial-gradient(110% 85% at 50% 32%,#84165a 0%,#4d1036 52%,#2c0a1f 100%)}
-.hero .art{position:relative;z-index:1;display:block;margin:0 auto;width:min(820px,90vw);height:auto;max-height:58vh;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 58%,transparent 100%)}
+.hero .art{position:relative;z-index:1;display:block;margin:0 auto;width:min(820px,90vw);height:auto;max-height:58vh;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
 .hero .snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .hero .cap{position:relative;z-index:3;padding:4px 22px 50px}
 .hero .txt{max-width:600px;margin:0 auto}
@@ -66,7 +66,7 @@ header{position:sticky;top:0;z-index:50;background:#fbeef2ee;backdrop-filter:blu
 .hero p{color:#f2d6e3;font-size:16.5px;margin-bottom:24px}
 .hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .hero .btn.o{border-color:#ffffffb0;color:#fff;background:transparent}.hero .btn.o:hover{background:#fff;color:var(--plum)}
-@media(max-width:900px){.hero{padding-top:14px}.hero .art{width:100%;max-height:none;-webkit-mask-image:radial-gradient(ellipse 78% 72% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 78% 72% at 50% 50%,#000 60%,transparent 100%)}.hero .cap{padding:0 20px 38px}}
+@media(max-width:900px){.hero{padding-top:14px}.hero .art{width:100%;max-height:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 100%)}.hero .cap{padding:0 20px 38px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
 .btn svg{width:19px;height:19px}
 .btn.p{background:var(--pink);color:#fff;box-shadow:0 10px 24px -12px #d81b72}.btn.p:hover{background:#b8125f;transform:translateY(-1px)}
@@ -588,7 +588,7 @@ renderFav();renderCart();draw();
  const mk=y=>({x:Math.random()*W,y:y==null?Math.random()*H:y,r:.7+Math.random()*2.2,s:.18+Math.random()*.4,d:Math.random()*6.28,a:.3+Math.random()*.5});
  size();const N=W<600?20:34;for(let i=0;i<N;i++)F.push(mk());
  const tick=()=>{if(run){x.clearRect(0,0,W,H);for(const f of F){f.y+=f.s;f.d+=.008;f.x+=Math.sin(f.d)*.22;if(f.y>H+6)Object.assign(f,mk(-6));x.beginPath();x.fillStyle='rgba(255,255,255,'+f.a+')';x.shadowColor='rgba(255,214,232,.9)';x.shadowBlur=f.r*3;x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}requestAnimationFrame(tick)};
- addEventListener('resize',size);let vis=true;
+ addEventListener('resize',size);if('ResizeObserver' in window)new ResizeObserver(size).observe(c.parentNode);const im=c.parentNode.querySelector('img');if(im&&!im.complete)im.addEventListener('load',size);let vis=true;
  if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;run=vis&&!document.hidden}).observe(c.parentNode);
  document.addEventListener('visibilitychange',()=>{run=vis&&!document.hidden});tick()})();
 
