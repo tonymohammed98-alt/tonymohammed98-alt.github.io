@@ -253,8 +253,8 @@ footer{background:var(--plum);color:#e9d3de;padding:52px 0 110px;font-size:14px}
 .rec .acts button{font-size:12.5px;font-weight:600;border:1px solid var(--plum);border-radius:999px;padding:5px 12px;color:var(--plum);white-space:nowrap}
 .rec .acts button.pk{background:var(--pink);border-color:var(--pink);color:#fff}
 .again{margin-top:16px;font-size:14px;color:var(--plum);font-weight:600;text-decoration:underline}
-.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:6px 0 16px}
-.slot{aspect-ratio:3/4;border-radius:10px;border:1.5px dashed var(--pink2);background:#fff7fa;display:grid;place-items:center;overflow:hidden;position:relative;font-size:12px;color:var(--mute)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.slot{width:74px;flex:0 0 74px;aspect-ratio:3/4;border-radius:10px;border:1.5px dashed var(--pink2);background:#fff7fa;display:grid;place-items:center;overflow:hidden;position:relative;font-size:12px;color:var(--mute)}
 .slot img{width:100%;height:100%;object-fit:cover}
 .slot button{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--plum);font-size:13px;line-height:1;box-shadow:0 2px 6px #0002}
 .sizes{display:flex;gap:6px;margin-bottom:14px}
@@ -560,7 +560,7 @@ function openGift(){let size=3,sel=[];
  const lbl=g=>g.v?(g.p.id==='gissah'?'قصة '+g.v.n:g.v.n):g.p.n;
  const r=()=>{box.innerHTML=`<button class="mclose" data-mx aria-label="إغلاق">×</button><div class="sheet"><span class="eyebrow en">Gift box</span><h3>اعملي بوكس هديتك</h3><p class="sub">اختاري حجم البوكس، وبعدين دوسي على المنتجات اللي عايزاها جواه.</p>
   <div class="sizes">${[3,6].map(n=>`<button class="v${size===n?' on':''}" data-size="${n}">بوكس ${n} قطع</button>`).join('')}</div>
-  <div class="slots" style="grid-template-columns:repeat(${size},1fr)">${Array.from({length:size},(_,i)=>{const g=sel[i];return `<div class="slot">${g?`${thumb(g.p,g.v)}<button data-rm="${i}" aria-label="شيلي">×</button>`:(i+1)}</div>`}).join('')}</div>
+  <div class="slots">${Array.from({length:size},(_,i)=>{const g=sel[i];return `<div class="slot">${g?`${thumb(g.p,g.v)}<button data-rm="${i}" aria-label="شيلي">×</button>`:(i+1)}</div>`}).join('')}</div>
   <p class="sub" style="margin-bottom:10px">${sel.length}/${size} — ${sel.length?sel.map(lbl).join('، '):'لسه مختارتيش'}</p>
   <div class="picks">${GIFT.map((g,i)=>`<button class="pick" data-pk="${i}"><div class="im">${thumb(g.p,g.v)}</div><span>${esc(lbl(g))}</span></button>`).join('')}</div>
   <div class="boxbar"><button class="btn o" data-bcart ${sel.length<size?'disabled style="opacity:.5"':''}>ضيفي البوكس للسلة</button><a class="btn w" target="_blank" rel="noopener" ${sel.length<size?'aria-disabled="true" style="opacity:.5;pointer-events:none"':''} href="${waLink(`السلام عليكم، عايزة بوكس هدية ${size} قطع من 2M For Girls:\n${sel.map(g=>'• '+lbl(g)).join('\n')}\nممكن تأكدولي السعر والتوصيل؟`)}">اطلبي البوكس على واتساب</a></div></div>`};
