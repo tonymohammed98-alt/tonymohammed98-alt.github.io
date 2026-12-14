@@ -40,10 +40,12 @@ html:not(.nojs) .fx.in{opacity:1;transform:none}
 .ann a{text-decoration:underline;text-underline-offset:3px;color:#fcd7e7}
 
 header{position:sticky;top:0;z-index:50;background:#fbeef2ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;gap:14px}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px;gap:14px}
 .links{display:flex;gap:28px;font-size:14.5px;font-weight:600}
 .links a{color:var(--plum);opacity:.78;transition:.2s}.links a:hover{opacity:1;color:var(--pink)}
-.brand img{height:56px;width:auto}
+.brand{justify-self:start;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1}
+.brand img{height:46px;width:auto}
+.brand small{font-family:'Cormorant Garamond',serif;font-size:9px;letter-spacing:.3em;color:var(--gold);font-weight:600;white-space:nowrap}
 .icons{display:flex;gap:4px;justify-content:flex-end}
 .ib{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--plum);transition:.2s}
 .ib:hover{background:#fff}
@@ -51,16 +53,20 @@ header{position:sticky;top:0;z-index:50;background:#fbeef2ee;backdrop-filter:blu
 .ib b{position:absolute;top:2px;left:2px;background:var(--pink);color:#fff;min-width:18px;height:18px;border-radius:9px;font-size:10.5px;display:grid;place-items:center;padding:0 4px}
 .ib b:empty{display:none}
 .menu{display:none}
-@media(max-width:900px){.links{display:none}.menu{display:grid}.nav{height:64px}.brand img{height:46px}}
+@media(max-width:900px){.links{display:none}.menu{display:grid}.nav{height:66px;grid-template-columns:1fr auto}.brand img{height:40px}.brand small{font-size:8px}}
 
-.hero{background:var(--plum)}
-.hero img.art{width:100%;height:min(72vh,640px);object-fit:cover;object-position:center 35%}
-.hero .cap{text-align:center;padding:40px 22px 46px}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:28px 0 0;background:radial-gradient(110% 85% at 50% 32%,#84165a 0%,#4d1036 52%,#2c0a1f 100%)}
+.hero .art{position:relative;z-index:1;display:block;margin:0 auto;width:min(820px,90vw);height:auto;max-height:58vh;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 58%,transparent 100%)}
+.hero .snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero .cap{position:relative;z-index:3;padding:4px 22px 50px}
 .hero .txt{max-width:600px;margin:0 auto}
-.hero h1{font-size:clamp(30px,4vw,46px);margin:6px 0 8px}
-.hero p{color:var(--mute);font-size:17px;margin-bottom:24px}
+.hero .eyebrow{color:#e6bf78}
+.hero .line{width:120px;height:1px;margin:10px auto 14px;background:linear-gradient(90deg,transparent,#e6bf78,transparent)}
+.hero h1{font-size:clamp(28px,3.6vw,42px);margin:0 0 8px;color:#fff}
+.hero p{color:#f2d6e3;font-size:16.5px;margin-bottom:24px}
 .hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@media(max-width:900px){.hero img.art{height:auto;aspect-ratio:16/10}.hero .cap{padding:28px 22px 34px}}
+.hero .btn.o{border-color:#ffffffb0;color:#fff;background:transparent}.hero .btn.o:hover{background:#fff;color:var(--plum)}
+@media(max-width:900px){.hero{padding-top:14px}.hero .art{width:100%;max-height:none;-webkit-mask-image:radial-gradient(ellipse 78% 72% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 78% 72% at 50% 50%,#000 60%,transparent 100%)}.hero .cap{padding:0 20px 38px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
 .btn svg{width:19px;height:19px}
 .btn.p{background:var(--pink);color:#fff;box-shadow:0 10px 24px -12px #d81b72}.btn.p:hover{background:#b8125f;transform:translateY(-1px)}
@@ -284,25 +290,27 @@ footer{background:var(--plum);color:#e9d3de;padding:52px 0 110px;font-size:14px}
 <div class="ann">عروض رأس السنة 2027 ✦ <a target="_blank" rel="noopener" href="https://wa.me/201220474766">اطلبي على واتساب</a> والدفع عند الاستلام</div>
 
 <header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="2M For Girls"><img src="https://2mforgirls.com/__l5e/assets-v1/7f5468e5-6956-4b83-be2e-b0a18915d9b7/2m-integrated-logo.webp" alt="2M For Girls" width="92" height="46" onerror="this.onerror=null;this.src='img/logo-2m-sm.png'"><small>COSMETICS &amp; PERFUMES</small></a>
   <nav class="links"><a href="#shop" data-go="perfume">العطور</a><a href="#shop" data-go="pink">Pink</a><a href="#shop" data-go="care">العناية</a><button data-open-quiz style="font-weight:600;color:var(--pink)">اعرفي ريحتك</button></nav>
-  <button class="ib menu" id="bMenu" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="brand" href="#top" aria-label="2M For Girls"><img src="https://2mforgirls.com/__l5e/assets-v1/7f5468e5-6956-4b83-be2e-b0a18915d9b7/2m-integrated-logo.webp" alt="2M For Girls" width="112" height="56" onerror="this.onerror=null;this.src='img/logo-2m-sm.png'"></a>
   <div class="icons">
     <button class="ib" id="bSearch" aria-label="البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="ib" id="bFav" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b id="favCnt"></b></button>
     <button class="ib" id="bCart" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="cnt"></b></button>
+    <button class="ib menu" id="bMenu" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </div></header>
 
-<div class="hero" id="top">
+<section class="hero" id="top">
   <img class="art" src="https://2mforgirls.com/__l5e/assets-v1/03793b59-923e-40b9-ab78-227ac942c62d/2m-satin-art.webp" alt="2M For Girls — الشعار مع البنت بالتاج" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='img/dkhoon-line.jpg'">
-  <div class="cap" style="background:var(--bg)"><div class="txt">
-    <div class="eyebrow en">Cosmetics & Perfumes</div>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="cap"><div class="txt">
+    <div class="eyebrow en">Cosmetics &amp; Perfumes</div>
+    <div class="line"></div>
     <h1>دلّعي نفسك بريحة تشبهك</h1>
     <p>برفانات فاخرة وسكراب Pink ومنتجات عناية — ومش عارفة تختاري؟ جاوبي على 4 أسئلة ونرشحلك.</p>
     <div class="cta"><button class="btn p" data-open-quiz>اعرفي ريحتك</button><a class="btn o" href="#shop">تسوّقي كل المنتجات</a></div>
   </div></div>
-</div>
+</section>
 
 <div class="trust"><div class="wrap tl">
   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>شحن لكل مصر</span>
@@ -573,6 +581,17 @@ function openGift(){let size=3,sel=[];
  showModal(true)}
 
 renderFav();renderCart();draw();
+// soft snow, hero only; off for reduced motion, paused when hidden
+(function(){const c=document.querySelector('.hero .snow');if(!c||!c.getContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const x=c.getContext('2d');let W=0,H=0,run=true;const dpr=Math.min(window.devicePixelRatio||1,2),F=[];
+ const size=()=>{W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
+ const mk=y=>({x:Math.random()*W,y:y==null?Math.random()*H:y,r:.7+Math.random()*2.2,s:.18+Math.random()*.4,d:Math.random()*6.28,a:.3+Math.random()*.5});
+ size();const N=W<600?20:34;for(let i=0;i<N;i++)F.push(mk());
+ const tick=()=>{if(run){x.clearRect(0,0,W,H);for(const f of F){f.y+=f.s;f.d+=.008;f.x+=Math.sin(f.d)*.22;if(f.y>H+6)Object.assign(f,mk(-6));x.beginPath();x.fillStyle='rgba(255,255,255,'+f.a+')';x.shadowColor='rgba(255,214,232,.9)';x.shadowBlur=f.r*3;x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}requestAnimationFrame(tick)};
+ addEventListener('resize',size);let vis=true;
+ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;run=vis&&!document.hidden}).observe(c.parentNode);
+ document.addEventListener('visibilitychange',()=>{run=vis&&!document.hidden});tick()})();
+
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -5% 0px'});document.querySelectorAll('.fx').forEach(el=>io.observe(el))}else document.querySelectorAll('.fx').forEach(el=>el.classList.add('in'));
 </script>
 </body>
