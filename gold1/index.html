@@ -294,6 +294,18 @@ header{background:rgba(247,241,231,.96)}
 .cat-t,.offer,.bundle,.story,.visit,.pm .ph{border-radius:2px}
 .cats{gap:16px;margin-bottom:28px}
 details{border-radius:2px}
+/* best sellers rail */
+.best{padding-bottom:20px}
+.best .sh{align-items:flex-end}
+.rnav{display:flex;gap:8px}
+.rb{width:42px;height:42px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.2s}
+.rb:hover{background:var(--ink);color:#fff}
+.rb svg{width:18px;height:18px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{height:3px}.rail::-webkit-scrollbar-thumb{background:var(--gold)}
+.rail .card{flex:0 0 calc((100% - 66px)/4);scroll-snap-align:start}
+@media(max-width:1000px){.rail .card{flex-basis:calc((100% - 44px)/3)}}
+@media(max-width:700px){.rail{gap:12px}.rail .card{flex-basis:44%}.rb{width:36px;height:36px}}
 /* footer: stronger identity */
 footer{margin-top:0;padding:64px 0 96px;background:#121110;border-top:1px solid #2a2520}
 .fmark{text-align:center;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid #2a2722}
@@ -311,7 +323,7 @@ footer a{padding:5px 0;color:#d9d0bf}
  <div class="wrap hd">
   <button class="ib menu-btn" aria-label="القائمة" onclick="navOpen(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a href="#top" class="brand"><img src="img/logo.jpg" alt="Golden Bag"><div><b>Golden Bag</b><small>جولدن باج · Bags &amp; Accessories</small></div></a>
-  <nav class="main"><a href="#shop">المنتجات</a><a href="#offers">العروض</a><a href="#bundles">الأطقم</a><a href="#story">قصتنا</a><a href="#reviews">آراء العملاء</a><a href="#visit">زورونا</a></nav>
+  <nav class="main"><a href="#best">الأكثر مبيعًا</a><a href="#shop">المنتجات</a><a href="#offers">العروض</a><a href="#bundles">الأطقم</a><a href="#story">قصتنا</a><a href="#reviews">آراء العملاء</a><a href="#visit">زورونا</a></nav>
   <div class="icons">
    <button class="ib" aria-label="المفضلة" onclick="showFavs()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg><span class="cnt" id="favCnt" hidden></span></button>
    <button class="ib" aria-label="السلة" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cnt" id="cartCnt" hidden></span></button>
@@ -320,7 +332,7 @@ footer a{padding:5px 0;color:#d9d0bf}
 </header>
 <div class="drawer-nav" id="dnav" onclick="if(event.target===this)navOpen(false)"><div class="pn">
  <button class="x" onclick="navOpen(false)" aria-label="إغلاق">×</button>
- <a href="#shop" onclick="navOpen(false)">المنتجات</a><a href="#offers" onclick="navOpen(false)">العروض</a><a href="#bundles" onclick="navOpen(false)">الأطقم</a><a href="#story" onclick="navOpen(false)">قصتنا</a><a href="#reviews" onclick="navOpen(false)">آراء العملاء</a><a href="#visit" onclick="navOpen(false)">زورونا</a><a href="#faq" onclick="navOpen(false)">أسئلة شائعة</a>
+ <a href="#best" onclick="navOpen(false)">الأكثر مبيعًا</a><a href="#shop" onclick="navOpen(false)">المنتجات</a><a href="#offers" onclick="navOpen(false)">العروض</a><a href="#bundles" onclick="navOpen(false)">الأطقم</a><a href="#story" onclick="navOpen(false)">قصتنا</a><a href="#reviews" onclick="navOpen(false)">آراء العملاء</a><a href="#visit" onclick="navOpen(false)">زورونا</a><a href="#faq" onclick="navOpen(false)">أسئلة شائعة</a>
 </div></div>
 
 <main id="top">
@@ -345,6 +357,12 @@ footer a{padding:5px 0;color:#d9d0bf}
   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></i><p><b>محل حقيقي</b><span>أمريكانا بلازا زايد</span></p></div>
  </div>
 </div></div>
+
+<section id="best" class="best"><div class="wrap">
+ <div class="sh reveal"><div><span class="eyeline">BEST SELLERS</span><h2>الأكثر مبيعًا</h2><p>الموديلات اللي عميلاتنا بيطلبوها أكتر</p></div>
+  <div class="rnav"><button class="rb" data-dir="1" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><button class="rb" data-dir="-1" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
+ <div class="rail" id="bestRail"></div>
+</div></section>
 
 <section id="offers"><div class="wrap">
  <div class="sh reveal"><div><span class="eyeline">OFFERS</span><h2>العروض</h2><p>عروض المحل الحالية</p></div></div>
@@ -464,7 +482,9 @@ document.addEventListener('click',e=>{
 });
 $('#view').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;$('#grid').classList.toggle('big',!!b.dataset.v);[...$('#view').querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b))};
 $('#q').oninput=renderGrid; $('#sort').onchange=renderGrid;
-function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('gb1_favs',JSON.stringify(favs));updCounts();renderGrid();toast(favs.includes(id)?'اتضافت للمفضلة':'اتشالت من المفضلة')}
+function renderBest(){const l=prods().filter(p=>!p.soldout&&(p.badge==='best'||p.featured)).sort((a,b)=>(b.badge==='best')-(a.badge==='best')).slice(0,12);$('#best').hidden=!l.length;$('#bestRail').innerHTML=l.map(card).join('')}
+document.querySelector('#best .rnav').onclick=e=>{const b=e.target.closest('[data-dir]');if(!b)return;const r=$('#bestRail');const c=r.querySelector('.card');r.scrollBy({left:(c?c.offsetWidth+22:300)*Number(b.dataset.dir),behavior:'smooth'})};
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('gb1_favs',JSON.stringify(favs));updCounts();renderGrid();renderBest();toast(favs.includes(id)?'اتضافت للمفضلة':'اتشالت من المفضلة')}
 function showFavs(){onlyFav=true;cat='all';renderChips();renderGrid();location.hash='shop'}
 /* offers, bundles, reviews */
 function renderOffers(){const l=(D.offers||[]).filter(o=>o.active);$('#offers').hidden=!l.length;$('#offerList').innerHTML=l.map(o=>`<div class="offer reveal"><img loading="lazy" src="${esc(o.img)}" alt=""><div class="tx"><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p><a class="btn btn-gold" target="_blank" rel="noopener" href="${GB.wa(S.whatsapp,'السلام عليكم، عايزة أعرف تفاصيل عرض: '+o.title)}">اسألي على العرض</a></div></div>`).join('')}
@@ -527,7 +547,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('#lb')
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
-initStatic();renderCats();renderChips();renderGrid();renderOffers();renderBundles();renderReviews();updCounts();observe();
+initStatic();renderBest();renderCats();renderChips();renderGrid();renderOffers();renderBundles();renderReviews();updCounts();observe();
 const m=location.hash.match(/^#p=(.+)/); if(m) openProduct(decodeURIComponent(m[1]));
 </script>
 </body>
