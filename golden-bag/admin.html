@@ -77,14 +77,14 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <aside id="side">
  <div class="logo"><img src="img/logo.jpg" alt=""><div><b>Golden Bag</b><small>لوحة التحكم</small></div></div>
  <nav id="nav">
-  <button data-t="dash" class="on">📊 الرئيسية</button>
-  <button data-t="products">👜 المنتجات</button>
-  <button data-t="orders">🧾 الطلبات</button>
-  <button data-t="offers">🔥 العروض</button>
-  <button data-t="bundles">🎁 الأطقم</button>
-  <button data-t="ann">📢 الإعلانات</button>
-  <button data-t="reviews">⭐ آراء العملاء</button>
-  <button data-t="settings">⚙️ الإعدادات</button>
+  <button data-t="dash" class="on">الرئيسية</button>
+  <button data-t="products">المنتجات</button>
+  <button data-t="orders">الطلبات</button>
+  <button data-t="offers">العروض</button>
+  <button data-t="bundles">الأطقم</button>
+  <button data-t="ann">الإعلانات</button>
+  <button data-t="reviews">آراء العملاء</button>
+  <button data-t="settings">الإعدادات</button>
  </nav>
  <div class="ext"><a href="./" target="_blank">↗ افتح المتجر</a><a href="#" onclick="logout()">خروج</a></div>
 </aside>
@@ -99,7 +99,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 let D=GB.load(); const $=s=>document.querySelector(s), esc=GB.esc; let tab='dash';
 const STATUSES=['جديد','مؤكد','بيتجهز','اتشحن','اتسلم','ملغي','مرتجع/استبدال'];
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1700)}
-function save(msg){GB.save(D);toast(msg||'اتحفظ ✅');render()}
+function save(msg){GB.save(D);toast(msg||'اتحفظ');render()}
 function doLogin(e){e.preventDefault();if($('#pw').value==='golden2026'){sessionStorage.setItem('gb_admin','1');start()}else toast('كلمة السر غلط');return false}
 function logout(){sessionStorage.removeItem('gb_admin');location.reload()}
 function start(){$('#login').hidden=true;$('#app').hidden=false;render()}
@@ -109,14 +109,14 @@ const demo=`<div class="demo">نسخة عرض: التعديلات بتتحفظ �
 function render(){({dash,products,orders,offers,bundles,ann,reviews,settings})[tab]()}
 /* dashboard */
 function dash(){const o=GB.orders(),p=D.products;const neu=o.filter(x=>x.status==='جديد').length;const rev=o.filter(x=>!['ملغي','مرتجع/استبدال'].includes(x.status)).reduce((s,x)=>s+(x.total||0),0);
- $('#main').innerHTML=head('أهلًا 👋','ملخص المتجر النهارده')+demo+`<div class="cards"><div class="kpi"><span>طلبات جديدة</span><b>${neu}</b></div><div class="kpi"><span>كل الطلبات</span><b>${o.length}</b></div><div class="kpi"><span>المبيعات المسجلة</span><b>${GB.money(rev)||'0'}</b></div><div class="kpi"><span>المنتجات</span><b>${p.length}</b><span>${p.filter(x=>x.soldout).length} نفدت</span></div></div>
+ $('#main').innerHTML=head('أهلًا','ملخص المتجر النهارده')+demo+`<div class="cards"><div class="kpi"><span>طلبات جديدة</span><b>${neu}</b></div><div class="kpi"><span>كل الطلبات</span><b>${o.length}</b></div><div class="kpi"><span>المبيعات المسجلة</span><b>${GB.money(rev)||'0'}</b></div><div class="kpi"><span>المنتجات</span><b>${p.length}</b><span>${p.filter(x=>x.soldout).length} نفدت</span></div></div>
  <div class="box"><h3>آخر الطلبات</h3>${o.length?ordersTable(o.slice(0,5)):'<p class="sub">لسه مفيش طلبات. أول ما عميلة تبعت طلب من الموقع هيظهر هنا، وتقدري تضيفي طلبات واتساب وإنستجرام بإيدك.</p>'}</div>
  <div class="box"><h3>منتجات من غير سعر (${p.filter(x=>!x.price).length})</h3><p class="sub">ضيفي الأسعار عشان تظهر للعملاء بدل "اسألي عن السعر".</p><button class="btn b-dark" onclick="tab='products';render()">روحي للمنتجات</button></div>`}
 /* products */
 function products(){const q=(window._pq||'');const c=(window._pc||'');
  const l=D.products.filter(p=>(!q||p.name.includes(q)||(p.code||'').includes(q))&&(!c||p.cat===c));
  $('#main').innerHTML=head('المنتجات',`${D.products.length} منتج`,'<button class="btn b-gold" onclick="editProduct()">+ منتج جديد</button>')+`<div class="box"><div class="bar"><input placeholder="بحث بالاسم أو الكود" value="${esc(q)}" oninput="window._pq=this.value;products();this.focus();this.setSelectionRange(99,99)"><select onchange="window._pc=this.value;products()"><option value="">كل الأقسام</option>${Object.entries(GB.CATS).map(([k,v])=>`<option value="${k}" ${k===c?'selected':''}>${v}</option>`).join('')}</select></div>
- <div class="tw"><table><tr><th></th><th>المنتج</th><th>القسم</th><th>السعر</th><th>الحالة</th><th>مميز</th><th></th></tr>${l.map(p=>`<tr><td><img src="${esc(p.img)}" alt=""></td><td><b>${esc(p.name)}</b>${p.code?`<br><small>كود ${esc(p.code)}</small>`:''}</td><td>${GB.CATS[p.cat]||''}</td><td>${p.price?GB.money(p.price):'<span class="tag">بدون سعر</span>'}${p.old?`<br><s style="color:#999">${GB.money(p.old)}</s>`:''}</td><td><button class="tag ${p.soldout?'no':'ok'}" onclick="flip('${p.id}','soldout')">${p.soldout?'نفدت':'متاحة'}</button>${p.hidden?' <span class="tag">مخفي</span>':''}</td><td><button onclick="flip('${p.id}','featured')">${p.featured?'⭐':'☆'}</button></td><td><button class="btn b-line" onclick="editProduct('${p.id}')">تعديل</button></td></tr>`).join('')}</table></div></div>`}
+ <div class="tw"><table><tr><th></th><th>المنتج</th><th>القسم</th><th>السعر</th><th>الحالة</th><th>مميز</th><th></th></tr>${l.map(p=>`<tr><td><img src="${esc(p.img)}" alt=""></td><td><b>${esc(p.name)}</b>${p.code?`<br><small>كود ${esc(p.code)}</small>`:''}</td><td>${GB.CATS[p.cat]||''}</td><td>${p.price?GB.money(p.price):'<span class="tag">بدون سعر</span>'}${p.old?`<br><s style="color:#999">${GB.money(p.old)}</s>`:''}</td><td><button class="tag ${p.soldout?'no':'ok'}" onclick="flip('${p.id}','soldout')">${p.soldout?'نفدت':'متاحة'}</button>${p.hidden?' <span class="tag">مخفي</span>':''}</td><td><button onclick="flip('${p.id}','featured')">${p.featured?'★':'☆'}</button></td><td><button class="btn b-line" onclick="editProduct('${p.id}')">تعديل</button></td></tr>`).join('')}</table></div></div>`}
 function flip(id,k){const p=D.products.find(x=>x.id===id);p[k]=!p[k];save()}
 function imgPicker(cur,key){return `<div class="f"><label>الصورة</label><div style="display:flex;gap:12px;align-items:center"><img class="prev" id="prev_${key}" src="${esc(cur||'img/logo.jpg')}" alt=""><div style="flex:1;display:grid;gap:8px"><input type="file" accept="image/*" onchange="readImg(this,'${key}')"><input id="img_${key}" value="${esc(cur||'')}" placeholder="أو لينك صورة" oninput="$('#prev_${key}').src=this.value"></div></div></div>`}
 function readImg(inp,key){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.82);$('#img_'+key).value=u;$('#prev_'+key).src=u};im.src=r.result};r.readAsDataURL(f)}
@@ -184,7 +184,7 @@ function settings(){const s=D.settings;$('#main').innerHTML=head('الإعداد
  <div class="box" style="margin-top:16px"><h3>نسخ احتياطي ونقل البيانات</h3><p class="sub">صدّري الملف وابعتيه عشان يتنشر على الموقع للكل، أو استورديه على جهاز تاني.</p><div class="bar"><button class="btn b-gold" onclick="exportData()">⬇ تصدير البيانات</button><label class="btn b-line">⬆ استيراد<input type="file" accept=".json" hidden onchange="importData(this)"></label><button class="btn b-bad" onclick="if(confirm('ترجعي البيانات الأصلية؟')){GB.reset();D=GB.load();render();toast('رجعت للأصل')}">رجوع للأصل</button></div></div>`}
 function saveSettings(){const s=D.settings;['whatsapp','instagram','address','deliveryText'].forEach(k=>s[k]=$('#s_'+k).value.trim());s.deliveryFee=Number($('#s_deliveryFee').value)||null;s.onlinePay=$('#s_onlinePay').checked;save()}
 function exportData(){const b=new Blob([JSON.stringify({data:D,orders:GB.orders()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='golden-bag-data-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
-function importData(inp){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);D=j.data||j;GB.save(D);if(j.orders)GB.saveOrders(j.orders);render();toast('اتستورد ✅')}catch(e){toast('الملف مش مظبوط')}};r.readAsText(inp.files[0])}
+function importData(inp){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);D=j.data||j;GB.save(D);if(j.orders)GB.saveOrders(j.orders);render();toast('اتستورد')}catch(e){toast('الملف مش مظبوط')}};r.readAsText(inp.files[0])}
 if(sessionStorage.getItem('gb_admin'))start();
 </script>
 </body>
