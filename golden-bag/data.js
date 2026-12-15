@@ -266,7 +266,9 @@ window.GB_DEFAULT={
    "desc": "الكود 0538، المقاس 19×14 سم، بحزام كروس عريض.",
    "img": "img/p143.jpg",
    "featured": false,
-   "soldout": false
+   "soldout": false,
+   "code": "0538",
+   "size": "19×14 سم"
   },
   {
    "id": "p146",
@@ -278,7 +280,9 @@ window.GB_DEFAULT={
    "desc": "الكود t-428، المقاس 28×16 سم، معاها حزام كروس.",
    "img": "img/p146.jpg",
    "featured": true,
-   "soldout": false
+   "soldout": false,
+   "code": "t-428",
+   "size": "28×16 سم"
   },
   {
    "id": "p162",
