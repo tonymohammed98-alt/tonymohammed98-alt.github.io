@@ -391,3 +391,6 @@ footer a{padding:5px 0;color:#d9d0bf}
  .tot{margin-bottom:6px;font-size:15px}
  .side .foot .btn{padding-top:13px;padding-bottom:13px}
 }
+.form input[type=radio]{width:auto;padding:0;margin:0;flex:none;accent-color:var(--gold-ink)}
+.pay label{flex-direction:row;align-items:center}
+@media(max-width:560px){.form input:not([type=radio]),.form select{height:42px;padding:0 11px}.form textarea{min-height:58px}.pay label{min-height:40px}}
