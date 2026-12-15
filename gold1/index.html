@@ -235,6 +235,73 @@ footer a:hover{color:var(--gold2)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+/* ===== polish v2: editorial look ===== */
+body{font-size:15px}
+h1,h2,h3{letter-spacing:-.2px}
+section{padding:76px 0}
+@media(max-width:700px){section{padding:52px 0}}
+.sh{margin-bottom:30px}
+.sh h2{font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.3}
+.sh p{font-size:14.5px;margin-top:4px}
+.eyeline{font-size:10.5px;letter-spacing:4px;margin-bottom:8px}
+nav.main{gap:28px;font-weight:600;font-size:14px;letter-spacing:.2px}
+nav.main a{padding:4px 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+nav.main a:hover{border-color:var(--gold)}
+header{background:rgba(247,241,231,.96)}
+/* hero: bigger image, more air */
+.hero{grid-template-columns:.92fr 1.08fr;gap:56px;padding:70px 0 44px}
+.hero h1{font-size:clamp(34px,5vw,60px);font-weight:800;line-height:1.2;margin:16px 0 18px}
+.hero p{font-size:17.5px;line-height:1.8}
+.cta{margin-top:30px}
+.stats{margin-top:40px;gap:36px;padding-top:24px;border-top:1px solid #3a342c}
+.stats b{font-family:'Playfair Display',serif;font-weight:600;font-size:28px;color:var(--gold2)}
+.hero-img{aspect-ratio:4/5;max-height:660px;border-radius:2px;width:100%}
+.hero-img:before{content:"";position:absolute;inset:14px;border:1px solid rgba(226,203,156,.55);z-index:1;pointer-events:none}
+.hero-tag{border-radius:2px;right:28px;bottom:28px;z-index:2;letter-spacing:.3px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:26px;padding:22px 0 30px}.hero-img{aspect-ratio:4/5;max-height:72vh}.hero h1{margin-top:10px}.stats{gap:22px;margin-top:28px}.stats b{font-size:23px}}
+/* product grid: uniform, quiet cards */
+.grid{gap:44px 26px}
+.card{background:none;border:0;border-radius:0;overflow:visible}
+.card:hover{transform:none;box-shadow:none}
+.card .ph{aspect-ratio:4/5;border-radius:2px;background:#efe8dc;cursor:pointer}
+.card .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.035)}
+.badge{top:12px;right:12px;border-radius:2px;font-size:11px;letter-spacing:.3px;padding:4px 9px;background:rgba(23,23,23,.88)}
+.badge.low{background:#8e2f25;color:#fff}
+.fav{top:10px;left:10px;background:rgba(255,255,255,.82);width:34px;height:34px}
+.qa{position:absolute;inset:auto 12px 12px 12px;background:rgba(23,23,23,.9);color:#fff;padding:11px;font-size:13px;font-weight:700;letter-spacing:.3px;border-radius:2px;opacity:0;transform:translateY(8px);transition:.25s}
+.card:hover .qa{opacity:1;transform:none}
+@media(hover:none){.qa{display:none}}
+.card .bd{padding:14px 0 0;gap:4px}
+.card .nm{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:14.5px;font-weight:600;line-height:1.5;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .nm .price,.card .nm .ask{white-space:nowrap;font-size:14px;font-weight:600}
+.card .nm .price s{display:block;font-size:12px;text-align:left}
+.card .nm .ask{font-size:12.5px}
+.card .cat{font-size:12.5px;color:var(--muted)}
+.card .row{display:flex;gap:18px;margin-top:8px;padding-top:0;flex-direction:row}
+.card .row>*{flex:0 0 auto;padding:0;border-radius:0;background:none;color:var(--ink);font-size:13px;font-weight:600;border-bottom:1px solid var(--ink);line-height:1.6;text-align:start}
+.card .row a{color:#128c4b;border-color:#128c4b}
+@media(hover:hover){.card .row .add{display:none}}
+.view{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);margin-inline-start:auto}
+.view button{padding:4px 8px;font-size:13px;color:var(--muted);border-bottom:1px solid transparent}
+.view button.on{color:var(--ink);border-color:var(--ink)}
+.grid.big{grid-template-columns:repeat(2,1fr);gap:56px 34px}
+@media(max-width:700px){.grid{gap:30px 12px}.card h3{font-size:13.5px}.card .bd{padding:10px 0 0}.card .nm{flex-direction:column;gap:2px;align-items:flex-start}.card .nm .price s{display:inline;margin-inline-start:6px}.card .row{gap:14px}.card .row>*{font-size:12.5px;text-align:start}.grid.big{grid-template-columns:1fr;gap:40px}}
+.tools{margin:18px 0 30px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tools input,.tools select{border-radius:2px}
+.chip{border-radius:2px;font-size:13.5px;padding:8px 16px;background:transparent}
+.cat-t,.offer,.bundle,.story,.visit,.pm .ph{border-radius:2px}
+.cats{gap:16px;margin-bottom:28px}
+/* footer: stronger identity */
+footer{margin-top:0;padding:64px 0 96px;background:#121110;border-top:1px solid #2a2520}
+.fmark{text-align:center;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid #2a2722}
+.fmark .kicker{text-align:center;font-size:10.5px;letter-spacing:5px}
+.fmark b{display:block;font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(46px,9vw,104px);line-height:1.05;color:var(--gold2);letter-spacing:1px;margin:14px 0 10px;direction:ltr}
+.fmark span:last-child{color:#a59c8c;font-size:14px;letter-spacing:.5px}
+footer h4{font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--gold);margin-bottom:14px}
+footer a{padding:5px 0;color:#d9d0bf}
+@media(max-width:760px){footer{padding:48px 0 96px}.fmark{padding-bottom:30px;margin-bottom:30px}.ft{gap:30px}}
 </style>
 </head>
 <body>
@@ -290,6 +357,7 @@ footer a:hover{color:var(--gold2)}
  <div class="tools">
   <input id="q" type="search" placeholder="دوري على شنطة… (مثلًا: سوداء، ميني، طقم)">
   <select id="sort"><option value="">الترتيب: المميز</option><option value="new">الأحدث</option><option value="lo">السعر: الأقل</option><option value="hi">السعر: الأعلى</option></select>
+  <div class="view" id="view"><span>عرض:</span><button data-v="big">كبير</button><button data-v="" class="on">شبكة</button></div>
  </div>
  <div class="grid" id="grid"></div>
 </div></section>
@@ -328,6 +396,7 @@ footer a:hover{color:var(--gold2)}
 </main>
 
 <footer><div class="wrap">
+ <div class="fmark"><span class="kicker" style="text-align:center">THE ART OF EVERYDAY ELEGANCE</span><b>Golden Bag</b><span>أمريكانا بلازا · الشيخ زايد</span></div>
  <div class="ft">
   <div><div class="brand" style="color:#fff"><img src="img/logo.jpg" alt=""><div><b>Golden Bag</b><small style="color:#a59c8c">جولدن باج</small></div></div><p style="margin-top:12px;max-width:340px">شنط ماركات بأفضل جودة وسعر، في قلب أمريكانا بلازا الشيخ زايد.</p></div>
   <div><h4>تسوقي</h4><a href="#shop">كل الشنط</a><a href="#offers">العروض</a><a href="#bundles">الأطقم</a></div>
@@ -378,7 +447,7 @@ function renderChips(){
  $('#chips').innerHTML=list.map(([k,v])=>`<button class="chip ${k===cat?'on':''}" data-c="${k}">${v}</button>`).join('');
  $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;onlyFav=false;renderChips();renderGrid()};
 }
-function card(p){const f=favs.includes(p.id);return `<article class="card"><div class="ph" data-open="${p.id}"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}">${p.soldout?'<span class="badge so">نفدت</span>':(p.stock&&p.stock<=3)?`<span class="badge" style="background:#b03a2e;color:#fff">باقي ${p.stock}</span>`:p.badge&&GB.BADGES[p.badge]?`<span class="badge ${p.badge}">${GB.BADGES[p.badge]}</span>`:''}<button class="fav ${f?'on':''}" data-fav="${p.id}" aria-label="مفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg></button></div><div class="bd"><span class="cat">${GB.CATS[p.cat]||''}</span><h3 data-open="${p.id}" style="cursor:pointer">${esc(p.name)}</h3>${priceHtml(p)}<div class="row">${p.soldout?`<a class="wa-s" style="flex:1;text-align:center;padding:9px;border-radius:10px;font-weight:700;font-size:13px" target="_blank" rel="noopener" href="${waProduct(p)}">بلغيني لما توصل</a>`:`<button class="add" data-add="${p.id}">أضيفي للسلة</button><a class="wa-s" style="padding:9px 10px;border-radius:10px;font-weight:700;font-size:13px" target="_blank" rel="noopener" href="${waProduct(p)}" aria-label="اسألي على واتساب">واتساب</a>`}</div></div></article>`}
+function card(p){const f=favs.includes(p.id);const b=p.soldout?'<span class="badge so">نفدت</span>':(p.stock&&p.stock<=3)?`<span class="badge low">باقي ${p.stock}</span>`:p.badge&&GB.BADGES[p.badge]?`<span class="badge ${p.badge}">${GB.BADGES[p.badge]}</span>`:'';return `<article class="card"><div class="ph" data-open="${p.id}"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}">${b}<button class="fav ${f?'on':''}" data-fav="${p.id}" aria-label="مفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg></button>${p.soldout?'':`<button class="qa" data-add="${p.id}">أضيفي للسلة</button>`}</div><div class="bd"><div class="nm"><h3 data-open="${p.id}">${esc(p.name)}</h3>${priceHtml(p)}</div><span class="cat">${GB.CATS[p.cat]||''}${p.colors?' · '+esc(p.colors):''}</span><div class="row">${p.soldout?`<a target="_blank" rel="noopener" href="${waProduct(p)}">بلغيني لما توصل</a>`:`<button class="add" data-add="${p.id}">أضيفي للسلة</button><a target="_blank" rel="noopener" href="${waProduct(p)}">اسألي على واتساب</a>`}</div></div></article>`}
 function renderGrid(){
  const q=$('#q').value.trim(), so=$('#sort').value;
  let l=prods().filter(p=>(cat==='all'||p.cat===cat)&&(!onlyFav||favs.includes(p.id))&&(!q||(p.name+' '+(GB.CATS[p.cat]||'')+' '+(p.desc||'')).includes(q)));
@@ -392,6 +461,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-bundle]'); if(b){addBundle(b.dataset.bundle);return}
  const r=e.target.closest('[data-zoom]'); if(r){const lb=$('#lb');lb.querySelector('img').src=r.src;lb.classList.add('open')}
 });
+$('#view').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;$('#grid').classList.toggle('big',!!b.dataset.v);[...$('#view').querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b))};
 $('#q').oninput=renderGrid; $('#sort').onchange=renderGrid;
 function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('gb1_favs',JSON.stringify(favs));updCounts();renderGrid();toast(favs.includes(id)?'اتضافت للمفضلة':'اتشالت من المفضلة')}
 function showFavs(){onlyFav=true;cat='all';renderChips();renderGrid();location.hash='shop'}
