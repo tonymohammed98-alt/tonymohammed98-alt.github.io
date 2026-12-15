@@ -2,8 +2,8 @@
 
 The store and admin page work in two modes:
 
-- **Demo** (now): `config.js` is empty, data stays in each browser.
-- **Online**: `config.js` has a Supabase URL and key. Products and offers edited in the admin page show for every visitor, every website order is saved in the database, and the admin signs in with an email and password.
+- **Demo**: `config.js` is empty, data stays in each browser.
+- **Online** (live since 2026-12-15, project golden-bag in Mohamed Tony's Supabase, region Frankfurt): `config.js` has a Supabase URL and key. Products and offers edited in the admin page show for every visitor, every website order is saved in the database, and the admin signs in with an email and password.
 
 ## Steps (about 15 minutes, free plan)
 
@@ -21,3 +21,7 @@ The store and admin page work in two modes:
 - The anon key is public by design. The rules in `schema.sql` allow visitors only to read the catalog and add a new order.
 - Photos uploaded from the admin page are stored inside the catalog. When there are many, move them to Supabase Storage.
 - Orders still open WhatsApp for the customer, so nothing changes for the shop's routine.
+
+## Moving to the shop's account
+
+Supabase > Project Settings > General > Transfer project, to the shop's organization. The URL and keys stay the same, so the site needs no change. Don't link the project to GitHub through Supabase before the transfer.
