@@ -306,6 +306,50 @@ details{border-radius:2px}
 .rail .card{flex:0 0 calc((100% - 66px)/4);scroll-snap-align:start}
 @media(max-width:1000px){.rail .card{flex-basis:calc((100% - 44px)/3)}}
 @media(max-width:700px){.rail{gap:12px}.rail .card{flex-basis:44%}.rb{width:36px;height:36px}}
+/* review 2: hero art, reviews, footer, product polish */
+.hero-art{position:relative;padding-bottom:34px;padding-left:34px}
+.hero-inset{position:absolute;left:0;bottom:0;width:38%;aspect-ratio:4/5;margin:0;border:6px solid #1c1a17;box-shadow:0 24px 50px -20px rgba(0,0,0,.8);overflow:hidden;z-index:3;background:#1c1a17}
+.hero-inset img{width:100%;height:100%;object-fit:cover}
+.hero-inset figcaption{position:absolute;inset:auto 0 0 0;padding:20px 10px 8px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#fff;font-size:12px;font-weight:700;text-align:center}
+.hero-inset small{display:block;font:600 9px 'Playfair Display',serif;letter-spacing:3px;color:var(--gold2)}
+.hero h1{font-weight:700}
+.hero .eyebrow{font-size:13px}
+@media(max-width:860px){.hero-art{order:-1;padding:0 0 26px 26px}.hero-inset{width:34%;border-width:4px}}
+.card .qa{display:flex;gap:1px;padding:0;background:none}
+.card .qa button{flex:1;padding:11px 6px;background:rgba(23,23,23,.9);color:#fff;font-size:12.5px;font-weight:700}
+.card .qa button+button{background:rgba(255,255,255,.92);color:var(--ink)}
+.card .ph{box-shadow:inset 0 0 0 1px rgba(0,0,0,.03)}
+.card h3{min-height:3em}
+.add.ok,.qa button.ok,.btn.ok{background:var(--ok)!important;color:#fff!important}
+.card .row .add.ok{background:none!important;color:var(--ok)!important;border-color:var(--ok)}
+@media(max-width:700px){.card h3{min-height:0}}
+.rv{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:stretch}
+.rv-photo{position:relative;min-height:520px;overflow:hidden;border-radius:2px}
+.rv-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-badge{position:absolute;right:20px;bottom:20px;background:rgba(23,23,23,.86);color:#fff;padding:16px 20px;border-radius:2px;backdrop-filter:blur(6px)}
+.rv-badge b{display:block;font:600 30px 'Playfair Display',serif;color:var(--gold2);direction:ltr;text-align:right}
+.rv-badge span{font-size:13px;color:#d8cfbe}
+.rv-side{align-self:center}
+.rv-side h2{font-size:clamp(24px,3vw,30px);font-weight:700}
+.rv-sub{color:var(--muted);margin:6px 0 22px;font-size:14.5px}
+.rv-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rv-card{display:flex;flex-direction:column;gap:12px;text-align:right;background:#fff;border:1px solid var(--line);border-radius:2px;padding:20px;transition:border-color .2s,transform .2s}
+.rv-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.rv-card .q{width:22px;height:22px;color:var(--gold)}
+.rv-card p{font-size:15px;line-height:1.75;color:var(--ink);flex:1}
+.rv-who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.rv-who img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:top}
+.rv-who em{font-style:normal;margin-inline-start:auto;color:var(--gold);font-weight:700}
+@media(max-width:860px){.rv{grid-template-columns:1fr;gap:24px}.rv-photo{min-height:300px}.rv-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.rv-card{flex:0 0 78%;scroll-snap-align:start}}
+.ft{grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:30px}
+.fbrand p{margin-top:12px;max-width:320px;color:#bdb4a3}
+.social{display:flex;gap:10px;margin-top:18px}
+.social a{width:40px;height:40px;border:1px solid #3a342c;border-radius:50%;display:grid;place-items:center;padding:0;color:var(--gold2);transition:.2s}
+.social a:hover{background:var(--gold2);color:#121110;border-color:var(--gold2)}
+.social svg{width:18px;height:18px}
+.fline{color:#d9d0bf;padding:5px 0}
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:520px){.ft{grid-template-columns:1fr 1fr;gap:26px 18px}}
 /* footer: stronger identity */
 footer{margin-top:0;padding:64px 0 96px;background:#121110;border-top:1px solid #2a2520}
 .fmark{text-align:center;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid #2a2722}
@@ -348,7 +392,7 @@ footer a{padding:5px 0;color:#d9d0bf}
    </div>
    <div class="stats"><div><b>+700</b><span>متابعة على إنستجرام</span></div><div><b id="statCount">26</b><span>موديل في المتجر</span></div><div><b>100%</b><span>ضمان ضد العيوب</span></div></div>
   </div>
-  <div class="hero-img reveal"><img src="img/p23.jpg" alt="شنطة من جولدن باج"><div class="hero-tag"><b>وصل جديد</b> كل أسبوع</div></div>
+  <div class="hero-art reveal"><div class="hero-img"><img src="img/p23.jpg" alt="شنطة من جولدن باج"></div><figure class="hero-inset"><img src="img/p30.jpg" alt="شنطة ميني من جولدن باج"><figcaption><small>NEW IN</small>وصل جديد كل أسبوع</figcaption></figure></div>
  </div>
  <div class="trust">
   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></i><p><b>ضمان المحل</b><span>ضد عيوب الصناعة</span></p></div>
@@ -388,8 +432,13 @@ footer a{padding:5px 0;color:#d9d0bf}
 </div></section>
 
 <section id="reviews"><div class="wrap">
- <div class="sh reveal"><div><span class="eyeline">LOVED BY OUR CLIENTS</span><h2>آراء عميلاتنا</h2><p><span class="stars">★★★★★</span> رسايل حقيقية وصلتنا على واتساب</p></div></div>
- <div class="reviews" id="revList"></div>
+ <div class="rv reveal">
+  <div class="rv-photo"><img loading="lazy" src="img/p74.jpg" alt="شنطة من Golden Bag"><div class="rv-badge"><b>+700</b><span>عميلة بتتابعنا على إنستجرام</span></div></div>
+  <div class="rv-side">
+   <span class="eyeline">LOVED BY OUR CLIENTS</span><h2>آراء عميلاتنا</h2><p class="rv-sub">كلام عميلاتنا زي ما وصلنا على واتساب. اضغطي على أي رأي تشوفي الرسالة نفسها.</p>
+   <div class="rv-cards" id="revList"></div>
+  </div>
+ </div>
 </div></section>
 
 <section id="visit"><div class="wrap">
@@ -417,9 +466,11 @@ footer a{padding:5px 0;color:#d9d0bf}
 <footer><div class="wrap">
  <div class="fmark"><span class="kicker" style="text-align:center">THE ART OF EVERYDAY ELEGANCE</span><b>Golden Bag</b><span>أمريكانا بلازا · الشيخ زايد</span></div>
  <div class="ft">
-  <div><div class="brand" style="color:#fff"><img src="img/logo.jpg" alt=""><div><b>Golden Bag</b><small style="color:#a59c8c">جولدن باج</small></div></div><p style="margin-top:12px;max-width:340px">شنط ماركات بأفضل جودة وسعر، في قلب أمريكانا بلازا الشيخ زايد.</p></div>
-  <div><h4>تسوقي</h4><a href="#shop">كل الشنط</a><a href="#offers">العروض</a><a href="#bundles">الأطقم</a></div>
-  <div><h4>تواصلي معانا</h4><a id="ftWa" target="_blank" rel="noopener">واتساب</a><a id="ftIg" target="_blank" rel="noopener">إنستجرام</a><a href="#visit">عنوان المحل</a></div>
+  <div class="fbrand"><div class="brand" style="color:#fff"><img src="img/logo.jpg" alt=""><div><b>Golden Bag</b><small style="color:#a59c8c">جولدن باج</small></div></div><p>شنط ماركات بأفضل جودة وسعر، في قلب أمريكانا بلازا الشيخ زايد.</p>
+   <div class="social"><a id="ftIg" target="_blank" rel="noopener" aria-label="إنستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a><a id="ftWa" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a></div></div>
+  <div><h4>تسوقي</h4><a href="#best">الأكثر مبيعًا</a><a href="#shop">كل الشنط</a><a href="#offers">العروض</a><a href="#bundles">الأطقم</a></div>
+  <div><h4>خدمة العملاء</h4><a href="#faq">إزاي أطلب</a><a href="#faq">الشحن والتوصيل</a><a href="#faq">الضمان والاستبدال</a><a href="#reviews">آراء العميلات</a></div>
+  <div><h4>تواصلي معانا</h4><p class="fline">أمريكانا بلازا، الشيخ زايد</p><a id="ftPhone" dir="ltr" style="text-align:right">0106 916 4662</a><a id="ftIg2" target="_blank" rel="noopener" dir="ltr" style="text-align:right">@golden_bag_plaza</a><a href="#visit">افتحي الخريطة</a></div>
  </div>
  <div class="credit"><span>© <span id="yr"></span> Golden Bag. كل الحقوق محفوظة.</span><span>تصميم وتطوير <b>MT Bokra</b> by Mohamed Tony</span></div>
 </div></footer>
@@ -453,7 +504,7 @@ function initStatic(){
  $('#heroTitle').innerHTML=esc(S.heroTitle).replace(/(\S+)$/,'<em>$1</em>');
  $('#heroText').textContent=S.heroText; $('#addr').textContent=S.address; $('#delText').textContent=S.deliveryText||'لكل المحافظات';
  const wa=GB.wa(S.whatsapp,'السلام عليكم، عايزة أسأل عن الشنط المتاحة'); ['#heroWa','#fwa','#ftWa'].forEach(s=>$(s).href=wa);
- const ig='https://www.instagram.com/'+S.instagram+'/'; $('#igBtn').href=ig; $('#ftIg').href=ig;
+ const ig='https://www.instagram.com/'+S.instagram+'/'; $('#igBtn').href=ig; $('#ftIg').href=ig; $('#ftIg2').href=ig; $('#ftPhone').href=wa;
  $('#yr').textContent=new Date().getFullYear(); $('#statCount').textContent=prods().length;
  const a=$('#ann'); const items=(D.announcements||[]).filter(Boolean); a.innerHTML=items.map((t,i)=>`<div class="${i?'':'on'}">${esc(t)}</div>`).join(''); a.hidden=!items.length;
  let i=0; if(items.length>1) setInterval(()=>{const d=a.children;d[i].classList.remove('on');i=(i+1)%d.length;d[i].classList.add('on')},3800);
@@ -466,7 +517,7 @@ function renderChips(){
  $('#chips').innerHTML=list.map(([k,v])=>`<button class="chip ${k===cat?'on':''}" data-c="${k}">${v}</button>`).join('');
  $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;onlyFav=false;renderChips();renderGrid()};
 }
-function card(p){const f=favs.includes(p.id);const b=p.soldout?'<span class="badge so">نفدت</span>':(p.stock&&p.stock<=3)?`<span class="badge low">باقي ${p.stock}</span>`:p.badge&&GB.BADGES[p.badge]?`<span class="badge ${p.badge}">${GB.BADGES[p.badge]}</span>`:'';return `<article class="card"><div class="ph" data-open="${p.id}"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}">${b}<button class="fav ${f?'on':''}" data-fav="${p.id}" aria-label="مفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg></button>${p.soldout?'':`<button class="qa" data-add="${p.id}">أضيفي للسلة</button>`}</div><div class="bd"><div class="nm"><h3 data-open="${p.id}">${esc(p.name)}</h3>${priceHtml(p)}</div><span class="cat">${GB.CATS[p.cat]||''}${p.colors?' · '+esc(p.colors):''}</span><div class="row">${p.soldout?`<a target="_blank" rel="noopener" href="${waProduct(p)}">بلغيني لما توصل</a>`:`<button class="add" data-add="${p.id}">أضيفي للسلة</button><a target="_blank" rel="noopener" href="${waProduct(p)}">اسألي على واتساب</a>`}</div></div></article>`}
+function card(p){const f=favs.includes(p.id);const b=p.soldout?'<span class="badge so">نفدت</span>':(p.stock&&p.stock<=3)?`<span class="badge low">باقي ${p.stock}</span>`:p.badge&&GB.BADGES[p.badge]?`<span class="badge ${p.badge}">${GB.BADGES[p.badge]}</span>`:'';return `<article class="card"><div class="ph" data-open="${p.id}"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}">${b}<button class="fav ${f?'on':''}" data-fav="${p.id}" aria-label="مفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg></button><div class="qa">${p.soldout?'':`<button data-add="${p.id}">أضيفي للسلة</button>`}<button data-open="${p.id}">عرض سريع</button></div></div><div class="bd"><div class="nm"><h3 data-open="${p.id}">${esc(p.name)}</h3>${priceHtml(p)}</div><span class="cat">${GB.CATS[p.cat]||''}${p.colors?' · '+esc(p.colors):''}</span><div class="row">${p.soldout?`<a target="_blank" rel="noopener" href="${waProduct(p)}">بلغيني لما توصل</a>`:`<button class="add" data-add="${p.id}">أضيفي للسلة</button><a target="_blank" rel="noopener" href="${waProduct(p)}">اسألي على واتساب</a>`}</div></div></article>`}
 function renderGrid(){
  const q=$('#q').value.trim(), so=$('#sort').value;
  let l=prods().filter(p=>(cat==='all'||p.cat===cat)&&(!onlyFav||favs.includes(p.id))&&(!q||(p.name+' '+(GB.CATS[p.cat]||'')+' '+(p.desc||'')).includes(q)));
@@ -474,7 +525,7 @@ function renderGrid(){
  $('#grid').innerHTML=l.length?l.map(card).join(''):`<div class="empty">${onlyFav?'لسه مفيش شنط في المفضلة':'مفيش نتايج، جربي كلمة تانية'}</div>`;
 }
 document.addEventListener('click',e=>{
- const o=e.target.closest('[data-open]'); if(o&&!e.target.closest('[data-fav]')){openProduct(o.dataset.open);return}
+ const o=e.target.closest('[data-open]'); if(o&&!e.target.closest('[data-fav],[data-add]')){openProduct(o.dataset.open);return}
  const f=e.target.closest('[data-fav]'); if(f){toggleFav(f.dataset.fav);return}
  const a=e.target.closest('[data-add]'); if(a){addToCart(a.dataset.add);return}
  const b=e.target.closest('[data-bundle]'); if(b){addBundle(b.dataset.bundle);return}
@@ -489,7 +540,9 @@ function showFavs(){onlyFav=true;cat='all';renderChips();renderGrid();location.h
 /* offers, bundles, reviews */
 function renderOffers(){const l=(D.offers||[]).filter(o=>o.active);$('#offers').hidden=!l.length;$('#offerList').innerHTML=l.map(o=>`<div class="offer reveal"><img loading="lazy" src="${esc(o.img)}" alt=""><div class="tx"><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p><a class="btn btn-gold" target="_blank" rel="noopener" href="${GB.wa(S.whatsapp,'السلام عليكم، عايزة أعرف تفاصيل عرض: '+o.title)}">اسألي على العرض</a></div></div>`).join('')}
 function renderBundles(){const l=(D.bundles||[]).filter(o=>o.active);$('#bundles').hidden=!l.length;$('#bundleList').innerHTML=l.map(b=>`<div class="bundle reveal"><img loading="lazy" src="${esc(b.img)}" alt=""><div class="tx"><h3>${esc(b.title)}</h3><p>${esc(b.items)}</p><div>${b.price?`<span class="price" style="color:#fff">${GB.money(b.price)}</span>${b.old?` <s style="opacity:.6">${GB.money(b.old)}</s>`:''}`:'<span class="ask">اسألي عن سعر الطقم</span>'}</div><button class="btn btn-gold" data-bundle="${b.id}">أضيفي الطقم للسلة</button></div></div>`).join('')}
-function renderReviews(){$('#revList').innerHTML=(D.reviews||[]).map(r=>`<img loading="lazy" data-zoom src="${esc(r)}" alt="رأي عميلة على واتساب">`).join('')}
+const REVQ={'img/r1.jpg':'الشنطة جميلة جدًا ما شاء الله، وبجد انتو بقيتوا المكان الأول بالنسبالي.','img/r2.jpg':'انتو ديمًا رقم واحد والله.','img/r3.jpg':'الأوردر اللي خطف قلبي، من جوه رهيبة والكواليتي عشرة من عشرة.','img/r4.jpg':'شنطك كلها تحفة، موديل وخامة وشياكة. شكرًا بجد.'};
+function renderReviews(){$('#revList').innerHTML=(D.reviews||[]).map(r=>`<button class="rv-card" data-zoomsrc="${esc(r)}"><svg class="q" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 0 0-2 2v4h4v4H6v1a3 3 0 0 0 3-3V7zm10 0h-4a2 2 0 0 0-2 2v4h4v4h-2v1a3 3 0 0 0 3-3V7z"/></svg>${REVQ[r]?`<p>${esc(REVQ[r])}</p>`:'<p>رأي عميلة وصلنا على واتساب.</p>'}<span class="rv-who"><img src="${esc(r)}" alt="">عميلة · واتساب<em>شوفي الرسالة</em></span></button>`).join('')}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-zoomsrc]');if(!c)return;const lb=$('#lb');lb.querySelector('img').src=c.dataset.zoomsrc;lb.classList.add('open')});
 /* product modal */
 function openProduct(id){const p=byId(id);if(!p)return;
  const rel=prods().filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
@@ -506,7 +559,7 @@ function openProduct(id){const p=byId(id);if(!p)return;
 /* cart */
 function saveCart(){localStorage.setItem('gb1_cart',JSON.stringify(cart));updCounts()}
 function updCounts(){const n=cart.reduce((s,i)=>s+i.q,0);const c=$('#cartCnt');c.hidden=!n;c.textContent=n;const f=$('#favCnt');f.hidden=!favs.length;f.textContent=favs.length}
-function addToCart(id){const it=cart.find(i=>i.id===id);it?it.q++:cart.push({id,q:1});saveCart();toast('اتضافت للسلة');if($('#cartOv').classList.contains('open'))renderCart()}
+function addToCart(id){const it=cart.find(i=>i.id===id);it?it.q++:cart.push({id,q:1});saveCart();toast('اتضافت للسلة');document.querySelectorAll(`[data-add="${id}"]`).forEach(b=>{if(b.dataset.t)return;b.dataset.t=b.textContent;b.textContent='اتضافت للسلة';b.classList.add('ok');setTimeout(()=>{b.textContent=b.dataset.t;delete b.dataset.t;b.classList.remove('ok')},1600)});if($('#cartOv').classList.contains('open'))renderCart()}
 function addBundle(id){const b=D.bundles.find(x=>x.id===id);const k='bundle:'+id;const it=cart.find(i=>i.id===k);it?it.q++:cart.push({id:k,q:1});saveCart();toast('الطقم اتضاف للسلة')}
 function itemInfo(i){if(i.id.startsWith('bundle:')){const b=D.bundles.find(x=>'bundle:'+x.id===i.id);return b&&{name:'طقم: '+b.title,img:b.img,price:b.price}}const p=byId(i.id);return p&&{name:p.name,img:p.img,price:p.price,code:p.code}}
 document.addEventListener('change',e=>{if(e.target.id==='cGov'){const v={};['cName','cPhone','cArea','cAddr','cNote','cGov'].forEach(i=>v[i]=$('#'+i)?.value);const pay=document.querySelector('input[name=pay]:checked')?.value;renderCart();Object.entries(v).forEach(([i,x])=>{if($('#'+i))$('#'+i).value=x});if(pay)document.querySelector(`input[name=pay][value="${pay}"]`).checked=true;renderCart.keep=1}});
