@@ -24,7 +24,7 @@
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 <a class="skip" href="#shop">تخطي للمنتجات</a>
@@ -145,7 +145,7 @@
 
 <!-- cart -->
 <div class="ov" id="cartOv" onclick="if(event.target===this)closeAll()"><div class="side">
- <div class="top"><h3>سلة المشتريات</h3><button class="x" onclick="closeAll()" aria-label="إغلاق">×</button></div>
+ <div class="top"><button class="x" id="cartBack" onclick="goBack()" aria-label="رجوع" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><h3 id="cartTitle">سلة المشتريات</h3><button class="x" onclick="closeAll()" aria-label="إغلاق">×</button></div>
  <div class="body" id="cartBody"></div>
  <div class="foot" id="cartFoot"></div>
 </div></div>
@@ -154,9 +154,9 @@
 <div class="lb" id="lb" onclick="this.classList.remove('open')"><img alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=10"></script>
-<script src="config.js?v=10"></script>
-<script src="core.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="data.js?v=11"></script>
+<script src="config.js?v=11"></script>
+<script src="core.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
