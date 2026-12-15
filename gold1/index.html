@@ -53,7 +53,7 @@ nav.main a:hover{color:var(--gold)}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#b48a2c,#e3c374,#b48a2c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--muted);font-size:17px;max-width:520px}
 .cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:4px;letter-spacing:.2px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s}
 .btn:active{transform:scale(.97)}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-dark:hover{box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -61,7 +61,7 @@ nav.main a:hover{color:var(--gold)}
 .btn-line{border:1.5px solid var(--ink)}
 .btn-wa{background:#25d366;color:#fff}
 .btn svg{width:18px;height:18px}
-.hero-img{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,40,10,.45)}
+.hero-img{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,40,10,.45)}
 .hero-img img{width:100%;height:100%;object-fit:cover}
 .hero-tag{position:absolute;bottom:18px;right:18px;background:rgba(20,18,16,.82);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px}
 .hero-tag b{color:var(--gold2)}
@@ -80,6 +80,16 @@ nav.main a:hover{color:var(--gold)}
 section{padding:44px 0}
 .sh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
 .sh h2{font-size:clamp(24px,3.4vw,32px);font-weight:800}
+.eyeline{display:block;color:var(--gold);font:600 11px 'Playfair Display',serif;letter-spacing:3px;margin-bottom:4px;direction:ltr;text-align:right}
+.kicker{color:var(--gold);font:600 12px 'Playfair Display',serif;letter-spacing:3px;direction:ltr;display:block}
+.story{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff;overflow:hidden;border-radius:6px}
+.story img{width:100%;height:100%;object-fit:cover;min-height:340px;max-height:460px}
+.story .tx{padding:52px;align-self:center}
+.story h2{color:var(--gold2);font-size:clamp(28px,3.6vw,38px);line-height:1.35;margin:6px 0 12px}
+.story p{color:#cfc8bb;max-width:440px}
+.story ul{list-style:none;margin:18px 0 24px;display:grid;gap:8px;color:#e9e1d0}
+.story li:before{content:'';display:inline-block;width:18px;height:1px;background:var(--gold);vertical-align:middle;margin-left:10px}
+@media(max-width:860px){.story{grid-template-columns:1fr}.story img{min-height:240px;max-height:300px}.story .tx{padding:26px}}
 .sh p{color:var(--muted)}
 .sh a{color:var(--gold);font-weight:700;white-space:nowrap}
 /* chips */
@@ -94,7 +104,7 @@ section{padding:44px 0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card h3{font-size:14px}.card .bd{padding:10px}.card .row{flex-direction:column}.card .row>*{text-align:center}.brand small{display:none}.brand b{font-size:19px}}
-.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card{background:#fffdfa;border-radius:6px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(60,40,10,.35)}
 .card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#f3ede2}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -118,7 +128,7 @@ section{padding:44px 0}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
 /* offers & bundles */
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.offer{position:relative;border-radius:20px;overflow:hidden;min-height:230px;display:flex;align-items:flex-end;color:#fff}
+.offer{position:relative;border-radius:6px;overflow:hidden;min-height:230px;display:flex;align-items:flex-end;color:#fff}
 .offer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .offer:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.05) 70%)}
 .offer .tx{position:relative;z-index:1;padding:22px}
@@ -126,7 +136,7 @@ section{padding:44px 0}
 .offer p{font-size:14.5px;opacity:.92;margin:4px 0 12px}
 .bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:860px){.bundles{grid-template-columns:1fr}}
-.bundle{background:var(--ink);color:#fff;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:120px 1fr;align-items:stretch}
+.bundle{background:var(--ink);color:#fff;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:120px 1fr;align-items:stretch}
 .bundle img{width:100%;height:100%;object-fit:cover;min-height:150px}
 .bundle .tx{padding:16px;display:flex;flex-direction:column;gap:6px}
 .bundle h3{color:var(--gold2);font-size:17px}
@@ -137,7 +147,7 @@ section{padding:44px 0}
 .reviews img{height:330px;width:auto;border-radius:16px;scroll-snap-align:start;border:1px solid var(--line);cursor:zoom-in}
 .stars{color:var(--gold);font-size:20px;letter-spacing:2px}
 /* visit */
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--ink);color:#fff;border-radius:26px;padding:34px;align-items:center}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--ink);color:#fff;border-radius:6px;padding:34px;align-items:center}
 .visit h2{color:var(--gold2);font-size:28px}
 .visit p{opacity:.85;margin:8px 0 18px}
 .visit .map{border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#222}
@@ -216,7 +226,7 @@ footer a:hover{color:var(--gold2)}
  <div class="wrap hd">
   <button class="ib menu-btn" aria-label="القائمة" onclick="navOpen(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a href="#top" class="brand"><img src="img/logo.jpg" alt="Golden Bag"><div><b>Golden Bag</b><small>جولدن باج · Bags &amp; Accessories</small></div></a>
-  <nav class="main"><a href="#shop">المنتجات</a><a href="#offers">العروض</a><a href="#bundles">الأطقم</a><a href="#reviews">آراء العملاء</a><a href="#visit">زورونا</a></nav>
+  <nav class="main"><a href="#shop">المنتجات</a><a href="#offers">العروض</a><a href="#bundles">الأطقم</a><a href="#story">قصتنا</a><a href="#reviews">آراء العملاء</a><a href="#visit">زورونا</a></nav>
   <div class="icons">
    <button class="ib" aria-label="المفضلة" onclick="showFavs()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg><span class="cnt" id="favCnt" hidden></span></button>
    <button class="ib" aria-label="السلة" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cnt" id="cartCnt" hidden></span></button>
@@ -225,18 +235,18 @@ footer a:hover{color:var(--gold2)}
 </header>
 <div class="drawer-nav" id="dnav" onclick="if(event.target===this)navOpen(false)"><div class="pn">
  <button class="x" onclick="navOpen(false)" aria-label="إغلاق">×</button>
- <a href="#shop" onclick="navOpen(false)">المنتجات</a><a href="#offers" onclick="navOpen(false)">العروض</a><a href="#bundles" onclick="navOpen(false)">الأطقم</a><a href="#reviews" onclick="navOpen(false)">آراء العملاء</a><a href="#visit" onclick="navOpen(false)">زورونا</a><a href="#faq" onclick="navOpen(false)">أسئلة شائعة</a>
+ <a href="#shop" onclick="navOpen(false)">المنتجات</a><a href="#offers" onclick="navOpen(false)">العروض</a><a href="#bundles" onclick="navOpen(false)">الأطقم</a><a href="#story" onclick="navOpen(false)">قصتنا</a><a href="#reviews" onclick="navOpen(false)">آراء العملاء</a><a href="#visit" onclick="navOpen(false)">زورونا</a><a href="#faq" onclick="navOpen(false)">أسئلة شائعة</a>
 </div></div>
 
 <main id="top">
 <div class="wrap">
  <div class="hero">
   <div class="reveal">
-   <span class="eyebrow">أمريكانا بلازا · الشيخ زايد</span>
+   <span class="kicker">THE ART OF EVERYDAY ELEGANCE</span><span class="eyebrow" style="margin-top:6px">أمريكانا بلازا · الشيخ زايد</span>
    <h1 id="heroTitle"></h1>
    <p id="heroText"></p>
    <div class="cta">
-    <a href="#shop" class="btn btn-dark">تسوقي دلوقتي</a>
+    <a href="#shop" class="btn btn-dark">اكتشفي المجموعة</a>
     <a id="heroWa" target="_blank" rel="noopener" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>اطلبي على واتساب</a>
    </div>
    <div class="stats"><div><b>+700</b><span>متابعة على إنستجرام</span></div><div><b id="statCount">26</b><span>موديل في المتجر</span></div><div><b>100%</b><span>ضمان ضد العيوب</span></div></div>
@@ -252,12 +262,12 @@ footer a:hover{color:var(--gold2)}
 </div>
 
 <section id="offers"><div class="wrap">
- <div class="sh reveal"><div><h2>العروض</h2><p>عروض المحل الحالية</p></div></div>
+ <div class="sh reveal"><div><span class="eyeline">OFFERS</span><h2>العروض</h2><p>عروض المحل الحالية</p></div></div>
  <div class="offers" id="offerList"></div>
 </div></section>
 
 <section id="shop"><div class="wrap">
- <div class="sh reveal"><div><h2>تسوقي الشنط</h2><p>اختاري الموديل واطلبيه على واتساب في ثانية</p></div></div>
+ <div class="sh reveal"><div><span class="eyeline">THE COLLECTION</span><h2>تسوقي الشنط</h2><p>اختاري الموديل واطلبيه على واتساب في ثانية</p></div></div>
  <div class="chips" id="chips"></div>
  <div class="tools">
   <input id="q" type="search" placeholder="دوري على شنطة… (مثلًا: سوداء، ميني، طقم)">
@@ -266,20 +276,21 @@ footer a:hover{color:var(--gold2)}
  <div class="grid" id="grid"></div>
 </div></section>
 
+<section id="story" style="padding-top:10px"><div class="wrap"><div class="story reveal"><img loading="lazy" src="img/p39.jpg" alt="شنطة من Golden Bag"><div class="tx"><span class="eyeline">OUR STORY</span><h2>اختاري قطعة تشبهك.</h2><p>في Golden Bag بنختار كل شنطة بعناية: الموديل، الخامة، واللمسة الأخيرة. وبنقدمها بأفضل جودة وسعر من محلنا في أمريكانا بلازا الشيخ زايد.</p><ul><li>براندات أصلية مختارة</li><li>ضمان ضد عيوب الصناعة</li><li>توصيل لحد باب البيت</li></ul><a href="#shop" class="btn btn-gold">تصفحي المجموعة</a></div></div></div></section>
 <section id="bundles"><div class="wrap">
- <div class="sh reveal"><div><h2>الأطقم</h2><p>شنطة ومعاها قطعها، بسعر الطقم</p></div></div>
+ <div class="sh reveal"><div><span class="eyeline">THE SETS</span><h2>الأطقم</h2><p>شنطة ومعاها قطعها، بسعر الطقم</p></div></div>
  <div class="bundles" id="bundleList"></div>
 </div></section>
 
 <section id="reviews"><div class="wrap">
- <div class="sh reveal"><div><h2>آراء عميلاتنا</h2><p><span class="stars">★★★★★</span> رسايل حقيقية وصلتنا على واتساب</p></div></div>
+ <div class="sh reveal"><div><span class="eyeline">LOVED BY OUR CLIENTS</span><h2>آراء عميلاتنا</h2><p><span class="stars">★★★★★</span> رسايل حقيقية وصلتنا على واتساب</p></div></div>
  <div class="reviews" id="revList"></div>
 </div></section>
 
 <section id="visit"><div class="wrap">
  <div class="visit reveal">
   <div>
-   <h2>زورينا في المحل</h2>
+   <span class="eyeline">COME SAY HELLO</span><h2>مستنيين زيارتك</h2>
    <p id="addr"></p>
    <div class="cta"><a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Americana+Plaza+Sheikh+Zayed">افتحي الخريطة</a><a id="igBtn" class="btn btn-line" style="border-color:#fff;color:#fff" target="_blank" rel="noopener">إنستجرام</a></div>
   </div>
@@ -288,7 +299,7 @@ footer a:hover{color:var(--gold2)}
 </div></section>
 
 <section id="faq"><div class="wrap" style="max-width:820px">
- <div class="sh"><div><h2>أسئلة شائعة</h2></div></div>
+ <div class="sh"><div><span class="eyeline">GOOD TO KNOW</span><h2>أسئلة شائعة</h2></div></div>
  <details><summary>إزاي أطلب؟</summary><p>اختاري الشنطة وضيفيها للسلة، اكتبي اسمك وعنوانك، واضغطي "ابعتي الطلب على واتساب". هيفتح واتساب برسالة جاهزة فيها كل التفاصيل، وإحنا بنأكد معاكي السعر والتوصيل.</p></details>
  <details><summary>التوصيل بياخد قد إيه؟</summary><p>بنوصل لحد باب البيت. ميعاد ومصاريف التوصيل بتتأكد معاكي على واتساب حسب منطقتك.</p></details>
  <details><summary>طرق الدفع إيه؟</summary><p>كاش عند الاستلام، أو تحويل إنستاباي أو محفظة. الدفع بالكارت أونلاين قريبًا.</p></details>
@@ -323,7 +334,7 @@ footer a:hover{color:var(--gold2)}
 <script src="core.js"></script>
 <script>
 const D=GB.load(), S=D.settings, $=s=>document.querySelector(s), esc=GB.esc;
-let cart=JSON.parse(localStorage.getItem('gb_cart')||'[]'), favs=JSON.parse(localStorage.getItem('gb_favs')||'[]'), cat='all', onlyFav=false;
+let cart=JSON.parse(localStorage.getItem('gb1_cart')||'[]'), favs=JSON.parse(localStorage.getItem('gb1_favs')||'[]'), cat='all', onlyFav=false;
 const prods=()=>D.products.filter(p=>!p.hidden);
 const byId=id=>D.products.find(p=>p.id===id);
 const pageUrl=()=>location.href.split('#')[0];
@@ -332,7 +343,7 @@ function priceHtml(p){return p.price?`<span class="price">${GB.money(p.price)}${
 function waProduct(p){return GB.wa(S.whatsapp,`السلام عليكم، عايزة أسأل عن: ${p.name}${p.code?` (كود ${p.code})`:''}\n${p.price?'السعر المعروض: '+GB.money(p.price)+'\n':''}${pageUrl()}#p=${p.id}`)}
 /* header bits */
 function initStatic(){
- $('#heroTitle').innerHTML=esc(S.heroTitle).replace(/(جودة وسعر)/,'<em>$1</em>');
+ $('#heroTitle').innerHTML=esc(S.heroTitle).replace(/(\S+)$/,'<em>$1</em>');
  $('#heroText').textContent=S.heroText; $('#addr').textContent=S.address; $('#delText').textContent=S.deliveryText||'لكل المحافظات';
  const wa=GB.wa(S.whatsapp,'السلام عليكم، عايزة أسأل عن الشنط المتاحة'); ['#heroWa','#fwa','#ftWa'].forEach(s=>$(s).href=wa);
  const ig='https://www.instagram.com/'+S.instagram+'/'; $('#igBtn').href=ig; $('#ftIg').href=ig;
@@ -361,7 +372,7 @@ document.addEventListener('click',e=>{
  const r=e.target.closest('[data-zoom]'); if(r){const lb=$('#lb');lb.querySelector('img').src=r.src;lb.classList.add('open')}
 });
 $('#q').oninput=renderGrid; $('#sort').onchange=renderGrid;
-function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('gb_favs',JSON.stringify(favs));updCounts();renderGrid();toast(favs.includes(id)?'اتضافت للمفضلة':'اتشالت من المفضلة')}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('gb1_favs',JSON.stringify(favs));updCounts();renderGrid();toast(favs.includes(id)?'اتضافت للمفضلة':'اتشالت من المفضلة')}
 function showFavs(){onlyFav=true;cat='all';renderChips();renderGrid();location.hash='shop'}
 /* offers, bundles, reviews */
 function renderOffers(){const l=(D.offers||[]).filter(o=>o.active);$('#offers').hidden=!l.length;$('#offerList').innerHTML=l.map(o=>`<div class="offer reveal"><img loading="lazy" src="${esc(o.img)}" alt=""><div class="tx"><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p><a class="btn btn-gold" target="_blank" rel="noopener" href="${GB.wa(S.whatsapp,'السلام عليكم، عايزة أعرف تفاصيل عرض: '+o.title)}">اسألي على العرض</a></div></div>`).join('')}
@@ -381,7 +392,7 @@ function openProduct(id){const p=byId(id);if(!p)return;
  </div></div>${rel.length?`<div style="padding:0 22px 26px"><h3 style="margin-bottom:12px">ممكن يعجبك كمان</h3><div class="grid">${rel.map(card).join('')}</div></div>`:''}`;
  openOv('#pOv'); history.replaceState(null,'','#p='+id)}
 /* cart */
-function saveCart(){localStorage.setItem('gb_cart',JSON.stringify(cart));updCounts()}
+function saveCart(){localStorage.setItem('gb1_cart',JSON.stringify(cart));updCounts()}
 function updCounts(){const n=cart.reduce((s,i)=>s+i.q,0);const c=$('#cartCnt');c.hidden=!n;c.textContent=n;const f=$('#favCnt');f.hidden=!favs.length;f.textContent=favs.length}
 function addToCart(id){const it=cart.find(i=>i.id===id);it?it.q++:cart.push({id,q:1});saveCart();toast('اتضافت للسلة');if($('#cartOv').classList.contains('open'))renderCart()}
 function addBundle(id){const b=D.bundles.find(x=>x.id===id);const k='bundle:'+id;const it=cart.find(i=>i.id===k);it?it.q++:cart.push({id:k,q:1});saveCart();toast('الطقم اتضاف للسلة')}

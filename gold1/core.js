@@ -1,6 +1,6 @@
 /* Golden Bag – shared data layer. Built by MT Bokra (Mohamed Tony). */
 (function(){
-  const KEY='gb_data_v1', OKEY='gb_orders_v1';
+  const KEY='gb1_data_v1', OKEY='gb1_orders_v1';
   const clone=o=>JSON.parse(JSON.stringify(o));
   const GB={
     CATS:{handbag:'هاند باج',crossbody:'كروس',shoulder:'شولدر',tote:'توت',mini:'ميني',clutch:'كلاتش',set:'أطقم',acc:'إكسسوارات'},
