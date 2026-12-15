@@ -93,6 +93,14 @@ section{padding:44px 0}
 .sh p{color:var(--muted)}
 .sh a{color:var(--gold);font-weight:700;white-space:nowrap}
 /* chips */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.cat-t{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;cursor:pointer;border:0;padding:0}
+.cat-t img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat-t:hover img{transform:scale(1.05)}
+.cat-t span{position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent);color:#fff;font-weight:800;font-size:16px;text-align:right}
+.cat-t small{display:block;font:600 10px 'Playfair Display',serif;letter-spacing:2px;color:var(--gold2)}
+@media(max-width:700px){.cats{grid-template-columns:1fr 1fr;gap:8px}.cat-t span{font-size:14px}}
+.done-box{text-align:center;padding:30px 10px}.done-box b{display:block;font-size:22px;margin:8px 0}.done-box .num{display:inline-block;margin:10px 0;padding:8px 18px;border:1px dashed var(--gold);border-radius:4px;font-weight:800;letter-spacing:1px;direction:ltr}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px}
@@ -268,6 +276,7 @@ footer a:hover{color:var(--gold2)}
 
 <section id="shop"><div class="wrap">
  <div class="sh reveal"><div><span class="eyeline">THE COLLECTION</span><h2>تسوقي الشنط</h2><p>اختاري الموديل واطلبيه على واتساب في ثانية</p></div></div>
+ <div class="cats" id="cats"></div>
  <div class="chips" id="chips"></div>
  <div class="tools">
   <input id="q" type="search" placeholder="دوري على شنطة… (مثلًا: سوداء، ميني، طقم)">
@@ -304,6 +313,7 @@ footer a:hover{color:var(--gold2)}
  <details><summary>التوصيل بياخد قد إيه؟</summary><p>بنوصل لحد باب البيت. ميعاد ومصاريف التوصيل بتتأكد معاكي على واتساب حسب منطقتك.</p></details>
  <details><summary>طرق الدفع إيه؟</summary><p>كاش عند الاستلام، أو تحويل إنستاباي أو محفظة. الدفع بالكارت أونلاين قريبًا.</p></details>
  <details><summary>لو فيه عيب في الشنطة؟</summary><p>المحل بيضمن الشنط ضد عيوب الصناعة. كلمينا على واتساب وإحنا نحلها.</p></details>
+ <details><summary>ينفع أستبدل الشنطة؟</summary><p>الاستبدال والاسترجاع بيتفق عليهم مع المحل على واتساب حسب حالة الشنطة. افحصي الشنطة وقت الاستلام.</p></details>
  <details><summary>ينفع أشوف الشنطة قبل ما أشتري؟</summary><p>أكيد، تقدري تزورينا في المحل في أمريكانا بلازا الشيخ زايد.</p></details>
 </div></section>
 </main>
@@ -352,6 +362,8 @@ function initStatic(){
  let i=0; if(items.length>1) setInterval(()=>{const d=a.children;d[i].classList.remove('on');i=(i+1)%d.length;d[i].classList.add('on')},3800);
 }
 /* chips & grid */
+const CAT_IMG={handbag:['img/p146.jpg','HANDBAGS'],crossbody:['img/p110.jpg','CROSSBODY'],shoulder:['img/p23.jpg','SHOULDER'],mini:['img/p30.jpg','MINI'],tote:['img/p15.jpg','TOTES'],set:['img/p06.jpg','SETS'],clutch:['img/p100.jpg','CLUTCH']};
+function renderCats(){const used=['handbag','crossbody','shoulder','mini'].filter(k=>prods().some(p=>p.cat===k));$('#cats').innerHTML=used.map(k=>`<button class="cat-t" data-cat="${k}"><img loading="lazy" src="${CAT_IMG[k][0]}" alt="${GB.CATS[k]}"><span><small>${CAT_IMG[k][1]}</small>${GB.CATS[k]} · ${prods().filter(p=>p.cat===k).length}</span></button>`).join('');$('#cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;onlyFav=false;renderChips();renderGrid();$('#chips').scrollIntoView({behavior:'smooth',block:'start'})}}
 function renderChips(){
  const used=new Set(prods().map(p=>p.cat)); const list=[['all','الكل'],...Object.entries(GB.CATS).filter(([k])=>used.has(k))];
  $('#chips').innerHTML=list.map(([k,v])=>`<button class="chip ${k===cat?'on':''}" data-c="${k}">${v}</button>`).join('');
@@ -403,7 +415,7 @@ function renderCart(){
  let tot=0, unknown=false;
  body.innerHTML=cart.map((i,ix)=>{const x=itemInfo(i);if(x.price)tot+=x.price*i.q;else unknown=true;return `<div class="ci"><img src="${esc(x.img)}" alt=""><div><h4>${esc(x.name)}</h4><div class="note">${x.price?GB.money(x.price):'السعر يتأكد على واتساب'}</div><div class="qty"><button onclick="chq(${ix},1)">+</button><span>${i.q}</span><button onclick="chq(${ix},-1)">−</button></div></div><button class="rm" onclick="chq(${ix},-99)">إزالة</button></div>`}).join('')+`
  <div class="form"><div><label>الاسم</label><input id="cName" autocomplete="name" required></div><div><label>رقم الموبايل</label><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
- <div><label>المحافظة / المنطقة</label><input id="cArea" placeholder="مثلًا: الشيخ زايد، أكتوبر، المهندسين"></div><div><label>العنوان بالتفصيل</label><textarea id="cAddr" rows="2"></textarea></div>
+ <div><label>المحافظة</label><select id="cGov"><option>القاهرة</option><option selected>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option><option>شمال سيناء</option><option>جنوب سيناء</option></select></div><div><label>المنطقة</label><input id="cArea" placeholder="مثلًا: الشيخ زايد، أكتوبر، المهندسين"></div><div><label>العنوان بالتفصيل</label><textarea id="cAddr" rows="2"></textarea></div>
  <div><label>طريقة الدفع</label><div class="pay">
  <label><input type="radio" name="pay" value="كاش عند الاستلام" checked> كاش عند الاستلام</label>
  <label><input type="radio" name="pay" value="تحويل إنستاباي"> تحويل إنستاباي</label>
@@ -420,9 +432,9 @@ function checkout(){
  const lines=cart.map(i=>{const x=itemInfo(i);return `• ${x.name}${x.code?' (كود '+x.code+')':''} × ${i.q}${x.price?' = '+GB.money(x.price*i.q):''}`});
  const tot=cart.reduce((s,i)=>{const x=itemInfo(i);return s+(x.price||0)*i.q},0);
  const id='GB'+Date.now().toString().slice(-6);
- const msg=`طلب جديد من الموقع\nرقم الطلب: ${id}\n\n${lines.join('\n')}\n${tot?'\nالإجمالي: '+GB.money(tot):''}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالمنطقة: ${v('#cArea')}\nالعنوان: ${v('#cAddr')}\nالدفع: ${pay}${v('#cNote')?'\nملاحظات: '+v('#cNote'):''}`;
- const o=GB.orders(); o.unshift({id,date:new Date().toISOString(),name,phone,area:v('#cArea'),addr:v('#cAddr'),pay,note:v('#cNote'),items:cart.map(i=>({...i,...itemInfo(i)})),total:tot,status:'جديد',source:'الموقع'}); GB.saveOrders(o);
- window.open(GB.wa(S.whatsapp,msg),'_blank'); cart=[];saveCart();renderCart();toast('تمام، كملي الإرسال على واتساب');
+ const msg=`طلب جديد من الموقع\nرقم الطلب: ${id}\n\n${lines.join('\n')}\n${tot?'\nالإجمالي: '+GB.money(tot):''}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالمحافظة: ${v('#cGov')}\nالمنطقة: ${v('#cArea')}\nالعنوان: ${v('#cAddr')}\nالدفع: ${pay}${v('#cNote')?'\nملاحظات: '+v('#cNote'):''}`;
+ const o=GB.orders(); o.unshift({id,date:new Date().toISOString(),name,phone,area:v('#cGov')+' - '+v('#cArea'),addr:v('#cAddr'),pay,note:v('#cNote'),items:cart.map(i=>({...i,...itemInfo(i)})),total:tot,status:'جديد',source:'الموقع'}); GB.saveOrders(o);
+ window.open(GB.wa(S.whatsapp,msg),'_blank'); cart=[];saveCart();$('#cartFoot').innerHTML='';$('#cartBody').innerHTML=`<div class="done-box"><b>شكرًا يا ${esc(name)}</b><p>طلبك اتجهز على واتساب. اضغطي إرسال هناك عشان يوصلنا.</p><div class="num">${id}</div><p class="note">احتفظي برقم الطلب. هنأكد معاكي السعر وميعاد التوصيل على واتساب.</p><br><button class="btn btn-dark" onclick="closeAll()">كملي التسوق</button></div>`;updCounts();
 }
 /* overlays */
 function openOv(s){closeAll(true);$(s).classList.add('open');document.body.style.overflow='hidden'}
@@ -433,7 +445,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('#lb')
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
-initStatic();renderChips();renderGrid();renderOffers();renderBundles();renderReviews();updCounts();observe();
+initStatic();renderCats();renderChips();renderGrid();renderOffers();renderBundles();renderReviews();updCounts();observe();
 const m=location.hash.match(/^#p=(.+)/); if(m) openProduct(decodeURIComponent(m[1]));
 </script>
 </body>
