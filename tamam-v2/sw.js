@@ -1,5 +1,5 @@
 // Tamam v2 service worker: serve the app from the phone's cache first, refresh it in the background.
-const CACHE = 'tamam2-v11';
+const CACHE = 'tamam2-v12';
 const SHELL = ['./', './index.html', './styles.css?v=10', './app.js?v=10', './vendor/supabase.js?v=2.49.4', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

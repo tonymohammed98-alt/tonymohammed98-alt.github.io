@@ -265,7 +265,7 @@ function softRefresh() {
   clearTimeout(refreshT);
   refreshT = setTimeout(async () => {
     const a = document.activeElement;
-    if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return softRefresh();
+    if ((a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || DRAG || document.querySelector('.swipe.swiping')) return softRefresh();
     try { await loadData(); renderMain(); } catch (e) { console.warn(e); }
   }, 600);
 }
