@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تمام · Tamam · MT Bokra</title>
+<link rel="preload" href="vendor/supabase.js?v=2.49.4" as="script">
+<meta name="description" content="Tamam: task board for managers and their team leaders. By Mohamed Tony, MT Bokra.">
+<meta name="author" content="Mohamed Tony">
+<meta name="theme-color" content="#1d5c43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tamam">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>try{var t=JSON.parse(localStorage.getItem("tamam_theme")||"{}");var d=document.documentElement;d.dataset.pal=["field","nile","blue"].indexOf(t.pal)>=0?t.pal:"field";d.dataset.dark=(t.mode==="night"||((t.mode||"auto")==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))?"1":"0";}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+<div id="app"><div class="loader"><div><div class="spin"></div>تمام · Tamam</div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="vendor/supabase.js?v=2.49.4"></script>
+<script type="module" src="app.js?v=10"></script>
+</body>
+</html>

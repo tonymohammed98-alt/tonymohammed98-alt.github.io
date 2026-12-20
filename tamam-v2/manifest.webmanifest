@@ -1,0 +1,19 @@
+{
+  "name": "Tamam · تمام by MT Bokra",
+  "short_name": "Tamam",
+  "description": "Daily and weekly task board for managers and their team leaders. By Mohamed Tony, MT Bokra.",
+  "id": "/tamam-v2/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f4",
+  "theme_color": "#1d5c43",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
