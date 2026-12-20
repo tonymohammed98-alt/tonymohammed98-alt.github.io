@@ -434,7 +434,7 @@ function vToday(m) {
   m.querySelectorAll('[data-open]').forEach(h => h.onclick = () => { const id = h.dataset.open; S.open[id] = !(S.open[id] ?? leaders().length <= 2); renderMain(); });
   wireTasks(m); wireAdd(m); wireInstall(m);
 }
-function inviteUrl() { return location.origin + location.pathname + '?join=' + (S.team?.invite_code || ''); }
+function inviteUrl() { return location.origin + location.pathname.replace(/index\.html$/, '') + '?join=' + (S.team?.invite_code || ''); }
 function vTeam(m) {
   const url = inviteUrl(), msg = (LANG === 'ar' ? `انضم لتيم «${S.team.name}» على TeamBoard: ` : `Join “${S.team.name}” on TeamBoard: `) + url;
   m.innerHTML = `
