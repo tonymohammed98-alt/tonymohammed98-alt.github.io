@@ -544,7 +544,7 @@ function enableGestures(list) {
         }
         const mx = ev.clientX - x0, my = ev.clientY - y0;
         if (!mode) {
-          if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { clearTimeout(holdT); return end(); }
+          if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { clearTimeout(holdT); if (e.pointerType === 'mouse') { startDrag(); return move(ev); } return end(); }
           if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my)) { clearTimeout(holdT); mode = 'swipe'; try { card.setPointerCapture(e.pointerId); } catch (_) {} row.classList.add('swiping'); }
         }
         if (mode === 'swipe') {
