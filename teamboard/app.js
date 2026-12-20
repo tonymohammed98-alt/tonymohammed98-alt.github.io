@@ -426,7 +426,7 @@ function vToday(m) {
       return `<div class="card">
         <div class="lhead" data-open="${l.user_id}" role="button" tabindex="0" aria-expanded="${op}" style="cursor:pointer"><div class="av" style="background:${esc(l.color)}">${esc(initials(l.display_name))}</div>
           <div style="flex:1;min-width:0"><div class="nm">${esc(l.display_name)}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted">${t('ringLbl', lp.done, lp.total)}</div></div>
-          <div class="pct">${pct}%</div><span class="muted" aria-hidden="true" style="font-size:18px">${op ? '▾' : '▸'}</span></div>
+          <div class="pct">${pct}%</div><span class="muted" aria-hidden="true" style="font-size:18px">${op ? '▾' : (LANG === 'ar' ? '◂' : '▸')}</span></div>
         ${ci ? `<div class="ci">${esc(ci.mood)} ${ci.win ? '<b>✓</b> ' + esc(ci.win) : ''}${ci.blocker ? ' · <b>⚠</b> ' + esc(ci.blocker) : ''}</div>` : ''}
         ${op ? groups(mine, true) : ''}
       </div>`;
