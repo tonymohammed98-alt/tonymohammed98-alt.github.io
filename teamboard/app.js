@@ -128,7 +128,7 @@ async function afterLogin() {
   await openTeam();
 }
 async function loadTeams() {
-  const { data, error } = await sb.from('members').select('team_id, role, display_name, color, active, teams(name, invite_code, owner_id)').eq('user_id', S.user.id).eq('active', true);
+  const { data, error } = await sb.from('members').select('team_id, role, display_name, color, active, teams!members_team_id_fkey(name, invite_code, owner_id)').eq('user_id', S.user.id).eq('active', true);
   if (error) throw error;
   S.teams = data || [];
 }
@@ -205,7 +205,8 @@ async function renderAuth(mode) {
     b.disabled = true; b.textContent = t('wait');
     const { data, error } = await sb.auth.signInWithPassword({ email: DEMO[b.dataset.demo], password: DEMO.pw });
     if (error) { b.disabled = false; return fail(error); }
-    S.user = data.user; localStorage.removeItem('tb-team'); await afterLogin();
+    S.user = data.user; localStorage.removeItem('tb-team');
+    try { await afterLogin(); } catch (x) { fail(x); b.disabled = false; b.textContent = t(b.dataset.demo === 'mgr' ? 'demoMgr' : 'demoLdr'); }
   });
   $('#sw').onclick = () => renderAuth(su ? 'signin' : 'signup');
   $('#af').onsubmit = async e => {
@@ -226,7 +227,7 @@ async function renderAuth(mode) {
       const { data, error } = await sb.auth.signInWithPassword({ email, password: pw });
       if (error) { er.textContent = t('eLogin'); b.disabled = false; b.textContent = su ? t('signup') : t('signin'); return; }
       S.user = data.user;
-      await afterLogin();
+      try { await afterLogin(); } catch (x) { fail(x); }
     } catch (x) { console.error(x); er.textContent = t('eGeneric'); b.disabled = false; b.textContent = su ? t('signup') : t('signin'); }
   };
 }
