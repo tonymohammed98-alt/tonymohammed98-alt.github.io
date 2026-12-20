@@ -422,16 +422,16 @@ function vToday(m) {
     ${L.length ? `<div class="card">${addForm(true)}</div>` : `<div class="card empty">${t('noLeaders')}</div>`}
     ${L.map(l => {
       const mine = all.filter(x => x.assignee === l.user_id), lp = progress(mine), ci = S.checkins.find(c => c.user_id === l.user_id);
-      const pct = lp.total ? Math.round(lp.done / lp.total * 100) : 0, op = S.open[l.user_id] !== false;
+      const pct = lp.total ? Math.round(lp.done / lp.total * 100) : 0, op = S.open[l.user_id] ?? L.length <= 2;
       return `<div class="card">
-        <div class="lhead" data-open="${l.user_id}" style="cursor:pointer"><div class="av" style="background:${esc(l.color)}">${esc(initials(l.display_name))}</div>
+        <div class="lhead" data-open="${l.user_id}" role="button" tabindex="0" aria-expanded="${op}" style="cursor:pointer"><div class="av" style="background:${esc(l.color)}">${esc(initials(l.display_name))}</div>
           <div style="flex:1;min-width:0"><div class="nm">${esc(l.display_name)}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted">${t('ringLbl', lp.done, lp.total)}</div></div>
-          <div class="pct">${pct}%</div></div>
+          <div class="pct">${pct}%</div><span class="muted" aria-hidden="true" style="font-size:18px">${op ? '▾' : '▸'}</span></div>
         ${ci ? `<div class="ci">${esc(ci.mood)} ${ci.win ? '<b>✓</b> ' + esc(ci.win) : ''}${ci.blocker ? ' · <b>⚠</b> ' + esc(ci.blocker) : ''}</div>` : ''}
         ${op ? groups(mine, true) : ''}
       </div>`;
     }).join('')}`;
-  m.querySelectorAll('[data-open]').forEach(h => h.onclick = () => { S.open[h.dataset.open] = S.open[h.dataset.open] === false; renderMain(); });
+  m.querySelectorAll('[data-open]').forEach(h => h.onclick = () => { const id = h.dataset.open; S.open[id] = !(S.open[id] ?? leaders().length <= 2); renderMain(); });
   wireTasks(m); wireAdd(m); wireInstall(m);
 }
 function inviteUrl() { return location.origin + location.pathname + '?join=' + (S.team?.invite_code || ''); }
