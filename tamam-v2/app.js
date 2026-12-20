@@ -510,8 +510,10 @@ async function delTask(id) {
   const { error } = await sb.rpc('delete_task', { p_id: id });
   if (error) { tk.deleted_at = null; tk.deleted_by = null; renderMain(); return fail(error); }
   toastAction(isMgr() ? t('delDoneMgr') : t('delDone'), t('undo'), async () => {
-    const { error: e2 } = await sb.rpc('restore_task', { p_id: id }); if (e2) return fail(e2);
-    tk.deleted_at = null; tk.deleted_by = null; renderMain();
+    const cur = () => S.tasks.find(x => x.id === id);
+    const c = cur(); if (c) { c.deleted_at = null; c.deleted_by = null; } renderMain();
+    const { error: e2 } = await sb.rpc('restore_task', { p_id: id });
+    if (e2) { const c2 = cur(); if (c2) { c2.deleted_at = new Date().toISOString(); } renderMain(); return fail(e2); }
   });
 }
 /* Swipe left to delete, swipe right to finish, press and hold anywhere to drag into a new order. */
