@@ -1,7 +1,8 @@
 {
-  "name": "TeamBoard by MT Bokra",
-  "short_name": "TeamBoard",
+  "name": "Tamam · تمام by MT Bokra",
+  "short_name": "Tamam",
   "description": "Daily and weekly task board for managers and their team leaders. By Mohamed Tony, MT Bokra.",
+  "id": "/tamam/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

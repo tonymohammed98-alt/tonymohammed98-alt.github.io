@@ -1,11 +1,11 @@
-// TeamBoard · by Mohamed Tony · MT Bokra
+// Tamam (تمام) · by Mohamed Tony · MT Bokra
 // Multi-team task board: a manager signs up, creates a team, invites team leaders with a link.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 
 const SB_URL = 'https://dedvynstrtvamdfzkpkd.supabase.co';
 const SB_KEY = 'sb_publishable_A2MYyifGPXEeYAG63-OONQ_3kg_gXuA';
 const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'teamboard-auth' } });
-const APP = 'TeamBoard';
+const appName = () => (LANG === 'ar' ? 'تمام' : 'Tamam');
 // Public demo accounts (a shared sample team, kept separate from real teams by row-level security)
 const DEMO = { mgr: 'manager@teamboard.example', ldr: 'karim@teamboard.example', pw: 'TeamBoard-demo-2026' };
 
@@ -38,7 +38,7 @@ const T = {
     room: 'التيم كله', roomMgr: 'المدير (خاص)', typeMsg: 'اكتب رسالة…', send: 'ابعت', noMsgs: 'لسه مفيش رسايل هنا',
     install: 'نزّل التطبيق على موبايلك', installBtn: 'تثبيت', iosHint: 'من زرار المشاركة اختار «Add to Home Screen»',
     demoTitle: 'جرّب الأول من غير حساب', demoMgr: 'جرّب كمدير', demoLdr: 'جرّب كليدر',
-    offline: 'مفيش نت دلوقتي', switchTeam: 'التيم', footer: 'TeamBoard · من MT Bokra by Mohamed Tony',
+    offline: 'مفيش نت دلوقتي', switchTeam: 'التيم', footer: 'تمام · تطبيق من MT Bokra · Mohamed Tony',
   },
   en: {
     by: 'by MT Bokra · Mohamed Tony', lang: 'ع', signout: 'Sign out',
@@ -67,12 +67,12 @@ const T = {
     room: 'Whole team', roomMgr: 'Manager (private)', typeMsg: 'Write a message…', send: 'Send', noMsgs: 'No messages here yet',
     install: 'Install the app on your phone', installBtn: 'Install', iosHint: 'Tap Share, then “Add to Home Screen”',
     demoTitle: 'Try it first, no account needed', demoMgr: 'Try as manager', demoLdr: 'Try as team leader',
-    offline: 'You are offline', switchTeam: 'Team', footer: 'TeamBoard · by MT Bokra, Mohamed Tony',
+    offline: 'You are offline', switchTeam: 'Team', footer: 'Tamam · by MT Bokra, Mohamed Tony',
   }
 };
 let LANG = localStorage.getItem('tb-lang') || 'ar';
 const t = (k, ...a) => { const v = T[LANG][k] ?? T.en[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
-function applyLang() { document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr'; }
+function applyLang() { document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr'; document.title = (LANG === 'ar' ? 'تمام' : 'Tamam') + ' · MT Bokra'; }
 applyLang();
 
 /* ---------------- helpers ---------------- */
@@ -184,7 +184,7 @@ async function renderAuth(mode) {
   const su = mode === 'signup';
   $('#app').innerHTML = `
   <div class="auth">
-    <div class="logo"><img src="icons/icon-192.png" alt=""><div><b>${APP}</b><small>${t('by')}</small></div><span class="sp"></span><button class="btn ghost sm" id="lng">${t('lang')}</button></div>
+    <div class="logo"><img src="icons/icon-192.png" alt=""><div><b>${appName()}</b><small>${t('by')}</small></div><span class="sp"></span><button class="btn ghost sm" id="lng">${t('lang')}</button></div>
     ${inv ? `<div class="invite">${esc(t('invitedTo', inv.team_name, inv.manager_name))}</div>` : code ? `<div class="invite" style="background:var(--badb)">${t('badInvite')}</div>` : `
     <h1>${t('heroTitle')}</h1><p class="lead">${t('heroLead')}</p>
     <div class="feat"><div><i>✓</i>${t('f1')}</div><div><i>✓</i>${t('f2')}</div><div><i>✓</i>${t('f3')}</div></div>`}
@@ -235,7 +235,7 @@ function renderCreateTeam() {
   const nm = S.user.user_metadata?.name || '';
   $('#app').innerHTML = `
   <div class="auth">
-    <div class="logo"><img src="icons/icon-192.png" alt=""><div><b>${APP}</b><small>${t('by')}</small></div><span class="sp"></span><button class="btn ghost sm" id="out">${t('signout')}</button></div>
+    <div class="logo"><img src="icons/icon-192.png" alt=""><div><b>${appName()}</b><small>${t('by')}</small></div><span class="sp"></span><button class="btn ghost sm" id="out">${t('signout')}</button></div>
     <h1>${t('newTeam')}</h1><p class="lead">${t('newTeamLead')}</p>
     <form id="cf" class="card" novalidate>
       <label class="field"><span>${t('teamName')}</span><input class="in" name="team" maxlength="80" required></label>
@@ -267,7 +267,7 @@ function renderBoard() {
   $('#app').innerHTML = `
   <header class="top">
     <div class="row">
-      <div class="brand"><img src="icons/icon-192.png" alt=""><div>${APP}<small>${t('by')}</small></div></div>
+      <div class="brand"><img src="icons/icon-192.png" alt=""><div>${appName()}<small>${t('by')}</small></div></div>
       <span class="sp"></span>
       <button class="chip" id="lng">${t('lang')}</button>
       <button class="chip" id="out">${t('signout')}</button>
@@ -436,7 +436,7 @@ function vToday(m) {
 }
 function inviteUrl() { return location.origin + location.pathname.replace(/index\.html$/, '') + '?join=' + (S.team?.invite_code || ''); }
 function vTeam(m) {
-  const url = inviteUrl(), msg = (LANG === 'ar' ? `انضم لتيم «${S.team.name}» على TeamBoard: ` : `Join “${S.team.name}” on TeamBoard: `) + url;
+  const url = inviteUrl(), msg = (LANG === 'ar' ? `انضم لتيم «${S.team.name}» على تطبيق تمام: ` : `Join “${S.team.name}” on Tamam: `) + url;
   m.innerHTML = `
     <div class="card"><h2>${t('inviteTitle')}</h2><p class="muted" style="margin-bottom:10px">${t('inviteLead')}</p>
       <div class="codebox"><code>${esc(url)}</code></div>
@@ -453,7 +453,7 @@ function vTeam(m) {
         ${x.role === 'leader' ? `<button class="btn sm ghost" data-rm="${x.user_id}">${t('remove')}</button>` : ''}</div>`).join('')}
     </div>`;
   $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(url); toast(t('copied')); } catch { prompt('', url); } };
-  if ($('#sh')) $('#sh').onclick = () => navigator.share({ title: 'TeamBoard', text: msg }).catch(() => {});
+  if ($('#sh')) $('#sh').onclick = () => navigator.share({ title: appName(), text: msg }).catch(() => {});
   $('#nl').onclick = async () => { if (!confirm(t('newLinkQ'))) return; const { data, error } = await sb.rpc('new_invite_code', { p_team: S.teamId }); if (error) return fail(error); S.team.invite_code = data; renderMain(); };
   $('#rn').onsubmit = async e => { e.preventDefault(); const n = String(new FormData(e.target).get('n')).trim(); if (!n) return; const { error } = await sb.from('teams').update({ name: n }).eq('id', S.teamId); if (error) return fail(error); S.team.name = n; S.me.teams.name = n; toast(t('saved')); renderBoard(); S.tab = 'team'; renderMain(); };
   m.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { if (!confirm(t('removeQ', memberName(b.dataset.rm)))) return; const { error } = await sb.from('members').update({ active: false }).eq('team_id', S.teamId).eq('user_id', b.dataset.rm); if (error) return fail(error); await loadData(); renderMain(); });
