@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جولة 360° — شقة 11.6×13.1</title>
+<meta name="claude:search" content="A photoreal 360 degree virtual tour of a furnished apartment design in a warm modern luxury style. The viewer drags to look around each room and taps floor arrows or room buttons to move between the entrance, hall, majlis, living room, kitchen, two bedrooms and two bathrooms. Dark full-screen viewer with Arabic labels, like a real-estate virtual tour.">
+<meta property="og:title" content="جولة 360° داخل شقة — تصميم Mohamed Tony · MT Bokra">
+<meta property="og:description" content="اتمشى في الشقة كأنك جواها: مجلس، ريسبشن، مطبخ، غرفتين نوم وحمامين. اسحب للّف واضغط على الأسهم للتنقّل.">
+<meta property="og:image" content="https://tonymohammed98-alt.github.io/mtbokra/tour-1/cover.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tonymohammed98-alt.github.io/mtbokra/tour-1/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f6efe4;--gold:#c99a5b;--olive:#5d6b2f;--bg:#0f0d0b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Cairo,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+#fade{position:fixed;inset:0;background:var(--bg);opacity:1;pointer-events:none;transition:opacity .45s}
+header{position:fixed;top:0;inset-inline:0;padding:14px 18px 40px;background:linear-gradient(#000a,#0000);pointer-events:none}
+header h1{margin:0;font-size:clamp(20px,4.6vw,30px);font-weight:800;line-height:1.1}
+header p{margin:2px 0 0;font-size:14px;color:#e6d6bf}
+header b{color:var(--gold);font-weight:600}
+#room{position:fixed;top:14px;inset-inline-end:18px;background:#0008;border:1px solid #c99a5b88;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+</style>
+<canvas id="view"></canvas><div id="fade"></div>
+<header><h1>جولة 360° داخل الشقة</h1><p>تصميم <b>Mohamed Tony</b> · MT Bokra — اسحب للّف، واضغط على الأسهم للتنقّل</p></header>
+<div id="room">…</div>
+
+<style>
+.hs{position:fixed;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border:0;background:none;color:var(--ink);font:inherit;padding:0;min-width:44px;min-height:44px}
+.hs i{width:54px;height:54px;border-radius:50%;background:#f6efe4d9;box-shadow:0 0 0 6px #c99a5b55;display:grid;place-items:center}
+.hs i::before{content:"";width:0;height:0;border-inline:11px solid transparent;border-bottom:16px solid #3a2c1c;transform:translateY(-2px)}
+.hs span{background:#000b;border-radius:8px;padding:2px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.hs:hover i,.hs:focus-visible i{background:#fff;box-shadow:0 0 0 8px #c99a5b99}
+.hs:focus-visible{outline:none}
+</style>
+<div id="spots"></div>
+
+<style>
+nav{position:fixed;bottom:0;inset-inline:0;padding:28px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000c)}
+#chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #f6efe455;background:#1c1712cc;color:var(--ink);font:600 15px Cairo,sans-serif;cursor:pointer}
+#chips button[aria-current=true]{background:var(--gold);border-color:var(--gold);color:#1b140c}
+#chips button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#zoom{position:fixed;inset-inline-start:14px;bottom:96px;display:flex;flex-direction:column;gap:8px}
+#zoom button{width:44px;height:44px;border-radius:50%;border:1px solid #f6efe455;background:#1c1712cc;color:var(--ink);font-size:22px;cursor:pointer}
+@media(max-width:600px){#room{display:none}header p{font-size:13px}}
+footer{position:fixed;inset-inline-start:14px;bottom:72px;font-size:12px;color:#d8c8b0aa;pointer-events:none;display:none}
+</style>
+<div id="zoom"><button id="zin" aria-label="تقريب">+</button><button id="zout" aria-label="تبعيد">−</button></div>
+<nav><div id="chips"></div></nav>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const S={
+ entrance:{n:'المدخل',p:[6.1,11.9],look:[5.8,8.0],go:[['hall',[5.8,9.6]],['bath2',[9.6,11.8]]]},
+ hall:{n:'الطرقة',p:[5.6,7.0],look:[4.5,7.0],go:[['living',[4.5,7.0]],['kitchen',[4.5,4.8]],['majlis',[5.0,8.95]],['master',[7.1,4.4]],['lobby',[8.5,5.2]],['entrance',[5.8,10.6]]]},
+ majlis:{n:'المجلس',p:[3.7,9.6],look:[0.6,10.6],go:[['hall',[5.0,8.95]]]},
+ living:{n:'الريسبشن',p:[3.8,6.4],look:[2.4,5.3],go:[['hall',[4.5,7.0]]]},
+ kitchen:{n:'المطبخ والسفرة',p:[3.9,4.15],look:[1.4,2.6],go:[['hall',[4.5,4.8]]]},
+ master:{n:'غرفة النوم الرئيسية',p:[6.0,2.6],look:[9.4,2.4],go:[['hall',[7.1,4.4]]]},
+ lobby:{n:'ممر الغرف',p:[8.5,5.2],look:[8.15,6.0],go:[['bed2',[8.15,6.0]],['mbath',[9.5,5.0]],['hall',[6.6,5.0]]]},
+ mbath:{n:'حمام الماستر',p:[10.0,4.9],look:[11.2,3.4],go:[['lobby',[9.5,5.0]]]},
+ bed2:{n:'غرفة النوم التانية',p:[7.6,7.5],look:[11.5,8.5],go:[['lobby',[8.15,6.0]]]},
+ bath2:{n:'حمام الضيوف',p:[10.4,11.5],look:[11.4,11.6],go:[['entrance',[9.6,11.8]]]}
+};
+const order=['entrance','hall','majlis','living','kitchen','master','bed2','lobby','mbath','bath2'];
+const U=(f,t)=>{const dx=t[0]-f[0],dy=-(t[1]-f[1]);let u=0.5+Math.atan2(dx,dy)/(2*Math.PI);return ((u%1)+1)%1};
+const cv=document.getElementById('view'),fade=document.getElementById('fade')||Object.assign(document.body.appendChild(document.createElement('div')),{id:'fade'});
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(75,1,0.1,100);
+const geo=new THREE.SphereGeometry(50,96,64);geo.scale(-1,1,1);
+const mat=new THREE.MeshBasicMaterial({color:0xffffff});const sph=new THREE.Mesh(geo,mat);scene.add(sph);
+const tl=new THREE.TextureLoader(),cache={};
+const tex=k=>cache[k]||(cache[k]=new Promise((res,rej)=>tl.load('pano/'+k+'.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();res(t)},undefined,rej)));
+let lon=0,lat=0,cur=null,hs=[];
+const dir=(u,la)=>{const a=2*Math.PI*u;return new THREE.Vector3(Math.cos(a)*Math.cos(la),Math.sin(la),Math.sin(a)*Math.cos(la))};
+const spotsEl=document.getElementById('spots'),roomEl=document.getElementById('room'),chips=document.getElementById('chips');
+chips.innerHTML=order.map(k=>`<button data-k="${k}">${S[k].n}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)});
+spotsEl.addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)go(b.dataset.k)});
+async function go(k,first){
+  if(k===cur)return;fade.style.opacity=1;
+  const t=await tex(k);if(!first)await new Promise(z=>setTimeout(z,250));
+  mat.map=t;mat.needsUpdate=true;cur=k;const s=S[k];
+  lon=U(s.p,s.look);lat=-0.05;cam.fov=innerWidth<innerHeight?95:75;cam.updateProjectionMatrix();
+  roomEl.textContent=s.n;
+  hs=s.go.map(([to,via])=>({to,v:dir(U(s.p,via),-0.33)}));
+  spotsEl.innerHTML=hs.map(h=>`<button class="hs" data-k="${h.to}"><i></i><span>${S[h.to].n}</span></button>`).join('');
+  [...chips.children].forEach(b=>b.setAttribute('aria-current',b.dataset.k===k));
+  chips.querySelector('[aria-current=true]')?.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  try{history.replaceState(null,'','#'+k)}catch(e){}
+  fade.style.opacity=0;s.go.forEach(([to])=>tex(to));
+}
+let drag=null;const pts=new Map();
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,lon,lat,d:null}});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(drag.d)zoom((drag.d-d)*0.12);drag.d=d;return}
+  if(!drag)return;const k=cam.fov/innerHeight*Math.PI/180;lon=drag.lon-(e.clientX-drag.x)*k/(2*Math.PI);lat=Math.max(-1.35,Math.min(1.35,drag.lat+(e.clientY-drag.y)*k))});
+const up=e=>{pts.delete(e.pointerId);if(!pts.size)drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+const zoom=d=>{cam.fov=Math.max(35,Math.min(95,cam.fov+d));cam.updateProjectionMatrix()};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY*0.04)},{passive:false});
+document.getElementById('zin').onclick=()=>zoom(-10);document.getElementById('zout').onclick=()=>zoom(10);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lon-=0.02;if(e.key==='ArrowRight')lon+=0.02});
+const ro=new ResizeObserver(()=>{const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cv.style.width=w+'px';cv.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(document.body);
+const v=new THREE.Vector3();
+r.setAnimationLoop(()=>{
+  cam.lookAt(dir(lon,lat));r.render(scene,cam);
+  const els=spotsEl.children;
+  hs.forEach((h,i)=>{const el=els[i];if(!el)return;v.copy(h.v).multiplyScalar(10).project(cam);
+    const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;el.style.display=vis?'flex':'none';
+    if(vis){el.style.left=((v.x+1)/2*innerWidth)+'px';el.style.top=((1-v.y)/2*innerHeight)+'px'}});
+});
+const start=(location.hash.slice(1) in S)?location.hash.slice(1):'entrance';go(start,true);
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k in S)go(k)});
+}
+</script>
+</body>
+</html>
