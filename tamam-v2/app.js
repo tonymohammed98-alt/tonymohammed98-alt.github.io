@@ -50,6 +50,14 @@ const T = {
     theme: 'خليها على ذوقك', colour: 'اللون', mode: 'الوضع', field: 'أخضر', nile: 'نيلي', blue: 'أزرق', day: 'نهار', night: 'ليل', auto: 'تلقائي',
     themeHint: 'التلقائي بيمشي مع إعداد الموبايل. اختيارك بيتحفظ على الجهاز ده.', done: 'تمام',
     install: 'نزّل التطبيق على موبايلك', installBtn: 'تثبيت', iosHint: 'من زرار المشاركة اختار «Add to Home Screen»',
+    account: 'حسابي', chPw: 'غيّر كلمة السر', newPw: 'كلمة السر الجديدة (8 حروف على الأقل)', pwSaved: 'كلمة السر اتغيرت',
+    privacy: 'الخصوصية', delAcc: 'امسح حسابي', delAccLead: 'هيتمسح حسابك ومهامك ورسايلك. ده مش بيترجع.',
+    delAccOwner: n => `انت صاحب تيم «${n}». لو مسحت حسابك، التيم كله هيتمسح بمهامه ورسايله عند كل الليدرز.`,
+    delType: 'اكتب «امسح» عشان تأكد', delWord: 'امسح', delConfirm: 'امسح الحساب نهائي', accDeleted: 'حسابك اتمسح', demoNoDel: 'حسابات التجربة مينفعش تتمسح',
+    forgot: 'نسيت كلمة السر؟', resetTitle: 'ادخل بكود من المدير', resetLead: 'اطلب من المدير بتاعك يعمل لك «كود دخول» من صفحة التيم. الكود بيشتغل مرة واحدة لمدة نص ساعة.',
+    codeLbl: 'الكود (6 أرقام)', resetBtn: 'غيّر كلمة السر وادخل', badCode: 'الكود غلط أو وقته خلص. اطلب كود جديد من المدير.', mgrForgot: 'لو انت المدير ونسيت كلمة السر، شوف طريقة التواصل في صفحة الخصوصية.', back: 'رجوع',
+    resetCode: 'كود دخول', codeFor: n => `كود دخول لـ ${n}`, codeLead: 'ابعته له. بيشتغل مرة واحدة لمدة نص ساعة، ويخليه يختار كلمة سر جديدة من «نسيت كلمة السر؟».',
+    codeMsg: c => `كود الدخول بتاعك على تمام: ${c}\nافتح التطبيق، دوس «نسيت كلمة السر؟»، واكتب الإيميل والكود ده. بيشتغل لمدة نص ساعة.`,
     offline: 'مفيش نت دلوقتي', switchTeam: 'التيم', footer: 'تمام · by Mohamed Tony · MT Bokra',
   },
   en: {
@@ -90,6 +98,14 @@ const T = {
     theme: 'Make it yours', colour: 'Colour', mode: 'Mode', field: 'Field green', nile: 'Nile blue', blue: 'Deep blue', day: 'Day', night: 'Night', auto: 'Auto',
     themeHint: 'Auto follows your phone’s day or night setting. Your choice is saved on this device.', done: 'Done',
     install: 'Install the app on your phone', installBtn: 'Install', iosHint: 'Tap Share, then “Add to Home Screen”',
+    account: 'My account', chPw: 'Change password', newPw: 'New password (8+ characters)', pwSaved: 'Password changed',
+    privacy: 'Privacy', delAcc: 'Delete my account', delAccLead: 'Your account, tasks and messages will be deleted. This can’t be undone.',
+    delAccOwner: n => `You own the team “${n}”. Deleting your account deletes the whole team, with its tasks and messages, for every leader.`,
+    delType: 'Type DELETE to confirm', delWord: 'DELETE', delConfirm: 'Delete account for good', accDeleted: 'Your account was deleted', demoNoDel: 'Demo accounts can’t be deleted',
+    forgot: 'Forgot password?', resetTitle: 'Sign in with a code from your manager', resetLead: 'Ask your manager to make you a “sign-in code” on the Team page. It works once, for 30 minutes.',
+    codeLbl: 'Code (6 digits)', resetBtn: 'Set new password and sign in', badCode: 'Wrong or expired code. Ask your manager for a new one.', mgrForgot: 'If you are the manager and forgot your password, see how to reach us on the Privacy page.', back: 'Back',
+    resetCode: 'Sign-in code', codeFor: n => `Sign-in code for ${n}`, codeLead: 'Send it to them. It works once, for 30 minutes, and lets them pick a new password from “Forgot password?”.',
+    codeMsg: c => `Your Tamam sign-in code: ${c}\nOpen the app, tap “Forgot password?”, and enter your email and this code. It works for 30 minutes.`,
     offline: 'You are offline', switchTeam: 'Team', footer: 'Tamam · by Mohamed Tony · MT Bokra',
   }
 };
@@ -152,6 +168,7 @@ const ICON = {
   grip: '<svg viewBox="0 0 12 18"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>',
   theme: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>',
   chat: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>',
   today: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
   week: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   checkin: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.5 3.5 1.5 3.5-1.5 3.5-1.5M9 9.5h.01M15 9.5h.01"/>',
@@ -286,6 +303,7 @@ function wireTop(root, rerender) {
   root.querySelectorAll('[data-theme]').forEach(b => b.onclick = openTheme);
   root.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => toggleLang(rerender));
   root.querySelectorAll('[data-out]').forEach(b => b.onclick = signOut);
+  root.querySelectorAll('[data-acc]').forEach(b => b.onclick = openAccount);
 }
 
 /* ---------------- auth screens ---------------- */
@@ -313,9 +331,10 @@ async function renderAuth(mode) {
       <div class="err" id="aerr"></div>
       <button class="btn wide" id="ab">${su ? t('signup') : t('signin')}</button>
       <div class="switch">${su ? t('haveAcc') : t('noAcc')} <button type="button" class="link" id="sw">${su ? t('signin') : t('signup')}</button></div>
+      ${su ? '' : `<div class="switch"><button type="button" class="link" id="fg">${t('forgot')}</button></div>`}
     </form>
     ${code ? '' : `<div class="card"><h2>${t('demoTitle')}</h2><div class="addrow" style="margin-top:6px"><button class="btn ghost" style="flex:1" data-demo="mgr">${t('demoMgr')}</button><button class="btn ghost" style="flex:1" data-demo="ldr">${t('demoLdr')}</button></div></div>`}
-    <footer>${t('footer')}</footer>
+    <footer>${t('footer')} · <a href="privacy.html">${t('privacy')}</a></footer>
   </div>`;
   wireTop($('#app'), () => renderAuth(mode));
   document.querySelectorAll('[data-demo]').forEach(b => b.onclick = async () => {
@@ -326,6 +345,7 @@ async function renderAuth(mode) {
     try { await afterLogin(); } catch (x) { fail(x); b.disabled = false; b.textContent = t(b.dataset.demo === 'mgr' ? 'demoMgr' : 'demoLdr'); }
   });
   $('#sw').onclick = () => renderAuth(su ? 'signin' : 'signup');
+  if ($('#fg')) $('#fg').onclick = renderReset;
   $('#af').onsubmit = async e => {
     e.preventDefault();
     const fd = new FormData(e.target), email = String(fd.get('email') || '').trim(), pw = String(fd.get('password') || ''), name = String(fd.get('name') || '').trim();
@@ -404,7 +424,7 @@ function renderHero() {
   if (isMgr()) sub = t('teamToday');
   else { const c = cnt(todayList(live().filter(x => x.assignee === S.user.id))); sub = t('leftToday', c.total - c.done); }
   const dateLine = new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
-  $('#hero').innerHTML = `${brandBar(`${themeBtn}<button class="tbtn" data-lang>${t('lang')}</button><button class="tbtn" data-out>${t('signout')}</button>`)}
+  $('#hero').innerHTML = `${brandBar(`${themeBtn}<button class="tbtn" data-lang>${t('lang')}</button><button class="tbtn" data-acc aria-label="${t('account')}">${ICON.user}</button>`)}
     <div class="hello"><div style="min-width:0">
       ${multi ? `<select class="teamsel" id="ts" aria-label="${t('switchTeam')}">${S.teams.map(x => `<option value="${x.team_id}" ${x.team_id === S.teamId ? 'selected' : ''}>${esc(x.teams.name)}</option>`).join('')}</select>` : ''}
       <h1>${esc(greeting())}، ${esc(S.me.display_name)}</h1><p>${esc(dateLine)} · ${esc(sub)}</p></div>
@@ -515,6 +535,90 @@ async function delTask(id) {
     const { error: e2 } = await sb.rpc('restore_task', { p_id: id });
     if (e2) { const c2 = cur(); if (c2) { c2.deleted_at = new Date().toISOString(); } renderMain(); return fail(e2); }
   });
+}
+/* ---------------- account, password and sign-in codes (store requirements) ---------------- */
+function sheet(html) {
+  const el = document.createElement('div'); el.className = 'tsheet';
+  el.innerHTML = `<div class="in" role="dialog">${html}</div>`;
+  el.onclick = e => { if (e.target === el || e.target.closest('[data-close]')) el.remove(); };
+  document.body.appendChild(el); return el;
+}
+const isDemoUser = () => /@teamboard\.example$/i.test(S.user?.email || '');
+function openAccount() {
+  const owned = S.teams.filter(x => x.teams?.owner_id === S.user.id);
+  const el = sheet(`<h3>${t('account')}</h3>
+    <div class="acc"><b>${esc(S.me?.display_name || S.user.user_metadata?.name || '')}</b><span dir="ltr">${esc(S.user.email)}</span></div>
+    <div class="lab">${t('chPw')}</div>
+    <form id="pwf" class="addrow" novalidate><input class="input" type="password" name="pw" autocomplete="new-password" dir="ltr" minlength="8" placeholder="${t('newPw')}"><button class="btn">${t('save')}</button></form>
+    <div class="err" id="pwerr"></div>
+    <div class="acclinks"><a class="btn ghost small" href="privacy.html">${t('privacy')}</a><button class="btn ghost small" data-out>${t('signout')}</button></div>
+    <div class="dz"><div class="lab">${t('delAcc')}</div>
+      <p class="hint">${owned.length ? owned.map(x => esc(t('delAccOwner', x.teams.name))).join('<br>') : t('delAccLead')}</p>
+      <label class="field"><span>${t('delType')}</span><input class="input" id="dw" autocomplete="off"></label>
+      <button class="btn danger wide" id="dab" disabled>${t('delConfirm')}</button></div>
+    <button class="btn ghost wide" data-close style="margin-top:10px">${t('done')}</button>`);
+  el.querySelector('[data-out]').onclick = signOut;
+  el.querySelector('#pwf').onsubmit = async e => {
+    e.preventDefault(); const pw = String(new FormData(e.target).get('pw') || ''), er = el.querySelector('#pwerr'); er.textContent = '';
+    if (isDemoUser()) return er.textContent = t('demoNoDel');
+    if (pw.length < 8) return er.textContent = t('eShort');
+    const { error } = await sb.auth.updateUser({ password: pw });
+    if (error) return er.textContent = t('eGeneric');
+    e.target.reset(); toast(t('pwSaved'));
+  };
+  const dw = el.querySelector('#dw'), dab = el.querySelector('#dab');
+  dw.oninput = () => { dab.disabled = dw.value.trim().toUpperCase() !== t('delWord').toUpperCase(); };
+  dab.onclick = async () => {
+    if (isDemoUser()) return toast(t('demoNoDel'));
+    dab.disabled = true; dab.textContent = t('wait');
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      const r = await fetch(SB_URL + '/functions/v1/delete-account', { method: 'POST', headers: { Authorization: 'Bearer ' + session.access_token, apikey: SB_KEY, 'Content-Type': 'application/json' }, body: '{}' });
+      if (!r.ok) throw new Error('delete failed ' + r.status);
+      clearCache(); localStorage.removeItem('tb-team'); await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+      alert(t('accDeleted')); location.reload();
+    } catch (x) { console.error(x); toast(t('eGeneric')); dab.disabled = false; dab.textContent = t('delConfirm'); }
+  };
+}
+async function makeCode(uid) {
+  const { data, error } = await sb.rpc('make_reset_code', { p_team: S.teamId, p_user: uid });
+  if (error) return fail(error);
+  const nm = memberName(uid), msg = t('codeMsg', data);
+  const el = sheet(`<h3>${esc(t('codeFor', nm))}</h3><div class="bigcode" dir="ltr">${esc(data)}</div><p class="hint">${t('codeLead')}</p>
+    <div class="acclinks"><button class="btn small" id="ccp">${t('copy')}</button><a class="btn small ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${t('whatsapp')}</a></div>
+    <button class="btn ghost wide" data-close style="margin-top:10px">${t('done')}</button>`);
+  el.querySelector('#ccp').onclick = async () => { try { await navigator.clipboard.writeText(msg); toast(t('copied')); } catch { prompt('', msg); } };
+}
+function renderReset() {
+  document.body.classList.remove('lv');
+  $('#app').innerHTML = `<header class="hero tall">${brandBar(`${themeBtn}<button class="tbtn" data-lang>${t('lang')}</button>`)}
+    <div class="hello"><div><h1>${t('resetTitle')}</h1><p>${t('resetLead')}</p></div></div></header>
+    <div class="authwrap"><form id="rsf" class="card" style="margin-top:0" novalidate>
+      <label class="field"><span>${t('email')}</span><input class="input" name="email" type="email" autocomplete="email" dir="ltr" required></label>
+      <label class="field"><span>${t('codeLbl')}</span><input class="input" name="code" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" required></label>
+      <label class="field"><span>${t('newPw')}</span><input class="input" name="password" type="password" autocomplete="new-password" dir="ltr" minlength="8" required></label>
+      <div class="err" id="rserr"></div>
+      <button class="btn wide" id="rsb">${t('resetBtn')}</button>
+      <p class="hint" style="margin-top:10px">${t('mgrForgot')}</p>
+      <div class="switch"><button type="button" class="link" id="rsback">${t('back')}</button></div>
+    </form><footer>${t('footer')} · <a href="privacy.html">${t('privacy')}</a></footer></div>`;
+  wireTop($('#app'), renderReset);
+  $('#rsback').onclick = () => renderAuth('signin');
+  $('#rsf').onsubmit = async e => {
+    e.preventDefault(); const fd = new FormData(e.target), email = String(fd.get('email') || '').trim(), code = String(fd.get('code') || '').replace(/\D/g, ''), pw = String(fd.get('password') || '');
+    const er = $('#rserr'), b = $('#rsb'); er.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return er.textContent = t('eBadEmail');
+    if (code.length !== 6) return er.textContent = t('badCode');
+    if (pw.length < 8) return er.textContent = t('eShort');
+    b.disabled = true; b.textContent = t('wait');
+    try {
+      const r = await fetch(SB_URL + '/functions/v1/reset-with-code', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify({ email, code, password: pw }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { er.textContent = j.error === 'bad_code' ? t('badCode') : j.error === 'short_password' ? t('eShort') : t('eGeneric'); b.disabled = false; b.textContent = t('resetBtn'); return; }
+      const { data, error } = await sb.auth.signInWithPassword({ email, password: pw });
+      if (error) throw error; S.user = data.user; await afterLogin();
+    } catch (x) { console.error(x); er.textContent = t('eGeneric'); b.disabled = false; b.textContent = t('resetBtn'); }
+  };
 }
 /* Swipe left to delete, swipe right to finish, press and hold anywhere to drag into a new order. */
 let DRAG = null;
@@ -702,12 +806,13 @@ function vTeam(m) {
     <div class="card"><h2>${t('members')}</h2>
       ${S.members.filter(x => x.active).map(x => `<div class="mem"><div class="av" style="--c:${esc(x.color)}">${esc(initials(x.display_name))}</div>
         <b>${esc(x.display_name)}</b><span class="pill">${x.role === 'manager' ? t('manager') : t('leader')}</span>
-        ${x.role === 'leader' ? `<button class="btn small ghost" data-rm="${x.user_id}">${t('remove')}</button>` : ''}</div>`).join('')}</div>
+        ${x.role === 'leader' ? `<button class="btn small ghost" data-code="${x.user_id}">${t('resetCode')}</button><button class="btn small ghost" data-rm="${x.user_id}">${t('remove')}</button>` : ''}</div>`).join('')}</div>
     <footer>${t('footer')}</footer>`;
   $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(url); toast(t('copied')); } catch { prompt('', url); } };
   if ($('#sh')) $('#sh').onclick = () => navigator.share({ title: t('app'), text: msg }).catch(() => {});
   $('#nl').onclick = async () => { if (!confirm(t('newLinkQ'))) return; const { data, error } = await sb.rpc('new_invite_code', { p_team: S.teamId }); if (error) return fail(error); S.team.invite_code = data; renderMain(); };
   $('#rn').onsubmit = async e => { e.preventDefault(); const n = String(new FormData(e.target).get('n')).trim(); if (!n) return; const { error } = await sb.from('teams').update({ name: n }).eq('id', S.teamId); if (error) return fail(error); S.team.name = n; S.me.teams.name = n; toast(t('saved')); renderMain(); };
+  m.querySelectorAll('[data-code]').forEach(b => b.onclick = () => makeCode(b.dataset.code));
   m.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { if (!confirm(t('removeQ', memberName(b.dataset.rm)))) return; const { error } = await sb.from('members').update({ active: false }).eq('team_id', S.teamId).eq('user_id', b.dataset.rm); if (error) return fail(error); await loadData(); renderMain(); });
 }
 const rvPeriod = r => r.repeat === 'daily' ? 'd' + today() : r.repeat === 'weekly' ? 'w' + weekStart() : 'once';
