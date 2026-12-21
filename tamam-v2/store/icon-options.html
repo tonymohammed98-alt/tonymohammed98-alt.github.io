@@ -1,0 +1,47 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Roboto:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#e9ecea;font-family:Cairo,sans-serif}
+.page{width:980px;padding:22px 20px;box-sizing:border-box}
+h1{margin:0 0 14px;font-size:24px;color:#1d2a24}
+.row{display:flex;gap:18px}
+.opt{flex:1;background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.num{font:800 20px Cairo;color:#1d5c43}
+.big{width:180px;height:180px;border-radius:40px;overflow:hidden}
+.home{width:100%;height:150px;border-radius:18px;background:linear-gradient(160deg,#28405c,#4b5f8c 50%,#c98b6b);display:flex;align-items:center;justify-content:center;gap:16px;direction:ltr}
+.mini{display:flex;flex-direction:column;align-items:center;gap:5px}
+.mini .c{width:54px;height:54px;border-radius:50%;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.mini span{color:#fff;font:500 11px Roboto}
+.ghost{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.35)}
+.d{font-size:13px;color:#5d6b64;text-align:center;min-height:38px}
+/* icon art, drawn at 100% of its box */
+.ic{width:100%;height:100%;position:relative;display:grid;place-items:center}
+.i1{background:#1d5c43}
+.i1 .card{width:56%;height:56%;background:#fff;border-radius:16%;display:flex;flex-direction:column;justify-content:center;gap:9%;padding:0 9%;box-sizing:border-box}
+.i1 .ln{display:flex;align-items:center;gap:10%;height:16%}.i1 .bx{width:22%;height:100%;border-radius:22%;background:#1f7a52}.i1 .bx.e{background:#c9ced8}.i1 .bar{flex:1;height:40%;border-radius:9px;background:#1d5c43}.i1 .bar.e{background:#c9ced8}
+.i2{background:linear-gradient(145deg,#2c8a63,#16523a)}
+.i2 b{font:900 30cqw/1 Cairo;color:#fff;margin-top:-4%}
+.i2 i{position:absolute;top:20%;left:20%;width:16%;height:16%;border-radius:50%;background:#f5c542;display:grid;place-items:center}
+.i3{background:linear-gradient(145deg,#2c8a63,#123d2d)}
+.i3 svg{width:58%;height:58%}
+.i4{background:#f3f5f4}
+.i4 b{font:900 58cqw/1 Cairo;color:#1d5c43;margin-top:-10%}
+.i4 i{position:absolute;width:11%;height:11%;border-radius:50%;background:#f5c542;top:26%}
+.cq{container-type:inline-size}
+</style></head><body><div class="page">
+<h1>اختار شكل أيقونة تمام</h1>
+<div class="row" id="row"></div>
+</div>
+<template id="a1"><div class="ic i1"><div class="card"><div class="ln"><div class="bx"></div><div class="bar"></div></div><div class="ln"><div class="bx"></div><div class="bar"></div></div><div class="ln"><div class="bx e"></div><div class="bar e"></div></div></div></div></template>
+<template id="a2"><div class="ic i2"><b>تمام</b><i></i></div></template>
+<template id="a3"><div class="ic i3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/><circle cx="19.5" cy="4.2" r="1.6" fill="#f5c542" stroke="none"/></svg></div></template>
+<template id="a4"><div class="ic i4"><b>ت</b><i style="right:33%"></i><i style="left:33%"></i></div></template>
+<script>
+const D={1:'الحالية: ليستة مهام',2:'كلمة «تمام» بالعربي',3:'علامة صح كبيرة',4:'حرف «ت» بنقطتين دهبي'};
+const row=document.getElementById('row');
+for(const n of [1,2,3,4]){
+  const t=document.getElementById('a'+n).innerHTML;
+  row.insertAdjacentHTML('beforeend',`<div class="opt"><div class="num">${n}</div><div class="big cq">${t}</div>
+  <div class="home"><div class="ghost"></div><div class="mini"><div class="c cq">${t}</div><span>Tamam</span></div><div class="ghost"></div></div><div class="d">${D[n]}</div></div>`);
+}
+</script></body></html>
