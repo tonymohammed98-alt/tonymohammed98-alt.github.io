@@ -228,6 +228,7 @@ async function openTeam() {
     loadData().then(() => { saveCache(); renderMain(); }).catch(e => { console.warn(e); if (!navigator.onLine) toast(t('offline')); });
   } else { await loadData(); saveCache(); renderBoard(); }
   subscribe();
+  if (qs.get('open') === 'chat') { history.replaceState(null, '', location.pathname); setTimeout(openChat, 300); }
   loadHistory().then(() => { saveCache(); renderMain(); }).catch(() => {});
 }
 /* ---- local cache so the app opens instantly ---- */

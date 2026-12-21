@@ -12,8 +12,68 @@
   "lang": "ar",
   "dir": "rtl",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "display_override": [
+    "standalone"
+  ],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "shortcuts": [
+    {
+      "name": "الشات",
+      "short_name": "Chat",
+      "url": "./?open=chat",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screens/manager.png",
+      "sizes": "500x900",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Manager view: the whole team today"
+    },
+    {
+      "src": "screens/leader.png",
+      "sizes": "500x900",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Leader view: today's tasks and streak"
+    },
+    {
+      "src": "screens/chat.png",
+      "sizes": "500x900",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Team chat with read receipts"
+    }
   ]
 }
