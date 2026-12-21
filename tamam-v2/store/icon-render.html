@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#fff}
+.ic{width:512px;height:512px;position:relative;background:#f3f5f4;overflow:hidden;container-type:inline-size}
+.ic b{position:absolute;left:0;right:0;text-align:center;font:900 calc(var(--g)*1cqw)/1 Cairo;color:#1d5c43;top:var(--gt)}
+.ic i{position:absolute;width:calc(var(--d)*1cqw);height:calc(var(--d)*1cqw);border-radius:50%;background:#f5c542;top:var(--dt)}
+</style></head><body>
+<div class="ic" id="ic"><b>ٮ</b><i id="d1"></i><i id="d2"></i></div>
+<script>
+const m=new URLSearchParams(location.search).get('m')==='1';
+const ic=document.getElementById('ic');
+// normal icon: big glyph; maskable: everything inside the middle 80% circle
+const g=m?44:58, d=m?9:12, gap=m?7:9.5;
+ic.style.setProperty('--g',g); ic.style.setProperty('--d',d);
+ic.style.setProperty('--gt',(m?36:30)+'%'); ic.style.setProperty('--dt',(m?28:22)+'%');
+document.getElementById('d1').style.left=(50-gap/2-d)+'%';
+document.getElementById('d2').style.left=(50+gap/2)+'%';
+</script></body></html>
