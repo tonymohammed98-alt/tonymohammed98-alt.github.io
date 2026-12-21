@@ -29,7 +29,7 @@ const T = {
     tpl: ['راجع الكيو أول الشيفت', 'ابعت ملخص آخر الشيفت', 'كوتشينج لـ 2 إيجنت', '1:1 مع كل إيجنت', 'حدّث شيت الحضور'],
     gm: 'صباح الخير', ga: 'مساء الخير', ge: 'مساء الخير',
     leftToday: n => n ? `باقي ${n} النهارده` : 'خلصت كل حاجة النهارده', teamToday: 'دي صورة التيم النهارده',
-    sToday: 'النهارده', sWeek: 'الأسبوع ده', sLate: 'متأخر', sLeaders: 'ليدرز', sDone: 'خلصان النهارده',
+    sToday: 'النهارده', sWeek: 'الأسبوع ده', sLate: 'متأخر', sLeaders: 'في التيم', sDone: 'خلصان النهارده',
     needsYou: 'محتاجك', dueSoon: n => `${n} قرّب ميعاده`, nLate: n => `${n} متأخر`, teamLate: n => `في التيم ${n} مهمة متأخرة`,
     secToday: 'النهارده', secWeek: 'الأسبوع ده', secOnce: 'مهام بميعاد', ofDone: (d, t) => `${d} من ${t} خلصانين`,
     dragHint: 'اسحب من ⋮⋮ عشان ترتب', allClear: 'خلصت كل مهام النهارده. تمام!',
@@ -38,7 +38,7 @@ const T = {
     noTasks: 'مفيش مهام هنا لسه', addPh: 'ضيف مهمة…', add: 'ضيف', forWho: 'لمين', allLeaders: 'كل الليدرز', due: 'الميعاد',
     noLeaders: 'لسه مفيش ليدرز في التيم. افتح «التيم» من تحت وابعت لينك الدعوة.', today: 'النهارده', week: 'الأسبوع',
     nToday: 'النهارده', nWeek: 'الأسبوع', nCheckin: 'تشيك إن', nTeam: 'التيم', nReviews: 'المراجعات', nDeleted: 'المحذوفات',
-    inviteTitle: 'لينك الدعوة', inviteLead: 'ابعت اللينك ده لليدرز. أي حد يفتحه ويعمل حساب بيدخل التيم كليدر.',
+    inviteTitle: 'لينك الدعوة', inviteLead: 'ابعت اللينك ده للتيم. اللي يفتحه يعمل حساب ويختار دوره: تيم ليدر أو عضو، وقسمه.',
     copy: 'انسخ', share: 'شير', whatsapp: 'واتساب', newLink: 'لينك جديد', newLinkQ: 'اللينك القديم هيبطل يشتغل. متأكد؟', copied: 'اتنسخ',
     members: 'أعضاء التيم', manager: 'مدير', leader: 'ليدر', remove: 'شيل', removeQ: n => `تشيل ${n} من التيم؟`, rename: 'اسم التيم', save: 'احفظ', saved: 'اتحفظ',
     rvTitle: 'مراجعات المدير', rvLead: 'حاجات بتراجعها على كل ليدر، وتعلّم عليها لما تتعمل.', rvText: 'هتراجع إيه؟', noRv: 'مفيش مراجعات لسه',
@@ -57,7 +57,7 @@ const T = {
     account: 'حسابي', chPw: 'غيّر كلمة السر', newPw: 'كلمة السر الجديدة (8 حروف على الأقل)', pwSaved: 'كلمة السر اتغيرت',
     privacy: 'الخصوصية', delAcc: 'امسح حسابي', delAccLead: 'هيتمسح حسابك ومهامك ورسايلك. ده مش بيترجع.',
     delAccOwner: n => `انت صاحب تيم «${n}». لو مسحت حسابك، التيم كله هيتمسح بمهامه ورسايله عند كل الليدرز.`,
-    delType: 'اكتب «امسح» عشان تأكد', delWord: 'امسح', delConfirm: 'امسح الحساب نهائي', accDeleted: 'حسابك اتمسح', demoNoDel: 'حسابات التجربة مينفعش تتمسح',
+    delType: 'اكتب «امسح» عشان تأكد', delWord: 'امسح', delConfirm: 'امسح الحساب نهائي', accDeleted: 'حسابك اتمسح', demoNoDel: 'حسابات التجربة مينفعش تتمسح', demoLocked: 'ده تيم تجربة، فالتغيير مقفول هنا. على تيمك الحقيقي هيشتغل عادي.', roleOf: 'الدور',
     forgot: 'نسيت كلمة السر؟', resetTitle: 'ادخل بكود من المدير', resetLead: 'اطلب من المدير بتاعك يعمل لك «كود دخول» من صفحة التيم. الكود بيشتغل مرة واحدة لمدة نص ساعة.',
     codeLbl: 'الكود (6 أرقام)', resetBtn: 'غيّر كلمة السر وادخل', badCode: 'الكود غلط أو وقته خلص. اطلب كود جديد من المدير.', mgrForgot: 'لو انت المدير ونسيت كلمة السر، شوف طريقة التواصل في صفحة الخصوصية.', back: 'رجوع',
     resetCode: 'كود دخول', codeFor: n => `كود دخول لـ ${n}`, codeLead: 'ابعته له. بيشتغل مرة واحدة لمدة نص ساعة، ويخليه يختار كلمة سر جديدة من «نسيت كلمة السر؟».',
@@ -90,7 +90,7 @@ const T = {
     noTasks: 'No tasks here yet', addPh: 'Add a task…', add: 'Add', forWho: 'For', allLeaders: 'All leaders', due: 'Due',
     noLeaders: 'No leaders in the team yet. Open “Team” below and send the invite link.', today: 'Today', week: 'Week',
     nToday: 'Today', nWeek: 'This week', nCheckin: 'Check-in', nTeam: 'Team', nReviews: 'Reviews', nDeleted: 'Deleted',
-    inviteTitle: 'Invite link', inviteLead: 'Send this link to your leaders. Anyone who opens it and signs up joins as a leader.',
+    inviteTitle: 'Invite link', inviteLead: 'Send this link to your leaders. Whoever opens it signs up and picks their role (team leader or member) and department.',
     copy: 'Copy', share: 'Share', whatsapp: 'WhatsApp', newLink: 'New link', newLinkQ: 'The old link will stop working. Continue?', copied: 'Copied',
     members: 'Team members', manager: 'Manager', leader: 'Leader', remove: 'Remove', removeQ: n => `Remove ${n} from the team?`, rename: 'Team name', save: 'Save', saved: 'Saved',
     rvTitle: 'Manager reviews', rvLead: 'Things you check on each leader, ticked when done.', rvText: 'What will you review?', noRv: 'No reviews yet',
@@ -109,7 +109,7 @@ const T = {
     account: 'My account', chPw: 'Change password', newPw: 'New password (8+ characters)', pwSaved: 'Password changed',
     privacy: 'Privacy', delAcc: 'Delete my account', delAccLead: 'Your account, tasks and messages will be deleted. This can’t be undone.',
     delAccOwner: n => `You own the team “${n}”. Deleting your account deletes the whole team, with its tasks and messages, for every leader.`,
-    delType: 'Type DELETE to confirm', delWord: 'DELETE', delConfirm: 'Delete account for good', accDeleted: 'Your account was deleted', demoNoDel: 'Demo accounts can’t be deleted',
+    delType: 'Type DELETE to confirm', delWord: 'DELETE', delConfirm: 'Delete account for good', accDeleted: 'Your account was deleted', demoNoDel: 'Demo accounts can’t be deleted', demoLocked: 'This is the demo team, so changes are locked here. It works on your real team.', roleOf: 'Role',
     forgot: 'Forgot password?', resetTitle: 'Sign in with a code from your manager', resetLead: 'Ask your manager to make you a “sign-in code” on the Team page. It works once, for 30 minutes.',
     codeLbl: 'Code (6 digits)', resetBtn: 'Set new password and sign in', badCode: 'Wrong or expired code. Ask your manager for a new one.', mgrForgot: 'If you are the manager and forgot your password, see how to reach us on the Privacy page.', back: 'Back',
     resetCode: 'Sign-in code', codeFor: n => `Sign-in code for ${n}`, codeLead: 'Send it to them. It works once, for 30 minutes, and lets them pick a new password from “Forgot password?”.',
@@ -561,7 +561,7 @@ function editMember(uid) {
   const x = S.members.find(m => m.user_id === uid); if (!x) return;
   let role = x.role;
   const el = sheet(`<h3>${esc(t('editTitle', x.display_name))}</h3>
-    <div class="lab">${t('roleLbl')}</div>
+    <div class="lab">${t('roleOf')}</div>
     <div class="seg" id="ers">${['manager', 'leader', 'member'].map(r => `<button type="button" data-r="${r}" class="${r === role ? 'on' : ''}">${esc(roleName(r))}</button>`).join('')}</div>
     <div class="lab">${t('dept')}</div><input class="input" id="erd" maxlength="60" value="${esc(x.department || '')}" placeholder="${t('deptPh')}">
     <div class="err" id="ere"></div>
@@ -571,7 +571,7 @@ function editMember(uid) {
   el.querySelector('#ers2').onclick = async () => {
     const dep = el.querySelector('#erd').value.trim();
     const { error } = await sb.rpc('set_member', { p_team: S.teamId, p_user: uid, p_role: role, p_department: dep });
-    if (error) return el.querySelector('#ere').textContent = /demo/i.test(error.message) ? t('demoNoDel') : error.message;
+    if (error) return el.querySelector('#ere').textContent = /demo/i.test(error.message) ? t('demoLocked') : error.message;
     x.role = role; x.department = dep || null; el.remove(); toast(t('saved')); renderMain();
   };
 }
