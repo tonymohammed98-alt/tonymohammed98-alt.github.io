@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mtbokra.tamam",
+      "sha256_cert_fingerprints": [
+        "C1:69:27:25:90:9C:5E:B9:29:4D:AC:F0:32:98:54:C0:50:E7:BC:85:AD:8B:E5:AC:A1:76:2D:AE:E8:6B:FB:02"
+      ]
+    }
+  }
+]
