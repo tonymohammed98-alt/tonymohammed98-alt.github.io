@@ -306,3 +306,11 @@ body.dragon{user-select:none;-webkit-user-select:none}
 .tsheet .in{max-height:92vh;overflow:auto}
 footer a{color:inherit}
 .mem{flex-wrap:wrap}
+.lmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip.role{background:var(--soft);color:var(--ink)}
+.chip.role.r-manager{background:var(--accent);color:#fff}
+.chip.role.r-member{background:transparent;border:1px solid var(--line)}
+.chip.dept{background:transparent;border:1px dashed var(--line);font-weight:600}
+.chip.dept.other{border:1px solid #f5c542;background:rgba(245,197,66,.16);color:var(--ink)}
+.memi{flex:1;min-width:0}
+.herorole{opacity:.85;font-size:12.5px;margin-top:2px}

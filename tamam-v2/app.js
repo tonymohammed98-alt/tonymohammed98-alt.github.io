@@ -50,6 +50,10 @@ const T = {
     theme: 'خليها على ذوقك', colour: 'اللون', mode: 'الوضع', field: 'أخضر', nile: 'نيلي', blue: 'أزرق', day: 'نهار', night: 'ليل', auto: 'تلقائي',
     themeHint: 'التلقائي بيمشي مع إعداد الموبايل. اختيارك بيتحفظ على الجهاز ده.', done: 'تمام',
     install: 'نزّل التطبيق على موبايلك', installBtn: 'تثبيت', iosHint: 'من زرار المشاركة اختار «Add to Home Screen»',
+    roleLbl: 'دورك', roleMgr: 'مدير (هعمل تيم)', roleLdr: 'تيم ليدر', roleMem: 'عضو في التيم', dept: 'القسم', deptPh: 'مثلاً: خدمة العملاء',
+    rManager: 'مدير', rLeader: 'تيم ليدر', rMember: 'عضو', otherDept: 'قسم تاني', owner: 'الأدمن', editMember: 'غيّر', editTitle: n => `دور ${n} وقسمه`,
+    ownerOnly: 'الأدمن (صاحب التيم) بس هو اللي يغيّر الأدوار.', myDept: 'قسمي', joinTitle: 'ادخل التيم بتاعك', joinLead: 'افتح لينك الدعوة اللي المدير بعتهولك، أو الصقه هنا.',
+    joinPh: 'لينك الدعوة أو الكود', joinBtn: 'ادخل التيم', iAmMgr: 'أنا مدير وعايز أعمل تيم',
     account: 'حسابي', chPw: 'غيّر كلمة السر', newPw: 'كلمة السر الجديدة (8 حروف على الأقل)', pwSaved: 'كلمة السر اتغيرت',
     privacy: 'الخصوصية', delAcc: 'امسح حسابي', delAccLead: 'هيتمسح حسابك ومهامك ورسايلك. ده مش بيترجع.',
     delAccOwner: n => `انت صاحب تيم «${n}». لو مسحت حسابك، التيم كله هيتمسح بمهامه ورسايله عند كل الليدرز.`,
@@ -98,6 +102,10 @@ const T = {
     theme: 'Make it yours', colour: 'Colour', mode: 'Mode', field: 'Field green', nile: 'Nile blue', blue: 'Deep blue', day: 'Day', night: 'Night', auto: 'Auto',
     themeHint: 'Auto follows your phone’s day or night setting. Your choice is saved on this device.', done: 'Done',
     install: 'Install the app on your phone', installBtn: 'Install', iosHint: 'Tap Share, then “Add to Home Screen”',
+    roleLbl: 'Your role', roleMgr: 'Manager (I’ll create a team)', roleLdr: 'Team leader', roleMem: 'Team member', dept: 'Department', deptPh: 'e.g. Customer Service',
+    rManager: 'Manager', rLeader: 'Team leader', rMember: 'Member', otherDept: 'Other department', owner: 'Admin', editMember: 'Edit', editTitle: n => `${n}’s role and department`,
+    ownerOnly: 'Only the admin (team owner) can change roles.', myDept: 'My department', joinTitle: 'Join your team', joinLead: 'Open the invite link your manager sent you, or paste it here.',
+    joinPh: 'Invite link or code', joinBtn: 'Join team', iAmMgr: 'I’m a manager and want to create a team',
     account: 'My account', chPw: 'Change password', newPw: 'New password (8+ characters)', pwSaved: 'Password changed',
     privacy: 'Privacy', delAcc: 'Delete my account', delAccLead: 'Your account, tasks and messages will be deleted. This can’t be undone.',
     delAccOwner: n => `You own the team “${n}”. Deleting your account deletes the whole team, with its tasks and messages, for every leader.`,
@@ -186,7 +194,12 @@ if (qs.get('join')) { localStorage.setItem('tb-join', qs.get('join').replace(/[^
 const pendingJoin = () => localStorage.getItem('tb-join');
 const isMgr = () => S.me?.role === 'manager';
 const memberName = id => S.members.find(m => m.user_id === id)?.display_name || '—';
-const leaders = () => S.members.filter(m => m.role === 'leader' && m.active);
+const leaders = () => S.members.filter(m => m.role !== 'manager' && m.active);
+const roleName = r => t(r === 'manager' ? 'rManager' : r === 'member' ? 'rMember' : 'rLeader');
+const isOwner = () => S.team?.owner_id === S.user?.id;
+const ownerDept = () => (S.members.find(m => m.user_id === S.team?.owner_id)?.department || '').trim();
+const deptChip = m => { const d = (m.department || '').trim(); if (!d) return ''; const other = ownerDept() && d !== ownerDept(); return `<span class="chip dept ${other ? 'other' : ''}" title="${other ? esc(t('otherDept')) : ''}">${other ? '↗ ' : ''}${esc(d)}</span>`; };
+const roleChip = m => `<span class="chip role r-${esc(m.role)}">${esc(roleName(m.role))}${m.user_id === S.team?.owner_id ? ' · ' + esc(t('owner')) : ''}</span>`;
 
 /* ---------------- boot ---------------- */
 async function boot() {
@@ -200,7 +213,8 @@ async function afterLogin() {
   if (code) {
     try {
       const nm = S.user.user_metadata?.name || S.user.email.split('@')[0];
-      const { data, error } = await sb.rpc('join_team', { p_code: code, p_display_name: nm });
+      const md = S.user.user_metadata || {};
+      const { data, error } = await sb.rpc('join_team', { p_code: code, p_display_name: nm, p_role: md.role === 'member' ? 'member' : 'leader', p_department: md.department || null });
       localStorage.removeItem('tb-join');
       if (error) throw error;
       localStorage.setItem('tb-team', data);
@@ -209,13 +223,13 @@ async function afterLogin() {
   const cachedTeams = !code && readTeamsCache();
   if (cachedTeams && cachedTeams.length) { S.teams = cachedTeams; loadTeams().then(saveTeamsCache).catch(() => {}); }
   else { await loadTeams(); saveTeamsCache(); }
-  if (!S.teams.length) return renderCreateTeam();
+  if (!S.teams.length) return ['leader', 'member'].includes(S.user.user_metadata?.role) ? renderJoin() : renderCreateTeam();
   const saved = localStorage.getItem('tb-team');
   S.teamId = S.teams.find(x => x.team_id === saved) ? saved : S.teams[0].team_id;
   await openTeam();
 }
 async function loadTeams() {
-  const { data, error } = await sb.from('members').select('team_id, role, display_name, color, active, teams!members_team_id_fkey(name, invite_code, owner_id)').eq('user_id', S.user.id).eq('active', true);
+  const { data, error } = await sb.from('members').select('team_id, role, display_name, color, active, department, teams!members_team_id_fkey(name, invite_code, owner_id)').eq('user_id', S.user.id).eq('active', true);
   if (error) throw error;
   S.teams = data || [];
 }
@@ -326,7 +340,9 @@ async function renderAuth(mode) {
   <div class="authwrap">
     <form id="af" class="card" style="margin-top:0" novalidate>
       <h2>${su ? t('signup') : t('signin')}</h2>
-      ${su ? `<label class="field"><span>${t('name')}</span><input class="input" name="name" autocomplete="name" maxlength="60" required></label>` : ''}
+      ${su ? `<label class="field"><span>${t('name')}</span><input class="input" name="name" autocomplete="name" maxlength="60" required></label>
+      <div class="field"><span>${t('roleLbl')}</span><div class="seg" id="rolesel">${(inv ? ['leader', 'member'] : ['manager', 'leader', 'member']).map((r, i) => `<button type="button" data-role="${r}" class="${i === 0 ? 'on' : ''}">${t(r === 'manager' ? 'roleMgr' : r === 'member' ? 'roleMem' : 'roleLdr')}</button>`).join('')}</div></div>
+      <label class="field"><span>${t('dept')}</span><input class="input" name="department" maxlength="60" placeholder="${t('deptPh')}"></label>` : ''}
       <label class="field"><span>${t('email')}</span><input class="input" name="email" type="email" autocomplete="email" dir="ltr" required></label>
       <label class="field"><span>${t('password')}</span><input class="input" name="password" type="password" autocomplete="${su ? 'new-password' : 'current-password'}" dir="ltr" minlength="8" required></label>
       <div class="err" id="aerr"></div>
@@ -346,6 +362,8 @@ async function renderAuth(mode) {
     try { await afterLogin(); } catch (x) { fail(x); b.disabled = false; b.textContent = t(b.dataset.demo === 'mgr' ? 'demoMgr' : 'demoLdr'); }
   });
   $('#sw').onclick = () => renderAuth(su ? 'signin' : 'signup');
+  let ROLE = inv ? 'leader' : 'manager';
+  if ($('#rolesel')) $('#rolesel').querySelectorAll('[data-role]').forEach(b => b.onclick = () => { ROLE = b.dataset.role; $('#rolesel').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
   if ($('#fg')) $('#fg').onclick = renderReset;
   $('#af').onsubmit = async e => {
     e.preventDefault();
@@ -358,7 +376,7 @@ async function renderAuth(mode) {
     b.disabled = true; b.textContent = t('wait');
     try {
       if (su) {
-        const r = await fetch(SB_URL + '/functions/v1/signup', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify({ email, password: pw, name }) });
+        const r = await fetch(SB_URL + '/functions/v1/signup', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify({ email, password: pw, name, role: ROLE, department: String(fd.get('department') || '').trim() }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { er.textContent = j.error === 'exists' ? t('eExists') : j.error === 'bad_email' ? t('eBadEmail') : j.error === 'short_password' ? t('eShort') : t('eGeneric'); return reset(); }
       }
@@ -378,6 +396,7 @@ function renderCreateTeam() {
   <div class="authwrap"><form id="cf" class="card" style="margin-top:0" novalidate>
     <label class="field"><span>${t('teamName')}</span><input class="input" name="team" maxlength="80" required></label>
     <label class="field"><span>${t('yourName')}</span><input class="input" name="me" maxlength="60" value="${esc(nm)}" required></label>
+    <label class="field"><span>${t('dept')}</span><input class="input" name="dept" maxlength="60" value="${esc(S.user.user_metadata?.department || '')}" placeholder="${t('deptPh')}"></label>
     <div class="err" id="cerr"></div>
     <button class="btn wide" id="cb">${t('create')}</button>
   </form></div>`;
@@ -387,7 +406,7 @@ function renderCreateTeam() {
     const fd = new FormData(e.target), team = String(fd.get('team')).trim(), me = String(fd.get('me')).trim();
     if (!team || !me) return $('#cerr').textContent = t('eName');
     $('#cb').disabled = true;
-    const { data, error } = await sb.rpc('create_team', { p_name: team, p_display_name: me });
+    const { data, error } = await sb.rpc('create_team', { p_name: team, p_display_name: me, p_department: String(fd.get('dept') || '').trim() || null });
     if (error) { $('#cb').disabled = false; return $('#cerr').textContent = error.message; }
     await loadTeams(); S.teamId = data; await openTeam(); S.tab = 'team'; renderMain();
   };
@@ -428,7 +447,7 @@ function renderHero() {
   $('#hero').innerHTML = `${brandBar(`${themeBtn}<button class="tbtn" data-lang>${t('lang')}</button><button class="tbtn" data-acc aria-label="${t('account')}">${ICON.user}</button>`)}
     <div class="hello"><div style="min-width:0">
       ${multi ? `<select class="teamsel" id="ts" aria-label="${t('switchTeam')}">${S.teams.map(x => `<option value="${x.team_id}" ${x.team_id === S.teamId ? 'selected' : ''}>${esc(x.teams.name)}</option>`).join('')}</select>` : ''}
-      <h1>${esc(greeting())}، ${esc(S.me.display_name)}</h1><p>${esc(dateLine)} · ${esc(sub)}</p></div>
+      <h1>${esc(greeting())}، ${esc(S.me.display_name)}</h1><p>${esc(dateLine)} · ${esc(sub)}</p><p class="herorole">${esc(roleName(S.me.role))}${S.me.department ? ' · ' + esc(S.me.department) : ''}</p></div>
       ${heroSide(multi)}</div>`;
   if (LANG === 'en') $('#hero h1').textContent = `${greeting()}, ${S.me.display_name}`;
   wireTop($('#hero'), renderBoard);
@@ -537,6 +556,45 @@ async function delTask(id) {
     if (e2) { const c2 = cur(); if (c2) { c2.deleted_at = new Date().toISOString(); } renderMain(); return fail(e2); }
   });
 }
+/* ---------------- roles and departments ---------------- */
+function editMember(uid) {
+  const x = S.members.find(m => m.user_id === uid); if (!x) return;
+  let role = x.role;
+  const el = sheet(`<h3>${esc(t('editTitle', x.display_name))}</h3>
+    <div class="lab">${t('roleLbl')}</div>
+    <div class="seg" id="ers">${['manager', 'leader', 'member'].map(r => `<button type="button" data-r="${r}" class="${r === role ? 'on' : ''}">${esc(roleName(r))}</button>`).join('')}</div>
+    <div class="lab">${t('dept')}</div><input class="input" id="erd" maxlength="60" value="${esc(x.department || '')}" placeholder="${t('deptPh')}">
+    <div class="err" id="ere"></div>
+    <button class="btn wide" id="ers2" style="margin-top:10px">${t('save')}</button>
+    <button class="btn ghost wide" data-close style="margin-top:8px">${t('back')}</button>`);
+  el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { role = b.dataset.r; el.querySelectorAll('[data-r]').forEach(y => y.classList.toggle('on', y === b)); });
+  el.querySelector('#ers2').onclick = async () => {
+    const dep = el.querySelector('#erd').value.trim();
+    const { error } = await sb.rpc('set_member', { p_team: S.teamId, p_user: uid, p_role: role, p_department: dep });
+    if (error) return el.querySelector('#ere').textContent = /demo/i.test(error.message) ? t('demoNoDel') : error.message;
+    x.role = role; x.department = dep || null; el.remove(); toast(t('saved')); renderMain();
+  };
+}
+function renderJoin() {
+  document.body.classList.remove('lv');
+  $('#app').innerHTML = `<header class="hero tall">${brandBar(`${themeBtn}<button class="tbtn" data-out>${t('signout')}</button>`)}
+    <div class="hello"><div><h1>${t('joinTitle')}</h1><p>${t('joinLead')}</p></div></div></header>
+    <div class="authwrap"><form id="jf" class="card" style="margin-top:0" novalidate>
+      <label class="field"><span>${t('joinPh')}</span><input class="input" name="code" dir="ltr" required></label>
+      <div class="err" id="jerr"></div>
+      <button class="btn wide" id="jb">${t('joinBtn')}</button>
+      <div class="switch"><button type="button" class="link" id="jm">${t('iAmMgr')}</button></div>
+    </form></div>`;
+  wireTop($('#app'), renderJoin);
+  $('#jm').onclick = renderCreateTeam;
+  $('#jf').onsubmit = async e => {
+    e.preventDefault();
+    const raw = String(new FormData(e.target).get('code') || ''), m = raw.match(/join=([a-f0-9]+)/i), code = (m ? m[1] : raw).replace(/[^a-f0-9]/gi, '').slice(0, 20);
+    if (!code) return $('#jerr').textContent = t('badInvite');
+    localStorage.setItem('tb-join', code); $('#jb').disabled = true;
+    try { await afterLogin(); } catch (x) { fail(x); $('#jb').disabled = false; }
+  };
+}
 /* ---------------- account, password and sign-in codes (store requirements) ---------------- */
 function sheet(html) {
   const el = document.createElement('div'); el.className = 'tsheet';
@@ -548,7 +606,8 @@ const isDemoUser = () => /@teamboard\.example$/i.test(S.user?.email || '');
 function openAccount() {
   const owned = S.teams.filter(x => x.teams?.owner_id === S.user.id);
   const el = sheet(`<h3>${t('account')}</h3>
-    <div class="acc"><b>${esc(S.me?.display_name || S.user.user_metadata?.name || '')}</b><span dir="ltr">${esc(S.user.email)}</span></div>
+    <div class="acc"><b>${esc(S.me?.display_name || S.user.user_metadata?.name || '')}</b><span dir="ltr">${esc(S.user.email)}</span>${S.me ? `<span>${esc(roleName(S.me.role))}${S.me.team_id && S.teams.find(x => x.team_id === S.teamId)?.teams?.owner_id === S.user.id ? ' · ' + esc(t('owner')) : ''}</span>` : ''}</div>
+    ${S.me ? `<div class="lab">${t('myDept')}</div><form id="mdf" class="addrow" novalidate><input class="input" name="d" maxlength="60" value="${esc(S.me.department || '')}" placeholder="${t('deptPh')}"><button class="btn">${t('save')}</button></form>` : ''}
     <div class="lab">${t('chPw')}</div>
     <form id="pwf" class="addrow" novalidate><input class="input" type="password" name="pw" autocomplete="new-password" dir="ltr" minlength="8" placeholder="${t('newPw')}"><button class="btn">${t('save')}</button></form>
     <div class="err" id="pwerr"></div>
@@ -559,6 +618,13 @@ function openAccount() {
       <button class="btn danger wide" id="dab" disabled>${t('delConfirm')}</button></div>
     <button class="btn ghost wide" data-close style="margin-top:10px">${t('done')}</button>`);
   el.querySelector('[data-out]').onclick = signOut;
+  if (el.querySelector('#mdf')) el.querySelector('#mdf').onsubmit = async e => {
+    e.preventDefault(); const d = String(new FormData(e.target).get('d') || '').trim();
+    const { error } = await sb.rpc('set_my_department', { p_team: S.teamId, p_department: d });
+    if (error) return fail(error);
+    S.me.department = d || null; const mm = S.members.find(m => m.user_id === S.user.id); if (mm) mm.department = d || null;
+    saveTeamsCache(); toast(t('saved')); renderMain();
+  };
   el.querySelector('#pwf').onsubmit = async e => {
     e.preventDefault(); const pw = String(new FormData(e.target).get('pw') || ''), er = el.querySelector('#pwerr'); er.textContent = '';
     if (isDemoUser()) return er.textContent = t('demoNoDel');
@@ -782,10 +848,11 @@ function vMgrToday(m) {
       const lm = all.filter(x => x.assignee === l.user_id), a = cnt(todayList(lm)), w = cnt(weekList(lm)), ll = lm.filter(isLate).length;
       return `<button class="lcard ${l.user_id === S.sel ? 'on' : ''}" style="--c:${esc(l.color)}" data-sel="${l.user_id}">
         <div class="top"><div class="av">${esc(initials(l.display_name))}</div><div style="min-width:0"><h3>${esc(l.display_name)}</h3><div class="sub">${ll ? esc(t('nLate', ll)) : esc(t('ofDone', a.done, a.total))}</div></div></div>
+        <div class="lmeta">${roleChip(l)}${deptChip(l)}</div>
         <div class="bars"><div class="bar">${t('today')} ${a.done}/${a.total}<div class="track"><div class="fill" style="width:${pctOf(a)}%"></div></div></div>
         <div class="bar">${t('week')} ${w.done}/${w.total}<div class="track"><div class="fill" style="width:${pctOf(w)}%"></div></div></div></div></button>`;
     }).join('')}</div>
-    <div class="card" style="--c:${esc(sel.color)}"><div class="lpanel-h"><div class="av">${esc(initials(sel.display_name))}</div><b style="flex:1">${esc(sel.display_name)}</b><span class="pill">${pctOf(ct)}%</span></div>
+    <div class="card" style="--c:${esc(sel.color)}"><div class="lpanel-h"><div class="av">${esc(initials(sel.display_name))}</div><b style="flex:1">${esc(sel.display_name)}</b><span class="pill">${pctOf(ct)}%</span></div><div class="lmeta" style="margin:-2px 0 8px">${roleChip(sel)}${deptChip(sel)}</div>
       ${trendBars(sel.user_id)}${streakOf(sel.user_id) ? `<div class="hint" style="margin-top:4px">🔥 ${esc(t('streak', streakOf(sel.user_id)))}</div>` : ''}
       ${ci && (ci.mood || ci.win) ? `<div class="ci">${esc(ci.mood)} ${ci.win ? esc(ci.win) : ''}</div>` : ''}${ci?.blocker ? `<div class="needs">⚠ ${esc(ci.blocker)}</div>` : ''}</div>` +
     section(t('secToday'), td) + section(t('secWeek'), wk, false) + (td.length || wk.length ? `<div class="ordhint">${t('swipeHint')}</div>` : '') +
@@ -806,14 +873,17 @@ function vTeam(m) {
     <div class="card"><h2>${t('rename')}</h2><form class="addrow" id="rn"><input class="input" name="n" maxlength="80" value="${esc(S.team.name)}"><button class="btn">${t('save')}</button></form></div>
     <div class="card"><h2>${t('members')}</h2>
       ${S.members.filter(x => x.active).map(x => `<div class="mem"><div class="av" style="--c:${esc(x.color)}">${esc(initials(x.display_name))}</div>
-        <b>${esc(x.display_name)}</b><span class="pill">${x.role === 'manager' ? t('manager') : t('leader')}</span>
-        ${x.role === 'leader' ? `<button class="btn small ghost" data-code="${x.user_id}">${t('resetCode')}</button><button class="btn small ghost" data-rm="${x.user_id}">${t('remove')}</button>` : ''}</div>`).join('')}</div>
+        <div class="memi"><b>${esc(x.display_name)}</b><div class="lmeta">${roleChip(x)}${deptChip(x)}</div></div>
+        ${isOwner() && x.user_id !== S.team.owner_id ? `<button class="btn small ghost" data-edit="${x.user_id}">${t('editMember')}</button>` : ''}
+        ${x.role !== 'manager' ? `<button class="btn small ghost" data-code="${x.user_id}">${t('resetCode')}</button><button class="btn small ghost" data-rm="${x.user_id}">${t('remove')}</button>` : ''}</div>`).join('')}
+      ${isOwner() ? '' : `<p class="hint" style="margin-top:8px">${t('ownerOnly')}</p>`}</div>
     <footer>${t('footer')}</footer>`;
   $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(url); toast(t('copied')); } catch { prompt('', url); } };
   if ($('#sh')) $('#sh').onclick = () => navigator.share({ title: t('app'), text: msg }).catch(() => {});
   $('#nl').onclick = async () => { if (!confirm(t('newLinkQ'))) return; const { data, error } = await sb.rpc('new_invite_code', { p_team: S.teamId }); if (error) return fail(error); S.team.invite_code = data; renderMain(); };
   $('#rn').onsubmit = async e => { e.preventDefault(); const n = String(new FormData(e.target).get('n')).trim(); if (!n) return; const { error } = await sb.from('teams').update({ name: n }).eq('id', S.teamId); if (error) return fail(error); S.team.name = n; S.me.teams.name = n; toast(t('saved')); renderMain(); };
   m.querySelectorAll('[data-code]').forEach(b => b.onclick = () => makeCode(b.dataset.code));
+  m.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editMember(b.dataset.edit));
   m.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { if (!confirm(t('removeQ', memberName(b.dataset.rm)))) return; const { error } = await sb.from('members').update({ active: false }).eq('team_id', S.teamId).eq('user_id', b.dataset.rm); if (error) return fail(error); await loadData(); renderMain(); });
 }
 const rvPeriod = r => r.repeat === 'daily' ? 'd' + today() : r.repeat === 'weekly' ? 'w' + weekStart() : 'once';
