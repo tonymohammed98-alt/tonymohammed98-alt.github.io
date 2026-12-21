@@ -81,7 +81,7 @@ const T = {
     tpl: ['Check the queue at shift start', 'Send the end-of-shift summary', 'Coach 2 agents', '1:1 with each agent', 'Update the attendance sheet'],
     gm: 'Good morning', ga: 'Good afternoon', ge: 'Good evening',
     leftToday: n => n ? `${n} left today` : 'All done today', teamToday: 'Here is your team today',
-    sToday: 'Today', sWeek: 'This week', sLate: 'Late', sLeaders: 'Leaders', sDone: 'Done today',
+    sToday: 'Today', sWeek: 'This week', sLate: 'Late', sLeaders: 'In team', sDone: 'Done today',
     needsYou: 'Needs you', dueSoon: n => `${n} due soon`, nLate: n => `${n} late`, teamLate: n => `${n} late tasks across the team`,
     secToday: 'Today', secWeek: 'This week', secOnce: 'Dated tasks', ofDone: (d, t) => `${d} of ${t} done`,
     dragHint: 'Drag ⋮⋮ to reorder', allClear: 'Everything for today is done. Tamam!',
