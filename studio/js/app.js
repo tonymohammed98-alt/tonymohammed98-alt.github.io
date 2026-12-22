@@ -239,13 +239,13 @@ app.refreshTop = function(){
 };
 let panelT=null;
 app.afterChange = function(){ clearTimeout(panelT); panelT=setTimeout(()=>{ MTB.panels.refresh(); MTB.inspector.render(); app.refreshTop(); },160); };
-const SIZES={phone:390,tablet:820,desktop:0};
+const SIZES={phone:390,tablet:820,desktop:1280};
 app.applyDevice = function(){
   const w=$('#wrap'), dv=$('#device'), f=$('#frame'); const want=SIZES[app.device]||0;
   $$('[data-device]').forEach(b=>b.classList.toggle('on',b.dataset.device===app.device));
   dv.dataset.device=app.device;
   if(!want || MTB.mobile()){ dv.style.width='100%'; dv.style.height='100%'; f.style.transform=''; f.style.width='100%'; f.style.height='100%'; return; }
-  const avail=w.clientWidth-48; const k=Math.min(1, avail/want);
+  const pad = $('#app').dataset.mode==='client'?0:48; const avail=w.clientWidth-pad; const k=Math.min(1, avail/want);
   dv.style.width=(want*k)+'px'; dv.style.height='100%';
   f.style.width=want+'px'; f.style.height=(dv.clientHeight/k)+'px'; f.style.transform = k<1?`scale(${k})`:''; f.style.transformOrigin='0 0';
 };

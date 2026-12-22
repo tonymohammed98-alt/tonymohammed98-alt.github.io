@@ -103,7 +103,7 @@ const D = {
  dupProject:['كرر المشروع','Duplicate the project'], projFile:['ملف مشروع','Project file'], fileBad:['الملف ده مش صفحة HTML ولا مشروع استوديو.','That file is not an HTML page or a studio project.']
 };
 let lang = 'ar';
-try{ lang = localStorage.getItem('mtb.uilang') || (navigator.language||'ar').slice(0,2)==='en' && 'en' || 'ar'; }catch(e){}
+try{ lang = localStorage.getItem('mtb.uilang') || 'ar'; }catch(e){}
 MTB.uiLang = ()=>lang;
 MTB.T = function(k, vars){
   const v = D[k]; let s = v ? v[lang==='en'?1:0] : k;
