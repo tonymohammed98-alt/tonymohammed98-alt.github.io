@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MT Bokra Studio</title>
+<meta name="claude:search" content="MT Bokra Studio is a visual website builder by Mohamed Tony for building and editing small business websites in Arabic and English. You pick a template or open an existing site, then change text, photos, colours and sections on the page itself and publish it. It looks like a professional site editor with a canvas, a layers panel, a style panel and a Claude chat.">
+<meta name="description" content="MT Bokra Studio by Mohamed Tony: build and edit shop websites visually, in Arabic and English.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/cropper.min.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<div id="app" class="app" data-mode="edit">
+  <header class="top">
+    <button class="brand" id="homeBtn" type="button" data-tip="projects">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#18181b"/><path d="M9 22V10h3.2l3.8 6.4L19.8 10H23v12h-3v-7l-3.2 5.3h-1.6L12 15v7Z" fill="#e7b75a"/></svg>
+      <span><b>MT Bokra</b> Studio</span>
+    </button>
+    <div class="proj"><input id="projName" aria-label="Project name" spellcheck="false"><span id="saveState" class="save-state"></span></div>
+    <div class="tb grp">
+      <button class="ib" id="undoBtn" type="button" data-tip="undo" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="ib" id="redoBtn" type="button" data-tip="redo" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    </div>
+    <div class="tb grp devices" role="group" aria-label="Device">
+      <button class="ib" type="button" data-device="phone" data-tip="phone"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></button>
+      <button class="ib" type="button" data-device="tablet" data-tip="tablet"><svg viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M11 18h2"/></svg></button>
+      <button class="ib on" type="button" data-device="desktop" data-tip="desktop"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 20h8M12 16.5V20"/></svg></button>
+    </div>
+    <div class="tb grp">
+      <button class="ib" id="previewBtn" type="button" data-tip="preview"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button class="ib" id="clientBtn" type="button" data-tip="client"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="ib" id="langBtn" type="button" data-tip="uilang"><span class="lang-mark">EN</span></button>
+    </div>
+    <div class="tb end">
+      <button class="btn ghost" id="aiBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 3c.4 3.7 2.3 5.6 6 6-3.7.4-5.6 2.3-6 6-.4-3.7-2.3-5.6-6-6 3.7-.4 5.6-2.3 6-6Z"/><path d="M18.5 15c.2 1.6 1 2.4 2.5 2.5-1.6.2-2.4 1-2.5 2.5-.2-1.6-1-2.4-2.5-2.5 1.6-.2 2.4-1 2.5-2.5Z"/></svg><span data-t="claude">Claude</span></button>
+      <button class="btn ghost" id="exportBtn" type="button"><span data-t="export">Export</span></button>
+      <button class="btn primary" id="publishBtn" type="button"><span data-t="publish">Publish</span></button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Panels">
+    <button type="button" data-panel="add" class="on"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="add">Add</span></button>
+    <button type="button" data-panel="layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span data-t="layers">Layers</span></button>
+    <button type="button" data-panel="inspect" class="only-mobile"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg><span data-t="edit">Edit</span></button>
+    <button type="button" data-panel="theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2.5 2.5 0 0 0 2.5-2.5"/></svg><span data-t="theme">Theme</span></button>
+    <button type="button" data-panel="page"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-t="page">Page</span></button>
+    <button type="button" data-panel="media"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-t="media">Photos</span></button>
+    <button type="button" data-panel="ai" class="only-mobile"><svg viewBox="0 0 24 24"><path d="M12 3c.4 3.7 2.3 5.6 6 6-3.7.4-5.6 2.3-6 6-.4-3.7-2.3-5.6-6-6 3.7-.4 5.6-2.3 6-6Z"/></svg><span>Claude</span></button>
+  </nav>
+
+  <aside class="side" id="side">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <section class="panel on" id="p-add"></section>
+    <section class="panel" id="p-layers"></section>
+    <section class="panel" id="p-theme"></section>
+    <section class="panel" id="p-page"></section>
+    <section class="panel" id="p-media"></section>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="rich" id="rich" hidden>
+      <button type="button" data-cmd="bold" class="ib"><b>B</b></button>
+      <button type="button" data-cmd="italic" class="ib"><i>I</i></button>
+      <button type="button" data-cmd="underline" class="ib"><u>U</u></button>
+      <button type="button" data-cmd="link" class="ib"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+      <label class="ib swatch-btn"><input type="color" id="richColor"><span>A</span></label>
+      <button type="button" data-cmd="removeFormat" class="ib"><svg viewBox="0 0 24 24"><path d="M5 5h11M10 5 7 19M15 13l5 5M20 13l-5 5"/></svg></button>
+      <button type="button" class="btn small" id="richDone" data-t="done">Done</button>
+    </div>
+    <div class="canvas-wrap" id="wrap">
+      <div class="device" id="device"><iframe id="frame" title="Page preview"></iframe></div>
+    </div>
+    <div class="client-bar" id="clientBar" hidden>
+      <button class="ib" type="button" id="cbUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="ib" type="button" id="cbEdit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button>
+      <button class="ib" type="button" id="cbDevice"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/></svg></button>
+      <button class="btn small" type="button" id="cbExit" data-t="exit">Exit</button>
+    </div>
+    <div class="empty" id="empty" hidden></div>
+  </main>
+
+  <aside class="insp" id="insp"><div id="inspBody"></div></aside>
+  <aside class="ai" id="ai" hidden></aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg" class="dlg"></dialog>
+<input type="file" id="fileIn" hidden>
+
+<script src="vendor/purify.min.js"></script>
+<script src="vendor/Sortable.min.js"></script>
+<script src="vendor/cropper.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/store.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/inspector.js"></script>
+<script src="js/publish.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
