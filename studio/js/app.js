@@ -156,7 +156,7 @@ app.home = async function(){
   const tplCard = t=>{ const p=MTB.palettes.find(x=>x.id===t.palette); return `<button type="button" class="tpl" data-tpl="${t.id}"><span class="tpl-art" style="--a:${p.v.bg};--b:${p.v.accent};--c:${p.v.ink};--d:${p.v.surface}"><i></i><i></i><i></i></span><b>${esc(L()?t.en:t.ar)}</b><small>${esc(L()?t.desc[1]:t.desc[0])}</small></button>`; };
   const body = `<p class="lead">${T('welcomeSub')}</p>
    <div class="home-top">
-    <button type="button" class="tpl sample" data-sample><span class="tpl-art gb"><img src="samples/golden-bag/img/p39.jpg" alt=""></span><b>${T('sample')}</b><small>${T('sampleDesc')}</small></button>
+    ${MTB.isArtifact?`<div class="opt"><b>${T('sample')}</b><span>${L()?'Export it as a project file from the GitHub studio, then open it here.':'نزّله كملف مشروع من الاستوديو اللي على جيتهب، وافتحه هنا.'}</span></div>`:`<button type="button" class="tpl sample" data-sample><span class="tpl-art gb"><img src="samples/golden-bag/img/p39.jpg" alt=""></span><b>${T('sample')}</b><small>${T('sampleDesc')}</small></button>`}
     <div class="home-acts">
       <button type="button" class="opt" data-open><b>${T('openSite')}</b><span>${esc(MTB.gh.pagesBase())}…</span></button>
       <button type="button" class="opt" data-import><b>${T('importFile')}</b><span>HTML · ${T('projFile')}</span></button>
@@ -166,7 +166,7 @@ app.home = async function(){
    <p class="credit">MT Bokra Studio · Mohamed Tony · <a href="vendor/LICENSES.txt" target="_blank" rel="noopener">${L()?'Open-source licences':'رخص المكتبات المفتوحة'}</a></p>`;
   const h = MTB.dialog({title:T('welcome'), wide:true, cls:'home', body, buttons:[], onMount:(dlg,close)=>{
     dlg.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=async()=>{ close(); const t=MTB.templates.find(x=>x.id===b.dataset.tpl); const lang=MTB.uiLang()==='en'?'en':'ar'; const p=await app.newProject({name:L()?t.en:t.ar, html:MTB.buildPage(t.id,{lang}), source:{type:'template',id:t.id}}); await app.open(p.id); });
-    dlg.querySelector('[data-sample]').onclick=async()=>{ close(); await app.openSample(); };
+    const sb=dlg.querySelector('[data-sample]'); if(sb) sb.onclick=async()=>{ close(); await app.openSample(); };
     dlg.querySelector('[data-open]').onclick=()=>{ close(); app.openSiteDialog(); };
     dlg.querySelector('[data-import]').onclick=()=>{ close(); app.importFile(); };
     dlg.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{ close(); await app.open(b.dataset.p); });
