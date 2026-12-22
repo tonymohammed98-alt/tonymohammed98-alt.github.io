@@ -338,7 +338,7 @@ async function init(){
   $('#emptyGo').onclick=()=>app.home();
   if(MTB.mobile()) $('#app').classList.remove('sheet-open');
   MTB.panels.add();
-  const last = MTB.pref.get('last',null);
+  const last = location.hash==='#home' ? null : MTB.pref.get('last',null);
   if(!(last && await app.open(last))){ $('#empty').hidden=false; app.home(); }
   if(MTB.pref.get('aimode',null)===null && MTB.isArtifact) app.toggleAI(true);
 }
