@@ -251,7 +251,9 @@ app.applyDevice = function(){
 };
 app.setPanel = function(id){
   const appEl=$('#app');
-  if(id==='ai'){ app.toggleAI(true); return; }
+  const railOn = x=>$$('.rail [data-panel]').forEach(b=>b.classList.toggle('on',b.dataset.panel===x));
+  if(id==='ai'){ if(MTB.mobile()){ appEl.classList.toggle('insp-open',false); appEl.classList.toggle('sheet-open',false); railOn('ai'); } app.toggleAI(true); return; }
+  if(MTB.mobile() && !$('#ai').hidden) app.toggleAI(false);
   if(id==='inspect'){ appEl.classList.add('insp-open'); appEl.classList.remove('sheet-open'); $$('.rail [data-panel]').forEach(b=>b.classList.toggle('on',b.dataset.panel===id)); return; }
   appEl.classList.remove('insp-open');
   const same = $('#p-'+id).classList.contains('on') && appEl.classList.contains('sheet-open');
@@ -263,6 +265,7 @@ app.setPanel = function(id){
 app.toggleAI = function(on){
   const a=$('#ai'); const show = on===undefined ? a.hidden : on;
   a.hidden=!show; $('#app').classList.toggle('ai-open',show); $('#aiBtn').classList.toggle('on',show);
+  if(!show) $$('.rail [data-panel="ai"]').forEach(b=>b.classList.toggle('on',false));
   if(show) MTB.ai.render();
   setTimeout(app.applyDevice,30);
 };

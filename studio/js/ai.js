@@ -171,6 +171,7 @@ A.bridgeTools = function(pr){
       ${pr.slug&&ready?`<button type="button" class="btn small" id="brPull">${T('aiPull')}</button>`:''}
       ${!pr.slug?`<button type="button" class="btn small primary" id="brPub">${T('publish')}</button>`:''}
       <a class="btn small ghost" href="https://claude.ai/messages" target="_blank" rel="noopener">${L()?'Open Claude Duet':'افتح Claude Duet'}</a>
+      <a class="btn small ghost" href="https://claude.ai/artifact/AbgnQk6q1KirPqTGMyJ5YM" target="_blank" rel="noopener">${T('aiOpenClaude')}</a>
     </div>
     ${pr.slug&&ready?`<label class="chk"><input type="checkbox" id="brWatch" ${A.watchT?'checked':''}><span>${T('aiWatch')}</span></label>`:''}
     <details><summary>${T('aiPaste')}</summary><p class="hint">${T('aiPasteHint')}</p><textarea class="in code" id="brCode" rows="5" dir="ltr" spellcheck="false"></textarea><button type="button" class="btn small" id="brApply">${T('apply')}</button></details>
