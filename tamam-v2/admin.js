@@ -18,6 +18,7 @@ async function call(action, extra = {}) {
   if (!session) throw new Error('not_signed_in');
   const r = await fetch(SB_URL + '/functions/v1/owner-admin', { method: 'POST', headers: { Authorization: 'Bearer ' + session.access_token, apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...extra }) });
   const j = await r.json().catch(() => ({}));
+  if (r.status === 401) throw new Error('not_signed_in');
   if (!r.ok || !j.ok) throw new Error(j.error || 'failed');
   return j;
 }
@@ -41,7 +42,11 @@ function renderLogin(err = '') {
 async function load() {
   $('#app').innerHTML = `<div class="loader"><div class="spin"></div>لحظة…</div>`;
   try { const j = await call('overview'); S.data = j.data; S.me = j.me; render(); }
-  catch (e) { if (e.message === 'not_owner') await sb.auth.signOut(); renderLogin(msg(e)); }
+  catch (e) {
+    if (e.message === 'not_signed_in') { await sb.auth.signOut({ scope: 'local' }); return renderLogin(); }
+    if (e.message === 'not_owner') await sb.auth.signOut({ scope: 'local' });
+    renderLogin(msg(e));
+  }
 }
 
 function render() {
