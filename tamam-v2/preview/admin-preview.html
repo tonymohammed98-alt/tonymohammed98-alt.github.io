@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>preview</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../admin.css?v=1"></head><body>
+<div id="app"></div><div class="toast" id="toast"></div>
+<script>
+localStorage.setItem('tamam-owner-auth', JSON.stringify({access_token:'x',token_type:'bearer',expires_in:3600,expires_at:4102444800,refresh_token:'x',user:{id:'00000000-0000-0000-0000-000000000001',email:'owner@example.com'}}));
+const D={counts:{users:42,new7:9,active7:27,teams:7,tasks:318,msgs7:154,locked:1},
+users:[{id:'00000000-0000-0000-0000-000000000001',email:'owner@example.com',name:'Mohamed Tony',created_at:'2026-12-20T20:00:00Z',last_active:new Date().toISOString(),is_admin:true,teams:[{team:'فريق المبيعات',role:'manager',owner:true,department:'المبيعات',active:true}]},
+{id:'00000000-0000-0000-0000-000000000002',email:'hana@example.com',name:'هنا سمير',created_at:'2026-12-21T10:00:00Z',last_active:'2026-12-23T08:00:00Z',teams:[{team:'فريق المبيعات',role:'leader',department:'المبيعات',active:true}]},
+{id:'00000000-0000-0000-0000-000000000003',email:'omar@example.com',name:'عمر خالد',created_at:'2026-12-22T10:00:00Z',last_active:'2026-12-22T12:00:00Z',locked:true,teams:[{team:'فريق المبيعات',role:'member',department:'الدعم',active:true}]},
+{id:'00000000-0000-0000-0000-000000000004',email:'new@example.com',name:'حساب جديد',created_at:'2026-12-23T09:00:00Z',last_active:null,teams:[]}],
+teams:[{id:'t1',name:'فريق المبيعات',created_at:'2026-12-20T20:05:00Z',owner_email:'owner@example.com',tasks:24,last_activity:'2026-12-23T08:00:00Z',members:[{name:'Mohamed Tony',role:'manager',department:'المبيعات',active:true,email:'owner@example.com'},{name:'هنا سمير',role:'leader',department:'المبيعات',active:true,email:'hana@example.com'},{name:'عمر خالد',role:'member',department:'الدعم',active:true,email:'omar@example.com'}]}],
+log:[{at:'2026-12-23T09:30:00Z',action:'lock',target_email:'omar@example.com',details:{reason:'رسايل مش مناسبة'}},{at:'2026-12-22T18:00:00Z',action:'reset_code',target_email:'hana@example.com',details:{}}]};
+const of=window.fetch;window.fetch=async(u,o)=>{if(String(u).includes('owner-admin')){const b=JSON.parse(o.body);let r={ok:true};if(b.action==='overview')r={ok:true,me:'owner@example.com',data:D};if(b.action==='make_code')r={ok:true,code:'482913'};if(b.action==='temp_password')r={ok:true,password:'kP7wq3XmTz'};return new Response(JSON.stringify(r),{status:200,headers:{'Content-Type':'application/json'}});}return of(u,o);};
+</script>
+<script src="../vendor/supabase.js?v=2.49.4"></script><script type="module" src="../admin.js?v=1"></script></body></html>
