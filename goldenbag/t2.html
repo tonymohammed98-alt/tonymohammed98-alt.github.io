@@ -1,0 +1,10 @@
+<meta charset=utf-8><meta name=robots content=noindex><title>view</title><body style="margin:0;background:#888"><pre id=o style="margin:0;font:11px monospace;background:#fff"></pre><div id=d style="display:flex;gap:8px"></div>
+<script>
+const q=new URLSearchParams(location.search),w=+(q.get('w')||390),h=+(q.get('h')||844);sessionStorage.setItem('gbn_test',q.get('test')||'');
+if(q.has('cart'))localStorage.setItem('gbn_cart',JSON.stringify(q.get('cart').split(',').filter(Boolean).map((id,i)=>({id,q:i?1:2}))));
+if(q.has('lang'))localStorage.setItem('gbn_lang',JSON.stringify(q.get('lang')));if(q.has('wear'))localStorage.setItem('gbn_wear',JSON.stringify(q.get('wear')));
+setTimeout(()=>{for(const x of q.get('u').split(',')){const [u,y]=x.split('@'),f=document.createElement('iframe');f.src=u+(u.includes('?')?'&':'?')+'z='+Date.now();f.title=u;f.style.cssText=`width:${w}px;height:${h}px;border:0;background:#fff;flex:none`;document.getElementById('d').append(f);
+f.onload=()=>setTimeout(()=>{const D=f.contentDocument,e=D.documentElement,W=f.contentWindow;D.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');
+const over=[...D.querySelectorAll('main *,header *,footer *')].filter(n=>{const r=n.getBoundingClientRect();return r.width>e.clientWidth+1}).slice(0,5).map(n=>n.tagName+'.'+n.className+'#'+n.id+Math.round(n.getBoundingClientRect().width));
+document.getElementById('o').textContent+=u+' client '+e.clientWidth+' scroll '+e.scrollWidth+' inner '+W.innerWidth+' wide: '+over+'\n';if(y)W.scrollTo(0,+y)},1500)}},1800)
+</script>
