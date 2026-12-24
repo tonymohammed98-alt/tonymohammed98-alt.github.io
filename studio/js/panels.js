@@ -39,6 +39,7 @@ P.add = async function(){
   el.querySelector('.search').addEventListener('input',e=>{ addQ=e.target.value; const pos=e.target.selectionStart; P.add().then(()=>{ const s=$('#p-add .search'); s.focus(); s.setSelectionRange(pos,pos); }); });
   $$('[data-tab]',el).forEach(b=>b.onclick=()=>{ addTab=b.dataset.tab; P.add(); });
   $$('[data-sec]',el).forEach(b=>b.onclick=()=>MTB.addSection(b.dataset.sec));
+  MTB.fitPreviews(el);
   $$('[data-el]',el).forEach(b=>b.onclick=()=>{ const e=MTB.elements.find(x=>x.id===b.dataset.el); MTB.ensureBase(); C().insert(e.html(MTB.ctx(docLang(),MTB.app.project.wa)),'inside'); MTB.toast(T('sectionAdded')); MTB.mobileClose(); });
   $$('[data-icon]',el).forEach(b=>b.onclick=()=>MTB.iconPicker());
   $$('[data-block]',el).forEach(b=>b.onclick=async()=>{ const bl=(await MTB.store.listBlocks()).find(x=>x.id===b.dataset.block); if(bl){ C().insert(bl.html, bl.section?'section':'inside'); MTB.toast(T('sectionAdded')); MTB.mobileClose(); } });

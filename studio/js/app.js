@@ -183,6 +183,7 @@ app.home = async function(){
    <h3>${T('recent')}</h3>${list.length?`<div class="plist">${list.map(p=>`<div class="prow"><button type="button" class="grow" data-p="${p.id}"><b>${esc(p.name||T('untitled'))}</b><small>${new Date(p.updated).toLocaleString(L()?'en-GB':'ar-EG',{dateStyle:'medium',timeStyle:'short'})}${p.slug?' · '+esc(p.slug):''}</small></button><button type="button" class="ib" data-dup="${p.id}" title="${T('dupProject')}"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button><button type="button" class="ib danger" data-del="${p.id}" title="${T('delete')}"><svg viewBox="0 0 24 24"><path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('')}</div>`:`<p class="hint">${T('empty')}</p>`}
    <p class="credit">MT Bokra Studio · Mohamed Tony · <a href="vendor/LICENSES.txt" target="_blank" rel="noopener">${L()?'Open-source licences':'رخص المكتبات المفتوحة'}</a></p>`;
   const h = MTB.dialog({title:T('welcome'), wide:true, cls:'home', body, buttons:[], onMount:(dlg,close)=>{
+    MTB.fitPreviews(dlg); setTimeout(()=>MTB.fitPreviews(dlg),300);
     dlg.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=async()=>{ close(); const t=MTB.templates.find(x=>x.id===b.dataset.tpl); const lang=MTB.uiLang()==='en'?'en':'ar'; const p=await app.newProject({name:L()?t.en:t.ar, html:MTB.buildPage(t.id,{lang}), source:{type:'template',id:t.id}}); await app.open(p.id); });
     const sb=dlg.querySelector('[data-sample]'); if(sb) sb.onclick=async()=>{ close(); await app.openSample(); };
     dlg.querySelector('[data-open]').onclick=()=>{ close(); app.openSiteDialog(); };
@@ -341,7 +342,7 @@ app.setPanel = function(id){
   $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
   $$('.rail [data-panel]').forEach(b=>b.classList.toggle('on',b.dataset.panel===id));
   if(MTB.mobile()) appEl.classList.toggle('sheet-open', !same); else appEl.classList.remove('side-closed');
-  MTB.panels.refresh(id);
+  MTB.panels.refresh(id); setTimeout(()=>MTB.fitPreviews($('#p-'+id)),350);
 };
 app.toggleAI = function(on){
   const a=$('#ai'); const show = on===undefined ? a.hidden : on;
