@@ -333,3 +333,6 @@ kbd{font:12px/1 ui-monospace,Menlo,monospace;background:var(--soft);border:1px s
 .tour b{display:block;font-size:16px;margin-bottom:4px}.tour p{margin:0;line-height:1.6;color:#4b5563}
 .dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:50%;background:#d1d5db}.dots i.on{background:#111827;width:20px;border-radius:4px}
 @media (max-width:999px){#helpBtn{display:none}}
+.ins-body>.qgrid{margin-bottom:18px}
+.imgprev.big{max-height:220px;overflow:hidden}
+.tabs button{padding-inline:4px;font-size:12.5px;min-width:0}

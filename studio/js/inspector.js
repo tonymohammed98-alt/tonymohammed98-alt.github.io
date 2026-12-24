@@ -73,7 +73,7 @@ MTB.cleanOuter = function(el){ const x=el.cloneNode(true); x.removeAttribute('co
 /* ---------- quick tab: the few things people change most, with big buttons ---------- */
 const SW = ['#111111','#ffffff','#f6f1e7','#b8862f','#0b6b3a','#9b1c31','#1f4e8c','#6b4fa0'];
 function swatches(prop, el){
-  const cur = (inl(el,prop)||'').toLowerCase();
+  const raw = inl(el,prop)||''; const cur = raw && !raw.startsWith('var(') ? MTB.toHex(raw).toLowerCase() : raw;
   const d=C().doc; const theme = d && d.getElementById('mtb-theme');
   const tv = theme ? ['ink','accent','bg','surface','muted'].map(k=>`<button type="button" class="sw" data-q="${prop}" data-v="var(--c-${k})" style="background:var(--x-${k})" title="${k}"></button>`).join('') : '';
   return `<div class="sws">${tv}${SW.map(c=>`<button type="button" class="sw${cur===c?' on':''}" data-q="${prop}" data-v="${c}" style="background:${c}" title="${c}"></button>`).join('')}<label class="sw pick" title="${T('moreColours')}"><input type="color" data-qpick="${prop}" value="${MTB.toHex(val(el,prop))}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></label>${cur?`<button type="button" class="sw clr" data-q="${prop}" data-v="" title="${T('remove')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`:''}</div>`;
@@ -98,7 +98,7 @@ const IC = {
 I.tab_quick = function(el,k){
   const c=C(); let h='';
   const isSec = c.sections().includes(el);
-  const fs = num(cs(el).fontSize);
+  const fs = Math.round(parseFloat(cs(el).fontSize)||16);
   if(k.isText){
     const simple = !el.children.length || [...el.children].every(x=>['B','STRONG','EM','I','BDI','SMALL','SPAN','BR'].includes(x.tagName));
     if(!el.children.length) h += `<label class="qfld"><span>${T('text')}</span><textarea class="in big" data-text rows="${Math.min(6,Math.max(2,Math.ceil((el.textContent||'').length/34)))}">${esc(el.textContent)}</textarea></label>`;
