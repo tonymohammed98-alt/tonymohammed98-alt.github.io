@@ -1,3 +1,0 @@
-<meta charset=utf-8><meta name=robots content=noindex><title>view</title><body style="margin:0;display:flex;flex-wrap:wrap;gap:6px;background:#888"><script>
-const q=new URLSearchParams(location.search);q.get('u').split(',').forEach(u=>{const [h,w,dark,y]=u.split('@'),f=document.createElement('iframe');f.title=h;f.style.cssText=`width:${w}px;height:${q.get('h')||900}px;border:0;flex:none`;f.src='admin.html?demo=1&z='+Math.random()+'#'+h;document.body.append(f);f.onload=()=>setTimeout(()=>{if(dark==='d')f.contentDocument.documentElement.dataset.theme='dark';f.contentWindow.scrollTo(0,+y||0)},2500)})
-</script>
