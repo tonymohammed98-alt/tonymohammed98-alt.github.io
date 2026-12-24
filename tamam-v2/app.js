@@ -873,9 +873,9 @@ function vMgrToday(m) {
   m.innerHTML = installBar() + (late ? `<div class="duebar bad"><div>${t('needsYou')}: ${t('teamLate', late)}</div></div>` : '') +
     `<div class="grid5">${L.map(l => {
       const lm = all.filter(x => x.assignee === l.user_id), a = cnt(todayList(lm)), w = cnt(weekList(lm)), ll = lm.filter(isLate).length;
-      return `<button class="lcard ${l.user_id === S.sel ? 'on' : ''}" style="--c:${esc(l.color)}" data-sel="${l.user_id}">${l.user_id === star ? `<span class="crown">👑 ${t('starWeek')}</span>` : ''}
+      return `<button class="lcard ${l.user_id === S.sel ? 'on' : ''}" style="--c:${esc(l.color)}" data-sel="${l.user_id}">
         <div class="top"><div class="av">${esc(initials(l.display_name))}</div><div style="min-width:0"><h3>${esc(l.display_name)}</h3><div class="sub">${ll ? esc(t('nLate', ll)) : esc(t('ofDone', a.done, a.total))}</div></div></div>
-        <div class="lmeta">${roleChip(l)}${deptChip(l)}</div>
+        <div class="lmeta">${l.user_id === star ? `<span class="crown">👑 ${t('starWeek')}</span>` : ''}${roleChip(l)}${deptChip(l)}</div>
         <div class="bars"><div class="bar">${t('today')} ${a.done}/${a.total}<div class="track"><div class="fill" style="width:${pctOf(a)}%"></div></div></div>
         <div class="bar">${t('week')} ${w.done}/${w.total}<div class="track"><div class="fill" style="width:${pctOf(w)}%"></div></div></div></div></button>`;
     }).join('')}</div>
