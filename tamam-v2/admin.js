@@ -132,7 +132,7 @@ function vHome(att) {
   $('#main').innerHTML = head('أهلاً يا Mohamed', `صورة تمام كلها في مكان واحد · آخر تحديث ${S.loadedAt.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' })}${S.demo ? ' · فيها بيانات التجربة' : ''}`) + `
     <div class="kpis">
       ${kpi('المستخدمين', nf(c.users), `<small>${nf(su7)} جداد الأسبوع ده</small>`)}
-      ${kpi('نشطين آخر 7 أيام', nf(c.active7), `<small>${c.users ? nf(Math.round(c.active7 / c.users * 100)) : 0}% من المستخدمين</small>`)}
+      ${kpi('نشطين آخر ٧ أيام', nf(c.active7), `<small>${c.users ? nf(Math.round(c.active7 / c.users * 100)) : 0}% من المستخدمين</small>`)}
       ${kpi('التيمات', nf(teams().length), `<small>${nf(act)} شغالين الأسبوع ده</small>`)}
       ${kpi('مهام خلصت', nf(dn7), delta(dn7, dn14))}
       ${kpi('رسايل', nf(ms7), delta(ms7, ms14))}
@@ -150,7 +150,7 @@ function vHome(att) {
           </tbody></table></div>` : '<div class="empty">مفيش تيمات لسه. أول ما مدير يعمل تيم هيظهر هنا.</div>'}</section>
       </div>
       <div>
-        <section class="panel"><div class="ph"><div><h2>محتاجين اهتمام</h2><p>${att.length ? `${nf(att.length)} حاجة` : 'كله تمام'}</p></div></div>
+        <section class="panel"><div class="ph"><div><h2>محتاجين اهتمام</h2><p>${att.length ? (att.length === 1 ? 'حاجة واحدة' : att.length === 2 ? 'حاجتين' : `${nf(att.length)} حاجات`) : 'كله تمام'}</p></div></div>
           ${att.length ? att.slice(0, 8).map(a => `<div class="att"><div class="ic ${a.k}">${a.k === 'b' ? '!' : a.k === 'w' ? '?' : '…'}</div><div style="flex:1"><b>${esc(a.t)}</b><p>${esc(a.s)}</p></div>${a.u ? `<button class="lnk" data-user="${a.u}">افتح</button>` : `<button class="lnk" data-team="${a.team}">افتح</button>`}</div>`).join('') : '<div class="empty">مفيش حد محتاج حاجة دلوقتي.</div>'}</section>
         <section class="panel"><div class="ph"><div><h2>آخر المسجلين</h2></div><button class="tbtn" data-go="people">كل الناس</button></div>
           ${users().slice(0, 6).map(u => { const [sl, sc] = userState(u); return `<div class="att" style="cursor:pointer" data-user="${u.id}" tabindex="0"><div class="ic g">${esc((u.name || u.email).trim()[0] || '?')}</div><div style="flex:1;min-width:0"><b>${esc(u.name || '—')}</b><p>${u.teams.length ? esc(u.teams.map(t => `${t.team} · ${ROLE[t.role] || t.role}`).join('، ')) : 'من غير تيم'} · ${ago(u.created_at)}</p></div><span class="pill ${sc}">${sl}</span></div>`; }).join('') || '<div class="empty">لسه محدش سجّل.</div>'}</section>
@@ -175,9 +175,9 @@ function spark(arr = []) {
 function drawChart() {
   const LBL = { active: 'ناس نشطين', done: 'مهام خلصت', msgs: 'رسايل', signups: 'تسجيلات' };
   const s = S.data.series.slice(-S.range), vals = s.map(x => x[S.metric] || 0), max = Math.max(1, ...vals);
-  const W = 640, H = 190, pb = 22, pt = 8, bw = W / s.length, top = Math.ceil(max / 4) * 4 || 4;
+  const W = 640, H = 190, pb = 22, pt = 8, ax = 26, bw = (W - ax) / s.length, top = Math.ceil(max / 4) * 4 || 4;
   const y = v => H - pb - v / top * (H - pb - pt);
-  const grid = [0, .5, 1].map(f => `<line class="gl" x1="0" x2="${W}" y1="${y(top * f)}" y2="${y(top * f)}"/><text x="${W}" y="${y(top * f) - 3}" text-anchor="end">${nf(Math.round(top * f))}</text>`).join('');
+  const grid = [0, .5, 1].map(f => `<line class="gl" x1="0" x2="${W - ax}" y1="${y(top * f)}" y2="${y(top * f)}"/><text x="${W}" y="${y(top * f) + 4}" text-anchor="end">${nf(Math.round(top * f))}</text>`).join('');
   const bars = s.map((x, i) => { const v = vals[i], bh = Math.max(v ? 3 : 1.5, H - pb - y(v)); return `<rect class="bar ${v ? '' : 'z'}" tabindex="0" x="${(i * bw + bw * .18).toFixed(1)}" y="${(H - pb - bh).toFixed(1)}" width="${(bw * .64).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" data-i="${i}" aria-label="${fmtD(x.d)}: ${v} ${LBL[S.metric]}"/>`; }).join('');
   const lab = [0, Math.floor(s.length / 2), s.length - 1].map(i => `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle">${fmtD(s[i].d)}</text>`).join('');
   const total = vals.reduce((a, b) => a + b, 0), best = vals.indexOf(Math.max(...vals));
