@@ -1,0 +1,5 @@
+<meta charset=utf-8><meta name=robots content=noindex><title>view</title><body style="margin:0;background:#888"><pre id=o style="margin:0;font:11px monospace;background:#fff"></pre><div id=d style="display:flex;gap:8px"></div>
+<script>
+const q=new URLSearchParams(location.search);
+(async()=>{for(const x of q.get('u').split(',')){const [u,w,l]=x.split('@');localStorage.setItem('gbn_lang',JSON.stringify(l));const f=document.createElement('iframe');f.title=u;f.style.cssText=`width:${w}px;height:800px;border:0;background:#fff;flex:none`;f.src=u+'?z='+Date.now();d.append(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,1200));const e=f.contentDocument.documentElement;o.textContent+=x+' '+e.clientWidth+' '+e.scrollWidth+'\n'}localStorage.removeItem('gbn_lang')})()
+</script>
