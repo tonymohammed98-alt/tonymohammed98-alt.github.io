@@ -1,0 +1,7 @@
+<meta charset=utf-8><meta name=robots content=noindex><title>view</title><body style="margin:0;background:#888"><pre id=o style="margin:0;font:11px monospace;background:#fff"></pre><div id=d style="display:flex;gap:8px"></div>
+<script>
+const q=new URLSearchParams(location.search),h=+(q.get('h')||820);
+(async()=>{for(const x of q.get('u').split(',')){const [u,w,l]=x.split('@');localStorage.setItem('gbn_lang',JSON.stringify(l));const f=document.createElement('iframe');f.title=u;f.ariaHidden=true;f.style.cssText=`width:${w}px;height:${h}px;border:0;background:#fff;flex:none`;f.src=u+'?z='+Date.now();d.append(f);await new Promise(r=>f.onload=r);
+const D=f.contentDocument,e=D.documentElement;D.querySelectorAll('img').forEach(i=>i.loading='eager');await new Promise(r=>setTimeout(r,1500));f.contentWindow.scrollTo(0,1e6);
+o.textContent+=x+' client '+e.clientWidth+' scroll '+e.scrollWidth+' small taps '+[...D.querySelectorAll('footer a')].filter(a=>a.offsetHeight<44).length+'\n'}localStorage.removeItem('gbn_lang')})()
+</script>
