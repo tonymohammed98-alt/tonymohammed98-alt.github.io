@@ -100,7 +100,7 @@ const home={
   const [r,g,b]=ch.map(a=>a.sort((m,n)=>m-n)[a.length>>1]),w=family(r,g,b);
   home.wear=w;home.i=0;home.list=S.suits(w,true);$$('#sws .sw').forEach(q=>q.setAttribute('aria-pressed',q.dataset.wear===w));
   const dot=$('#dot');dot.style.cssText=`left:${x*100}%;top:${y*100}%;background:rgb(${r},${g},${b})`;
-  $('#hint').textContent=T(`لبسك أقرب لـ${WEAR[w].ar}. دوسي على أي لون تاني في الصورة.`,`Closest to ${WEAR[w].en.toLowerCase()}. Tap any other colour in the photo.`);
+  $('#hint').textContent=T(`أقرب لون للبسك: ${WEAR[w].ar}. دوسي على أي لون تاني في الصورة.`,`Closest to ${WEAR[w].en.toLowerCase()}. Tap any other colour in the photo.`);
   home.show();
  },
  rest(){
@@ -157,7 +157,7 @@ const bag={
   const id=document.body.dataset.id||new URLSearchParams(location.search).get('id'),p=S.product(id),m=$('#bagpage');
   if(!p||p.raw.hidden){m.innerHTML=`<div class="none"><h1>${T('الشنطة دي مش موجودة دلوقتي','This bag is not available now')}</h1><a class="btn" href="shop.html">${T('شوفي كل الشنط','See all bags')}</a></div>`;return}
   S.see(id);document.title=p.name+' | Golden Bag';
-  const own=bag.view=p.cut?'cut':'photo',on=S.favs().includes(id),rows=[[T('الكود','Code'),p.code],[T('المقاس','Size'),p.size],[T('الخامة','Material'),p.material],[p.colorsText?T('الألوان','Colours'):T('اللون','Colour'),p.colorsText||p.colors.map(c=>T(COL[c][0],COL[c][1])).join(T('، ',', '))]].filter(r=>r[1]);
+  const own=bag.view=p.cut?'cut':'photo',on=S.favs().includes(id),rows=[[T('الكود','Code'),p.code],[T('المقاس','Size'),S.lang==='en'&&p.size?p.size.replace('سم','cm'):p.size],[T('الخامة','Material'),p.material],[p.colorsText?T('الألوان','Colours'):T('اللون','Colour'),p.colorsText||p.colors.map(c=>T(COL[c][0],COL[c][1])).join(T('، ',', '))]].filter(r=>r[1]);
   const go=p.colors[0]?Object.keys(WEAR).filter(w=>WEAR[w].go.includes(p.colors[0])).sort((a,b)=>WEAR[a].go.indexOf(p.colors[0])-WEAR[b].go.indexOf(p.colors[0])):[];
   const buy=p.sold?`<a class="btn wa" target="_blank" rel="noopener" href="${waAsk(p)}">${T('بلغوني لما ترجع','Tell me when it is back')}</a>`:p.price?`<button class="btn" type="button" data-add="${id}">${T('ضيفي للسلة','Add to bag')}</button><a class="btn wa" target="_blank" rel="noopener" href="${waAsk(p)}">${T('اسألي على واتساب','Ask on WhatsApp')}</a>`:`<a class="btn wa" target="_blank" rel="noopener" href="${waAsk(p)}">${T('اعرفي السعر على واتساب','Get the price on WhatsApp')}</a><button class="btn line" type="button" data-add="${id}">${T('ضيفي للسلة','Add to bag')}</button>`;
   m.innerHTML=`<nav class="crumb" aria-label="${T('مكانك','You are here')}"><a href="shop.html">${T('كل الشنط','All bags')}</a><a href="shop.html?type=${p.cat}">${p.catName}</a></nav>

@@ -9,7 +9,7 @@ const go=async u=>{f.src=u;await wait(200);await settle()};
 const click=async(s,ms=250)=>{const e=typeof s==='string'?$(s):s;if(!e){o.push('FAIL no element '+s);return}e.click();await wait(ms)};
 const type=async(s,v)=>{const e=$(s);e.value=v;e.dispatchEvent(new (W().Event)('input',{bubbles:true}));await wait(120)};
 const scan=async n=>{
- const w=D().documentElement.clientWidth,ov=$$('body *').filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>w+1||r.left<-1)&&!e.closest('.sws,.chips,.dots,.skip,.vh,.cloth,#toast,dialog,#bag')&&getComputedStyle(e).position!=='absolute'}).slice(0,3).map(e=>e.tagName+'.'+e.className+'#'+e.id);
+ const de=D().documentElement,L=de.clientLeft||(D().dir==='rtl'?W().innerWidth-de.clientWidth:0),w=L+de.clientWidth,ov=$$('body *').filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>w+1||r.left<L-1)&&!e.closest('.sws,.chips,.dots,.skip,.vh,.cloth,#toast,dialog,#bag')&&getComputedStyle(e).position!=='absolute'}).slice(0,3).map(e=>e.tagName+'.'+e.className+'#'+e.id);
  $$('img[loading=lazy]').forEach(i=>i.loading='eager');await wait(700);
  const br=$$('img').filter(i=>i.complete&&!i.naturalWidth&&!i.closest('dialog')&&i.src).map(i=>i.src.split('/').pop()).slice(0,4);
  const small=$$('a,button,input:not([type=radio]):not([type=checkbox]):not([type=file]),select,summary').filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height<40&&!e.closest('h2,h3,p,.vh,.skip,.crumb,#label')}).map(e=>e.className+':'+e.textContent.trim().slice(0,14)+Math.round(e.getBoundingClientRect().height)).slice(0,4);
@@ -17,7 +17,7 @@ const scan=async n=>{
 async function run(w,h){
  o.push('--- '+w+'x'+h);f.style.width=w+'px';f.style.height=h+'px';reset();localStorage.setItem('gbn_lang','"ar"');sessionStorage.setItem('gbn_test','1');
  await go('index.html?r='+w+Date.now());ok('test mode on',W().S.test);await scan('home');ok('live catalogue read',!!sessionStorage.getItem('gbn_at'));
- await click('.sw[data-wear=black]',900);ok('black outfit',$('.sw[data-wear=black]').getAttribute('aria-pressed')==='true'&&$('.cloth-img').src.includes('1686175600613'),$('#label').textContent);
+ await click('.sw[data-wear=black]',900);ok('black outfit',$('.sw[data-wear=black]').getAttribute('aria-pressed')==='true'&&$$('.cloth-img').pop().src.includes('1686175600613'),$('#label').textContent);
  const a=$('#label').textContent;await click('#next');ok('next bag',$('#label').textContent!==a,$('#n').textContent);
  const c=document.createElement('canvas');c.width=600;c.height=800;const x=c.getContext('2d');x.fillStyle='#ddd';x.fillRect(0,0,600,800);x.fillStyle='#7a1626';x.fillRect(120,200,360,600);
  const b=await new Promise(r=>c.toBlob(r,'image/jpeg')),dt=new (W().DataTransfer)();dt.items.add(new (W().File)([b],'a.jpg',{type:'image/jpeg'}));$('#photo').files=dt.files;$('#photo').dispatchEvent(new (W().Event)('change',{bubbles:true}));await wait(600);
