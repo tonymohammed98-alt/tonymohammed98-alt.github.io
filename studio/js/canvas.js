@@ -102,9 +102,12 @@ C._wire = function(){
    <button data-a="up" title="${T('moveUp')}"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
    <button data-a="down" title="${T('moveDown')}"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
    <button data-a="parent" title="${T('parent')}"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
+   <button data-a="photo" title="${T('changePhoto')}"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg></button>
+   <button data-a="add" title="${T('addBelow')}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
    <button data-a="edit" title="${T('editText')}"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button>
    <button data-a="dup" title="${T('duplicate')}"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
    <button data-a="del" title="${T('delete')}"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+   <button data-a="more" title="${T('settings')}"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
   </div>`;
   this.ui = {host, hov:sh.querySelector('.hov'), hl:sh.querySelector('.hl'), sel:sh.querySelector('.sel'), tag:sh.querySelector('.tag'), tagName:sh.querySelector('.tag span'), drop:sh.querySelector('.drop')};
   this.ui.tag.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; e.preventDefault(); e.stopPropagation(); this.action(b.dataset.a); });
@@ -189,6 +192,9 @@ C._draw = function(){
   if(sr){
     u.tag.style.display='flex'; u.tagName.textContent=this.label(this.sel);
     u.tag.querySelector('[data-a=edit]').style.display = this.isText(this.sel)?'grid':'none';
+    u.tag.querySelector('[data-a=photo]').style.display = this._selPhoto?'grid':'none';
+    u.tag.querySelector('[data-a=add]').style.display = this._selSec?'grid':'none';
+    u.tag.querySelector('[data-a=parent]').style.display = this._selSec?'none':'grid';
     const tw=u.tag.offsetWidth, th=u.tag.offsetHeight, vw=this.win.innerWidth, vh=this.win.innerHeight;
     let top = sr.top - th - 6; if(top<4) top = Math.min(sr.bottom+6, vh-th-4); if(top<4) top=4;
     let left = MTB.uiLang()==='en' ? sr.left : sr.right - tw; left=Math.max(4,Math.min(left,vw-tw-4));
@@ -209,6 +215,8 @@ C.label = function(el){
 C.select = function(el){
   if(this.editing && el!==this.editing) this.endEdit();
   this.sel = el || null;
+  this._selSec = !!(el && this.sections().includes(el));
+  this._selPhoto = !!(el && (el.tagName==='IMG' || (this.win && /url\(/.test(this.win.getComputedStyle(el).backgroundImage||''))));
   this.emit('select', this.sel);
 };
 C.selectPath = function(path){ let el=this.doc && this.doc.body; if(!el||!path) return null; for(const i of path){ el = el && el.children[i]; } return el||null; };
@@ -268,6 +276,7 @@ C.action = function(a){
   if(a==='dup') return this.duplicate();
   if(a==='up') return this.move(-1);
   if(a==='down') return this.move(1);
+  this.emit('tbar', a);
 };
 C.selectParent = function(){ const el=this.sel; if(!el||el===this.doc.body) return; const p=el.parentElement; if(p && p!==this.doc.documentElement) this.select(p); };
 C.remove = function(){

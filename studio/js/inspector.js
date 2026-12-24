@@ -4,7 +4,7 @@ const MTB = window.MTB = window.MTB || {};
 const T=(k,v)=>MTB.T(k,v), C=()=>MTB.canvas, esc=s=>MTB.esc(s);
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const L=()=>MTB.uiLang()==='en';
-let tab = MTB.pref.get('itab','style');
+let tab = MTB.pref.get('itab2','quick');
 let styleClip = null;
 const I = MTB.inspector = {};
 
@@ -34,7 +34,7 @@ I.render = function(){
   // breadcrumb
   const crumbs=[]; let p=el; while(p && p!==c.doc.documentElement && crumbs.length<6){ crumbs.unshift(p); p=p.parentElement; }
   const isImg = el.tagName==='IMG', isLink = el.tagName==='A' || (el.tagName==='BUTTON'), isFrame = el.tagName==='IFRAME', isText = c.isText(el), isSvg=el.tagName.toLowerCase()==='svg';
-  const tabs = [['content',T('content')],['style',T('style')],['layout',T('layout')],['advanced',T('advanced')]];
+  const tabs = [['quick',T('quick')],['content',T('content')],['style',T('style')],['layout',T('layout')],['advanced',T('advanced')]];
   box.innerHTML = `
    <div class="ins-head"><b>${esc(c.label(el))}</b><code>&lt;${el.tagName.toLowerCase()}&gt;</code></div>
    <div class="crumbs">${crumbs.map((n,i)=>`<button type="button" data-crumb="${i}" class="${n===el?'on':''}">${esc(c.label(n))}</button>`).join('<span>›</span>')}</div>
@@ -54,8 +54,8 @@ I.render = function(){
   // wire
   $$('[data-crumb]',box).forEach(b=>b.onclick=()=>{ c.select(crumbs[+b.dataset.crumb]); });
   $$('[data-act]',box).forEach(b=>b.onclick=()=>I.act(b.dataset.act));
-  $$('[data-itab]',box).forEach(b=>b.onclick=()=>{ tab=b.dataset.itab; MTB.pref.set('itab',tab); I.render(); });
-  I.wire(box, el);
+  $$('[data-itab]',box).forEach(b=>b.onclick=()=>{ tab=b.dataset.itab; MTB.pref.set('itab2',tab); I.render(); });
+  I.wire(box, el); I.wireQuick(box, el);
 };
 I.act = async function(a){
   const c=C(), el=c.sel; if(!el) return;
@@ -68,6 +68,89 @@ I.act = async function(a){
   }
 };
 MTB.cleanOuter = function(el){ const x=el.cloneNode(true); x.removeAttribute('contenteditable'); x.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable')); return x.outerHTML; };
+
+
+/* ---------- quick tab: the few things people change most, with big buttons ---------- */
+const SW = ['#111111','#ffffff','#f6f1e7','#b8862f','#0b6b3a','#9b1c31','#1f4e8c','#6b4fa0'];
+function swatches(prop, el){
+  const cur = (inl(el,prop)||'').toLowerCase();
+  const d=C().doc; const theme = d && d.getElementById('mtb-theme');
+  const tv = theme ? ['ink','accent','bg','surface','muted'].map(k=>`<button type="button" class="sw" data-q="${prop}" data-v="var(--c-${k})" style="background:var(--x-${k})" title="${k}"></button>`).join('') : '';
+  return `<div class="sws">${tv}${SW.map(c=>`<button type="button" class="sw${cur===c?' on':''}" data-q="${prop}" data-v="${c}" style="background:${c}" title="${c}"></button>`).join('')}<label class="sw pick" title="${T('moreColours')}"><input type="color" data-qpick="${prop}" value="${MTB.toHex(val(el,prop))}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></label>${cur?`<button type="button" class="sw clr" data-q="${prop}" data-v="" title="${T('remove')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`:''}</div>`;
+}
+const big = (attr, v, icon, label, cls='')=>`<button type="button" class="qb ${cls}" ${attr}="${v}"><svg viewBox="0 0 24 24">${icon}</svg><span>${label}</span></button>`;
+const IC = {
+  photo:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/>',
+  crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/>',
+  page:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  pen:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  bold:'<path d="M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z"/>',
+  wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.4-1.6-1-2-2l1-1-1-2Z"/>',
+  tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><path d="m4 4 16 16"/>',
+  sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+};
+I.tab_quick = function(el,k){
+  const c=C(); let h='';
+  const isSec = c.sections().includes(el);
+  const fs = num(cs(el).fontSize);
+  if(k.isText){
+    const simple = !el.children.length || [...el.children].every(x=>['B','STRONG','EM','I','BDI','SMALL','SPAN','BR'].includes(x.tagName));
+    if(!el.children.length) h += `<label class="qfld"><span>${T('text')}</span><textarea class="in big" data-text rows="${Math.min(6,Math.max(2,Math.ceil((el.textContent||'').length/34)))}">${esc(el.textContent)}</textarea></label>`;
+    else if(simple) h += `<p class="hint">${T('editOnPageHint')}</p>`;
+    h += `<div class="qrow">${big('data-qa','edit',IC.pen,T('editOnPage'))}</div>`;
+    const w = parseInt(cs(el).fontWeight)||400;
+    h += `<div class="qsec"><span>${T('textSize')}</span><div class="stepper"><button type="button" class="qi" data-qa="smaller" title="${T('smaller')}"><svg viewBox="0 0 24 24">${IC.minus}</svg></button><output>${fs}</output><button type="button" class="qi" data-qa="bigger" title="${T('bigger')}"><svg viewBox="0 0 24 24">${IC.plus}</svg></button><button type="button" class="qi${w>=600?' on':''}" data-qa="bold" title="${T('bold')}"><svg viewBox="0 0 24 24">${IC.bold}</svg></button></div></div>`;
+    h += `<div class="qsec"><span>${T('align')}</span>${seg('align',[['start',L()?'Start':'البداية'],['center',L()?'Centre':'النص'],['end',L()?'End':'النهاية']], inl(el,'text-align'))}</div>`;
+    h += `<div class="qsec"><span>${T('textColour')}</span>${swatches('color',el)}</div>`;
+  }
+  if(k.isLink){
+    const href = el.getAttribute('href')||''; const kind=linkKind(href); const w=waParts(href);
+    h += `<div class="qsec"><span>${T('whenPressed')}</span>${seg('lkind',[['wa',T('lt_wa')],['tel',T('lt_tel')],['sec',T('lt_sec')],['url',T('lt_url')]],kind)}</div>`;
+    if(kind==='wa') h += `<label class="qfld"><span>${T('waNum')}</span><input class="in big" data-wa-n dir="ltr" inputmode="tel" value="${esc(w.n)}"></label><label class="qfld"><span>${T('waMsg')}</span><textarea class="in" data-wa-m rows="2">${esc(w.m)}</textarea></label>`;
+    else if(kind==='tel') h += `<label class="qfld"><span>${T('number')}</span><input class="in big" data-href-pre="tel:" dir="ltr" inputmode="tel" value="${esc(href.replace('tel:',''))}"></label>`;
+    else if(kind==='sec'){ const ids=[...c.doc.querySelectorAll('[id]')].filter(x=>!x.closest('mtb-ui')&&!['STYLE','SCRIPT','LINK'].includes(x.tagName)).map(x=>x.id).slice(0,60); h += `<label class="qfld"><span>${T('lt_sec')}</span><select class="in big" data-href-sec><option value="">—</option>${ids.map(i=>`<option ${href==='#'+i?'selected':''}>${esc(i)}</option>`).join('')}</select></label>`; }
+    else h += `<label class="qfld"><span>${T('link')}</span><input class="in big" data-href dir="ltr" value="${esc(href)}" placeholder="https://"></label>`;
+    const bg = val(el,'background-color'); const filled = !/rgba\(0, 0, 0, 0\)|transparent/.test(bg);
+    if(filled || /btn|button/i.test(el.className||'')) h += `<div class="qsec"><span>${T('buttonColour')}</span>${swatches('background-color',el)}</div>`;
+  }
+  if(k.isImg){
+    h += `<div class="imgprev big"><img src="${esc(el.currentSrc||el.src)}" alt=""></div>
+      <div class="qgrid">${big('data-img','upload',IC.photo,T('changePhoto'),'primary')}${big('data-img','crop',IC.crop,T('crop'))}${big('data-img','page',IC.page,T('fromPage'))}</div>`
+      + `<div class="qsec"><span>${L()?'Shape':'الشكل'}</span>${seg('ratio',[['',L()?'As is':'زي ما هي'],['1/1','1:1'],['4/3','4:3'],['3/4','3:4'],['16/9','16:9']], inl(el,'aspect-ratio').replace(/\s/g,''))}</div>`
+      + `<label class="qfld"><span>${T('altShort')}</span><input class="in" data-attr="alt" value="${esc(el.getAttribute('alt')||'')}"></label>`;
+  }
+  if(k.isSvg){ h += `<div class="qsec"><span>${T('color')}</span>${swatches('color',el)}</div>`; }
+  if(!k.isImg && !k.isText && !k.isSvg && !k.isLink && !k.isFrame){
+    const bgi = val(el,'background-image'); const hasBg = bgi && bgi!=='none';
+    h += `<div class="qsec"><span>${T('bgColour')}</span>${swatches('background-color',el)}</div>`;
+    h += `<div class="qsec"><span>${T('bgimg')}</span><div class="qgrid">${big('data-bg','upload',IC.photo,hasBg?T('changePhoto'):T('addPhoto'))}${big('data-bg','page',IC.page,T('fromPage'))}${hasBg?big('data-bg','remove',IC.trash,T('remove')):''}</div></div>`;
+    const pb = num(cs(el).paddingTop)||0; const sp = pb<24?'s':pb<64?'m':'l';
+    h += `<div class="qsec"><span>${T('spacing')}</span>${seg('qspace',[['s',T('spS')],['m',T('spM')],['l',T('spL')]], sp)}</div>`;
+    h += `<label class="chk big"><input type="checkbox" data-cls="mtb-hide-sm" ${el.classList.contains('mtb-hide-sm')?'checked':''}><span>${T('hidePhone')}</span></label>`;
+    if(isSec) h += `<div class="qrow">${big('data-qa','addbelow',IC.plus,T('addBelow'),'primary')}</div>`;
+  }
+  if(k.isFrame) h += I.tab_content(el,k);
+  h += `<button type="button" class="linkbtn" data-itab="style"><svg viewBox="0 0 24 24">${IC.sliders}</svg>${T('allSettings')}</button>`;
+  return h;
+};
+I.wireQuick = function(box, el){
+  const c=C(); const q=s=>$$(s,box);
+  q('[data-q]').forEach(b=>b.onclick=()=>{ set(el,b.dataset.q,b.dataset.v); c.commit('style'); I.render(); });
+  q('[data-qpick]').forEach(i=>{ i.oninput=()=>set(el,i.dataset.qpick,i.value); i.onchange=()=>{ c.commit('style'); I.render(); }; });
+  q('[data-qa]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.qa;
+    if(a==='edit'){ c.startEdit(el); MTB.mobileClose(); return; }
+    if(a==='bigger'||a==='smaller'){ const f=parseFloat(cs(el).fontSize)||16; const step = f>=40?4:2; set(el,'font-size', Math.max(10,Math.min(140,f+(a==='bigger'?step:-step)))+'px'); c.commit('style'); I.render(); return; }
+    if(a==='bold'){ const w=parseInt(cs(el).fontWeight)||400; set(el,'font-weight', w>=600?'400':'700'); c.commit('style'); I.render(); return; }
+    if(a==='addbelow'){ MTB.app.setPanel('add'); return; }
+  });
+};
 
 /* ---------- tabs ---------- */
 I.tab_content = function(el,k){
@@ -201,6 +284,7 @@ I.seg = function(el, name, v){
   else if(name==='ratio'){ set(el,'aspect-ratio',v); if(v){ set(el,'object-fit',inl(el,'object-fit')||'cover'); set(el,'width','100%'); set(el,'height','auto'); } }
   else if(name==='shadow'){ set(el,'box-shadow',{'':'',soft:'0 2px 8px rgba(0,0,0,.08)',medium:'0 8px 18px rgba(0,0,0,.12)',strong:'0 18px 40px rgba(0,0,0,.18)'}[v]); }
   else if(name==='anim'){ el.classList.remove('mtb-appear','mtb-appear-zoom'); if(v==='up') el.classList.add('mtb-appear'); if(v==='zoom') el.classList.add('mtb-appear-zoom'); if(!el.className) el.removeAttribute('class'); }
+  else if(name==='qspace'){ const v2={s:'16px',m:'48px',l:'96px'}[v]; set(el,'padding-block-start',v2); set(el,'padding-block-end',v2); }
   else if(name==='cols'){ set(el,'grid-template-columns',`repeat(${v},minmax(0,1fr))`); }
   else if(name==='lkind'){ const k={url:'https://',wa:'https://wa.me/'+(MTB.app.project.wa||''),tel:'tel:',mail:'mailto:',sec:'#'}[v]; el.setAttribute('href',k); }
   c.commit('style'); I.render();

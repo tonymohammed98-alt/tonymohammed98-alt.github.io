@@ -199,6 +199,7 @@ P.page = async function(){
    <div class="fld"><span>${T('plang')}</span><div class="seg"><button type="button" data-lang="ar" class="${lang==='ar'?'on':''}">${T('arabic')}</button><button type="button" data-lang="en" class="${lang==='en'?'on':''}">${T('english')}</button></div></div>
    <label class="fld"><span>${T('waNum')}</span><input class="in" id="pgWa" dir="ltr" inputmode="tel" placeholder="2010xxxxxxxx" value="${esc(pr.wa||'')}"></label>
    <label class="chk"><input type="checkbox" id="pgFloat" ${hasFloat?'checked':''}><span>${T('floatWa')}</span></label>
+   <div class="fld"><span>${T('siteIcon')}</span><div class="row"><img id="pgIcoPrev" alt="" style="width:32px;height:32px;border-radius:6px;object-fit:cover;background:#eee" src="${esc((d.querySelector('link[rel~=icon]')||{}).href||'')}"><button type="button" class="btn small" id="pgIcoUp">${T('upload')}</button><button type="button" class="btn small" id="pgIcoPick">${T('fromPage')}</button></div><p class="hint">${T('siteIconHint')}</p></div>
    <div class="fld"><span>${T('ogImg')}</span><div class="row"><input class="in" id="pgOg" dir="ltr" value="${esc(meta(d,'meta[property="og:image"]','content'))}"><button type="button" class="btn small" id="pgOgPick">${T('fromPage')}</button></div></div>
    ${custom||d.getElementById('mtb-base')?`<label class="fld"><span>${T('customCss')}</span><textarea class="in code" id="pgCss" rows="5" dir="ltr" spellcheck="false">${esc(custom?custom.textContent:'')}</textarea></label>`:`<label class="fld"><span>${T('customCss')}</span><textarea class="in code" id="pgCss" rows="5" dir="ltr" spellcheck="false"></textarea></label>`}
    <details class="box"><summary>${T('findReplace')}</summary>
@@ -216,8 +217,11 @@ P.page = async function(){
   $('#pgTitle').oninput = ch(v=>{ d.title=v; setMeta(d,'og:title',v,true); });
   $('#pgDesc').oninput = ch(v=>{ setMeta(d,'description',v); setMeta(d,'og:description',v,true); });
   $('#pgOg').oninput = ch(v=>setMeta(d,'og:image',v,true));
+  const setIco = src=>{ let l=d.querySelector('link[rel~=icon]'); if(!l){ l=d.createElement('link'); l.rel='icon'; d.head.appendChild(l); } l.setAttribute('href',src); $('#pgIcoPrev').src=src; c.commit('page'); };
+  $('#pgIcoUp').onclick = ()=>MTB.pickFile('image/*', async f=>setIco(await MTB.compress(f, 256)));
+  $('#pgIcoPick').onclick = ()=>MTB.pickPageImage(setIco);
   $('#pgOgPick').onclick = ()=>MTB.pickPageImage(src=>{ $('#pgOg').value=src; setMeta(d,'og:image',src,true); c.commit('page'); });
-  $('#pgWa').oninput = e=>{ pr.wa=e.target.value.replace(/[^\d]/g,''); const f=d.querySelector('.mtb-float'); if(f) f.href='https://wa.me/'+pr.wa; MTB.app.dirty(); };
+  $('#pgWa').oninput = e=>{ pr.wa=e.target.value.replace(/[^\d]/g,''); if(pr.wa.length>=10){ d.querySelectorAll('a[href*="wa.me/"],form[action*="wa.me/"]').forEach(x=>{ const at=x.tagName==='FORM'?'action':'href'; x.setAttribute(at, x.getAttribute(at).replace(/wa\.me\/\d*/,'wa.me/'+pr.wa)); }); c.commitSoon('wa'); } MTB.app.dirty(); };
   $$('[data-lang]',el).forEach(b=>b.onclick=()=>{ d.documentElement.lang=b.dataset.lang; d.documentElement.dir=b.dataset.lang==='en'?'ltr':'rtl'; c.commit('lang'); P.page(); });
   $('#pgFloat').onchange = e=>{
     const f=d.querySelector('.mtb-float');

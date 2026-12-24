@@ -2,6 +2,18 @@
 (function(){
 const MTB = window.MTB = window.MTB || {};
 const D = {
+ siteIcon:['أيقونة الموقع (اللي في التاب)','Site icon (in the browser tab)'], siteIconHint:['صورة مربعة، اللوجو غالبًا.','A square image, usually the logo.'],
+ quick:['سريع','Quick'], changePhoto:['غيّر الصورة','Change photo'], addPhoto:['حط صورة','Add photo'], addBelow:['ضيف قسم تحته','Add a section below'], settings:['كل الإعدادات','All settings'],
+ allSettings:['كل الإعدادات (الخط، المسافات، الإطار…)','All settings (font, spacing, border…)'], editOnPage:['اكتب على الصفحة نفسها','Type on the page'], editOnPageHint:['الكلام ده فيه تنسيق، اكتبه على الصفحة نفسها.','This text has formatting; type on the page itself.'],
+ textSize:['حجم الكلام','Text size'], bigger:['أكبر','Bigger'], smaller:['أصغر','Smaller'], bold:['عريض','Bold'], textColour:['لون الكلام','Text colour'],
+ whenPressed:['لما يدوسوا عليه','When pressed'], buttonColour:['لون الزرار','Button colour'], bgColour:['لون الخلفية','Background colour'], moreColours:['لون تاني','Another colour'],
+ altShort:['وصف الصورة (لجوجل والمكفوفين)','Photo description (for Google and screen readers)'], spacing:['المسافة فوق وتحت','Space above and below'], spS:['قليلة','Small'], spM:['متوسطة','Medium'], spL:['كبيرة','Large'],
+ tourT1:['دوس على أي حاجة في الصفحة','Tap anything on the page'], tourB1:['هيتعلّم عليها بالأزرق ويظهرلك شريط فيه نقل وتكرار ومسح وتغيير الصورة.','It gets a blue outline and a small bar to move, copy, delete or change the photo.'],
+ tourT2:['غيّر من "سريع"','Change it in "Quick"'], tourB2:['الكلام والألوان والصور والزراير بأزرار كبيرة. "كل الإعدادات" للتحكم الكامل.','Text, colours, photos and buttons with big buttons. "All settings" gives full control.'],
+ tourT3:['ضيف أقسام جاهزة','Add ready sections'], tourB3:['من "إضافة" اختار منيو، أسعار، آراء، خريطة… وبتنزل بعد القسم المختار.','From "Add", pick a menu, prices, reviews, a map… It goes after the selected section.'],
+ tourT4:['شغّل Claude معاك','Work with Claude'], tourB4:['اكتب اللي عايزه وClaude يعدّله. ولما تخلص دوس "نشر".','Write what you want and Claude changes it. When you finish, press Publish.'],
+ next:['التالي','Next'], skip:['تخطي','Skip'], letsGo:['يلا نبدأ','Let\'s start'], help:['مساعدة','Help'], helpTitle:['إزاي تستخدم الاستوديو','How to use the studio'],
+
  projects:['المشاريع','Projects'], undo:['رجوع (Ctrl+Z)','Undo (Ctrl+Z)'], redo:['إعادة (Ctrl+Y)','Redo (Ctrl+Y)'],
  phone:['موبايل','Phone'], tablet:['تابلت','Tablet'], desktop:['كمبيوتر','Desktop'], preview:['معاينة زي الزائر','Preview as a visitor'],
  client:['وضع العميل: الصفحة بس وتعدل قدامه','Client mode: just the page, edit in front of them'], uilang:['English','عربي'],

@@ -48,11 +48,11 @@ MTB.mobile = ()=>window.matchMedia('(max-width: 999px)').matches;
 MTB.mobileClose = ()=>{ if(MTB.mobile()) $('#app').classList.remove('sheet-open','insp-open'); };
 
 /* pictures are resized before they go into the page */
-MTB.compress = function(file){
+MTB.compress = function(file, maxSide){
   return new Promise((res,rej)=>{
     if(/svg|gif/.test(file.type)){ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); return; }
     const url=URL.createObjectURL(file); const im=new Image();
-    im.onload=()=>{ const max=1800; let w=im.naturalWidth, h=im.naturalHeight; const k=Math.min(1,max/Math.max(w,h)); w=Math.round(w*k); h=Math.round(h*k);
+    im.onload=()=>{ const max=maxSide||1800; let w=im.naturalWidth, h=im.naturalHeight; const k=Math.min(1,max/Math.max(w,h)); w=Math.round(w*k); h=Math.round(h*k);
       const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const ctx=cv.getContext('2d'); ctx.drawImage(im,0,0,w,h); URL.revokeObjectURL(url);
       const png = file.type==='image/png' && file.size<700000;
       res(png? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg',0.85)); };
@@ -105,6 +105,23 @@ MTB.iconPicker = async function(){
     dlg.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ MTB.dialogClose(); C.insert(toSvg(b.dataset.n,32).replace('<svg','<svg class="mtb-icon" style="color:var(--c-accent,currentColor)"'),'inside'); }); };
   const h=MTB.dialog({title:L()?'Icons (Lucide)':'أيقونات (Lucide)', wide:true, body:`<input class="in" id="icQ" type="search" placeholder="${T('search')} (English)"><div class="icongrid"></div><p class="hint">Lucide, ISC licence.</p>`, onMount:(dlg)=>{ draw('',dlg); dlg.querySelector('#icQ').oninput=e=>draw(e.target.value,dlg); }});
   MTB.dialogClose=h.close;
+};
+const TOUR = [
+  ['tourT1','tourB1','<path d="m5 3 14 8-6 2-3 6Z"/>'],
+  ['tourT2','tourB2','<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/>'],
+  ['tourT3','tourB3','<path d="M12 5v14M5 12h14"/>'],
+  ['tourT4','tourB4','<path d="M12 3c.4 3.7 2.3 5.6 6 6-3.7.4-5.6 2.3-6 6-.4-3.7-2.3-5.6-6-6 3.7-.4 5.6-2.3 6-6Z"/>']
+];
+const tourCard = (t,i)=>`<div class="tour"><div class="tour-ic"><svg viewBox="0 0 24 24">${t[2]}</svg></div><div><b>${i+1}. ${T(t[0])}</b><p>${T(t[1])}</p></div></div>`;
+MTB.tour = function(i){
+  const last = i===TOUR.length-1;
+  MTB.dialog({title:T('helpTitle'), cls:'tourdlg', body: tourCard(TOUR[i],i)+`<div class="dots">${TOUR.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`,
+    buttons:[{label:T('skip'),value:'skip'},{label:last?T('letsGo'):T('next'),value:'next',primary:true}],
+    onButton:(v)=>{ if(v==='next' && !last){ setTimeout(()=>MTB.tour(i+1),0); return false; } MTB.pref.set('tour1',1); return false; } });
+};
+MTB.help = function(){
+  MTB.dialog({title:T('helpTitle'), body: TOUR.map(tourCard).join('')+`<p class="hint">${L()?'Tip: on a computer, double-click any text to type on it.':'نصيحة: على الكمبيوتر دوس دبل كليك على أي كلام عشان تكتب عليه.'}</p>`,
+    buttons:[{label:T('shortcuts'),value:'k'},{label:T('close'),value:null,primary:true}], onButton:v=>{ if(v==='k') setTimeout(MTB.shortcuts,0); return false; } });
 };
 MTB.shortcuts = function(){
   const k=(keys,label)=>`<div class="kb"><span>${keys.map(x=>`<kbd>${x}</kbd>`).join(' ')}</span><span>${T(label)}</span></div>`;
@@ -311,6 +328,12 @@ async function init(){
   C.on('key', onKey);
   C.on('dropfile', async ({el,file})=>{ if(!/^image\//.test(file.type)) return; const src=await MTB.compress(file); if(el.tagName==='IMG') MTB.setImage(el,src); else { C.setStyle(el,'background-image',`url("${src}")`,true); C.setStyle(el,'background-size','cover',true); C.commit('bg'); } });
   C.on('link', h=>MTB.toast((L()?'Link: ':'اللينك: ')+h));
+  C.on('tbar', a=>{ const el=C.sel; if(!el) return;
+    if(a==='photo'){ if(el.tagName==='IMG') MTB.inspector.img(el,'upload'); else MTB.inspector.bg(el,'upload'); }
+    else if(a==='add') app.setPanel('add');
+    else if(a==='more'){ if(MTB.mobile()) app.setPanel('inspect'); else { const b=document.querySelector('#insp'); b && b.scrollIntoView({block:'nearest'}); } } });
+  C.on('mounted', ()=>{ if(!MTB.pref.get('tour1') && !MTB.isArtifact) setTimeout(()=>MTB.tour(0),700); });
+  const hb=$('#helpBtn'); if(hb) hb.onclick=()=>MTB.help();
   document.addEventListener('keydown', onKey);
   // toolbar
   $('#homeBtn').onclick=()=>app.home();
