@@ -10,6 +10,8 @@ const CATS={handbag:['هاند باج','Handbags'],crossbody:['كروس','Crossb
 const BADGE={new:['جديد','New'],best:['مطلوبة','Popular'],set:['طقم','Set'],sale:['عرض','Offer'],soon:['قريبًا','Coming soon']};
 const q=new URLSearchParams(location.search);
 try{if(q.has('test'))sessionStorage.setItem('gbn_test',q.get('test')==='0'?'':'1')}catch(e){}
+/* same content, whatever order the fields come in */
+const same=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().filter(x=>v[x]!==null&&v[x]!=='').map(x=>[x,v[x]])):v);
 const S={
  lang:read('gbn_lang','ar')==='en'?'en':'ar', CATS, BADGE,
  test:(()=>{try{return !!sessionStorage.getItem('gbn_test')}catch(e){return false}})(),
@@ -47,8 +49,8 @@ const S={
   try{const at=+sessionStorage.getItem('gbn_at')||0;if(Date.now()-at<12e4)return false;
    const r=await fetch(API+'/rest/v1/store_data?id=eq.1&select=data',{headers:{apikey:KEY}});if(!r.ok)return false;
    const d=(await r.json())[0];if(!d||!d.data||!Array.isArray(d.data.products))return false;
-   sessionStorage.setItem('gbn_at',Date.now());const changed=JSON.stringify(d.data)!==JSON.stringify(S.data);
-   S.data={...d.data,settings:{...SEED.settings,...d.data.settings}};write('gbn_data',S.data);return changed}catch(e){return false}},
+   sessionStorage.setItem('gbn_at',Date.now());const was=same(S.data);
+   S.data={...d.data,settings:{...SEED.settings,...d.data.settings}};const changed=same(S.data)!==was;write('gbn_data',S.data);return changed}catch(e){return false}},
  sendOrder(o){if(S.test)return Promise.resolve('test');return fetch(API+'/rest/v1/orders',{method:'POST',keepalive:true,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o)}).then(r=>r.ok).catch(()=>false)}
 };
 const BUN={b1:['Bag and wallet set','Bag, wallet in the same colour and a crossbody strap'],b2:['Shoulder bag and pouch set','Shoulder bag and a small pouch in the same pattern'],b3:['Handbag and wallet set','Handbag, wallet and strap']};
