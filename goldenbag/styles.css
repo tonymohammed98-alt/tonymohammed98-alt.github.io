@@ -151,7 +151,7 @@ fieldset{border:0;padding:0;margin-bottom:26px;min-width:0}legend{font:500 21px/
  .hero{display:flex;flex-direction:column;height:auto;min-height:0}.say{align-self:stretch;padding:16px 0 0}.say h1,.say p{padding-inline:16px}.say h1{font-size:33px}.say p{font-size:15.5px;line-height:1.65;margin-block:2px 12px}
  .hero .sws{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 16px 8px;scrollbar-width:none;scroll-snap-type:x proximity}.hero .sws::-webkit-scrollbar{display:none}.hero .sw{flex:none;width:62px}.sw i{width:52px;height:52px}
  .say .act{flex-wrap:nowrap;justify-content:space-between;gap:12px;margin:0;padding:0 16px 8px;font-size:15px}.say .act #see{display:none}
- #stage{height:clamp(330px,calc(100svh - 408px),520px);margin-top:0}
+ #stage{height:clamp(330px,calc(100svh - 432px),520px);margin-top:0}
  #stage .cloth,[dir=ltr] #stage .cloth{--t:7px;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 0 0/calc(2*var(--t)) 100% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 0 0/calc(2*var(--t)) 100% repeat-x}
  #bag{top:43%;height:calc(var(--z,.8)*78%)}.pin{inset-inline:12px;bottom:12px}#label a{padding:6px 12px;font-size:15px}.pin .ar button{width:40px}.own #bag{left:25%;bottom:82px;max-width:46%}#hint{inset-inline:12px;max-width:none;top:16px}
  .facts ul{grid-template-columns:1fr 1fr}.facts li{padding:16px 14px;border-top:1px solid var(--line)}.facts li:nth-child(odd){border-inline-start:0;padding-inline-start:0}.facts li:nth-child(-n+2){border-top:0}.facts span{font-size:14.5px}
