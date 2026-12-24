@@ -17,8 +17,6 @@ MTB.palettes = [
   {id:'citrus', ar:'عصير', en:'Fresh juice', v:{bg:'#fffdf7',surface:'#fff3dc',ink:'#1f2a1c',muted:'#5d6657',line:'#efe2c3',accent:'#e0661b',accentInk:'#ffffff'}},
   {id:'barber', ar:'حلاق', en:'Barber', v:{bg:'#161514',surface:'#211f1d',ink:'#f2ede6',muted:'#b3aaa0',line:'#36322e',accent:'#c9a45c',accentInk:'#161514'}},
   {id:'blush', ar:'بيوتي', en:'Beauty', v:{bg:'#fffafa',surface:'#f8ecec',ink:'#3a2228',muted:'#7d6066',line:'#efdcdc',accent:'#9c3d54',accentInk:'#ffffff'}},
-  {id:'finishing',ar:'تشطيب وديكور',en:'Finishing and interiors',desc:['قبل وبعد وخطوات الشغل','Before and after, how we work'],palette:'ivory',fonts:['Alexandria','IBM Plex Sans Arabic'],sections:['header','hero-photo','facts','beforeafter','steps','gallery','reviews','order','footer']},
-  {id:'pharmacy',ar:'صيدلية',en:'Pharmacy',desc:['طلب على واتساب وتوصيل','WhatsApp orders and delivery'],palette:'clinic',fonts:['Noto Kufi Arabic','Noto Sans Arabic'],sections:['bar','header','hero-split','steps','order','hours','map','footer']},
   {id:'clinic', ar:'عيادة', en:'Clinic', v:{bg:'#ffffff',surface:'#eef6f5',ink:'#13282b',muted:'#536a6c',line:'#d9e8e6',accent:'#0f7a72',accentInk:'#ffffff'}},
   {id:'olive', ar:'زيتوني', en:'Olive', v:{bg:'#f7f6f0',surface:'#ebe9dc',ink:'#22251a',muted:'#61654f',line:'#d9d7c4',accent:'#56632b',accentInk:'#ffffff'}},
   {id:'night', ar:'ليلي', en:'Night', v:{bg:'#0f1216',surface:'#181d23',ink:'#eef1f4',muted:'#9aa5b1',line:'#28303a',accent:'#e9b44c',accentInk:'#0f1216'}},
@@ -222,6 +220,8 @@ MTB.templates = [
   {id:'shop',ar:'محل ومتجر',en:'Shop',desc:['منتجات وطلب على واتساب','Products, order on WhatsApp'],palette:'ivory',fonts:['Alexandria','IBM Plex Sans Arabic'],sections:['bar','header','hero-split','facts','products','offer','reviews','faq','hours','footer']},
   {id:'beauty',ar:'بيوتي سنتر',en:'Beauty centre',desc:['خدمات وصور شغل','Services and results'],palette:'blush',fonts:['Lemonada','Readex Pro'],sections:['header','hero-type','services','gallery','reviews','faq','hours','footer']},
   {id:'gym',ar:'جيم',en:'Gym',desc:['اشتراكات ومواعيد','Memberships and hours'],palette:'night',fonts:['Lalezar','Rubik'],sections:['header','hero-photo','plans','stats','gallery','hours','cta','footer']},
+  {id:'finishing',ar:'تشطيب وديكور',en:'Finishing and interiors',desc:['قبل وبعد وخطوات الشغل','Before and after, how we work'],palette:'ivory',fonts:['Alexandria','IBM Plex Sans Arabic'],sections:['header','hero-photo','facts','beforeafter','steps','gallery','reviews','order','footer']},
+  {id:'pharmacy',ar:'صيدلية',en:'Pharmacy',desc:['طلب على واتساب وتوصيل','WhatsApp orders and delivery'],palette:'clinic',fonts:['Noto Kufi Arabic','Noto Sans Arabic'],sections:['bar','header','hero-split','steps','order','hours','map','footer']},
   {id:'clinic',ar:'عيادة',en:'Clinic',desc:['خدمات وحجز','Services and booking'],palette:'clinic',fonts:['Noto Kufi Arabic','Noto Sans Arabic'],sections:['header','hero-split','facts','services','about','faq','hours','map','footer']}
 ];
 
