@@ -10,7 +10,7 @@ const BLOCKS = new Set('DIV SECTION ARTICLE ASIDE HEADER FOOTER MAIN NAV UL OL T
 const EDIT_CSS = `
 iframe,video,embed,object{pointer-events:none!important}
 [contenteditable=true]{outline:2px solid #2563eb!important;outline-offset:3px;cursor:text!important;-webkit-user-modify:read-write}
-.reveal,.fade-in,.fade-up,.fadeIn,[data-aos],.aos-init,.js-reveal,.wow,.will-animate,.is-hidden-anim,.anim,.animate-on-scroll{opacity:1!important;transform:none!important;visibility:visible!important}
+.reveal,.fade-in,.fade-up,.fadeIn,[data-aos],.aos-init,.js-reveal,.wow,.will-animate,.is-hidden-anim,.anim,.animate-on-scroll,.reveal-up,.reveal-left,.reveal-right,.scroll-reveal,.sr,.lazyload,.lazy,.gs-reveal,[data-reveal],[data-animate],[data-scroll]{opacity:1!important;transform:none!important;visibility:visible!important}
 html{scroll-behavior:auto!important}
 a,button{cursor:default}
 `;
@@ -35,6 +35,22 @@ function neutralize(html){
   });
   d.querySelectorAll('meta[http-equiv]').forEach(m=>{ if(/refresh/i.test(m.getAttribute('http-equiv'))){ m.setAttribute('data-mtb-http-equiv',m.getAttribute('http-equiv')); m.removeAttribute('http-equiv'); } });
   d.querySelectorAll('dialog[open]').forEach(x=>x.removeAttribute('open'));
+  // photos the site would load with its own scripts or only when scrolled to: show them while editing
+  d.querySelectorAll('img,source').forEach(el=>{
+    const ds = el.getAttribute('data-src')||el.getAttribute('data-lazy-src')||el.getAttribute('data-original')||el.getAttribute('data-lazy');
+    const cur = el.getAttribute(el.tagName==='SOURCE'?'srcset':'src')||'';
+    const tiny = !cur || /^data:image\/(gif|svg)|blank|placeholder|spacer|1x1|pixel/i.test(cur);
+    if(ds && tiny && el.tagName==='IMG'){ el.setAttribute('data-mtb-osrc', cur||'__none__'); el.setAttribute('src', ds); }
+    const dss = el.getAttribute('data-srcset')||el.getAttribute('data-lazy-srcset');
+    if(dss && !el.getAttribute('srcset')){ el.setAttribute('data-mtb-osrcset','__none__'); el.setAttribute('srcset', dss); }
+    if(el.getAttribute('loading')==='lazy'){ el.setAttribute('data-mtb-loading','lazy'); el.removeAttribute('loading'); }
+  });
+  d.querySelectorAll('[data-bg],[data-background],[data-bg-src],[data-background-image]').forEach(el=>{
+    const u = el.getAttribute('data-bg')||el.getAttribute('data-background')||el.getAttribute('data-bg-src')||el.getAttribute('data-background-image');
+    if(!u || /url\(/.test(el.getAttribute('style')||'')) return;
+    el.setAttribute('data-mtb-ostyle', el.getAttribute('style')||'__none__');
+    el.setAttribute('style', (el.getAttribute('style')||'')+';background-image:url("'+u.replace(/"/g,'')+'")');
+  });
   const dt = d.doctype ? '<!DOCTYPE html>' : '<!DOCTYPE html>';
   return dt+'\n'+d.documentElement.outerHTML;
 }
@@ -44,6 +60,10 @@ function restoreTree(root){
     for(const a of [...el.attributes]){
       if(a.name.startsWith('data-mtb-on')){ el.setAttribute(a.name.slice(9), a.value); el.removeAttribute(a.name); }
       else if(a.name==='data-mtb-http-equiv'){ el.setAttribute('http-equiv',a.value); el.removeAttribute(a.name); }
+      else if(a.name==='data-mtb-loading'){ el.setAttribute('loading',a.value); el.removeAttribute(a.name); }
+      else if(a.name==='data-mtb-osrc'){ if(el.getAttribute('src')===(el.getAttribute('data-src')||el.getAttribute('data-lazy-src')||el.getAttribute('data-original')||el.getAttribute('data-lazy'))){ if(a.value==='__none__') el.removeAttribute('src'); else el.setAttribute('src',a.value); } el.removeAttribute(a.name); }
+      else if(a.name==='data-mtb-osrcset'){ if(el.getAttribute('srcset')===(el.getAttribute('data-srcset')||el.getAttribute('data-lazy-srcset'))) el.removeAttribute('srcset'); el.removeAttribute(a.name); }
+      else if(a.name==='data-mtb-ostyle'){ const st=el.getAttribute('style')||''; const added=st.lastIndexOf(';background-image:url('); if(added>=0 && !st.slice(added+1).includes(';')){ if(a.value==='__none__') el.removeAttribute('style'); else el.setAttribute('style',a.value); } el.removeAttribute(a.name); }
     }
   });
 }

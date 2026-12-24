@@ -171,7 +171,7 @@ app.pullFromGitHub = async function(){
 /* ---------- home ---------- */
 app.home = async function(){
   const list = await MTB.store.listProjects();
-  const tplCard = t=>{ const p=MTB.palettes.find(x=>x.id===t.palette); return `<button type="button" class="tpl" data-tpl="${t.id}"><span class="tpl-art" style="--a:${p.v.bg};--b:${p.v.accent};--c:${p.v.ink};--d:${p.v.surface}"><i></i><i></i><i></i></span><b>${esc(L()?t.en:t.ar)}</b><small>${esc(L()?t.desc[1]:t.desc[0])}</small></button>`; };
+  const tplCard = t=>{ const p=MTB.palettes.find(x=>x.id===t.palette); return `<button type="button" class="tpl" data-tpl="${t.id}"><span class="tpl-art pvbox">${MTB.previewFrame(MTB.buildPage(t.id,{lang:MTB.uiLang()==='en'?'en':'ar'}), 1100, 0.2)}</span><b>${esc(L()?t.en:t.ar)}</b><small>${esc(L()?t.desc[1]:t.desc[0])}</small></button>`; };
   const body = `<p class="lead">${T('welcomeSub')}</p>
    <div class="home-top">
     ${MTB.isArtifact?`<div class="opt"><b>${T('sample')}</b><span>${L()?'Export it as a project file from the GitHub studio, then open it here.':'نزّله كملف مشروع من الاستوديو اللي على جيتهب، وافتحه هنا.'}</span></div>`:`<button type="button" class="tpl sample" data-sample><span class="tpl-art gb"><img src="samples/golden-bag/img/p39.jpg" alt=""></span><b>${T('sample')}</b><small>${T('sampleDesc')}</small></button>`}

@@ -13,6 +13,7 @@ const P = MTB.panels = {};
 
 /* ---------- Add ---------- */
 let addTab='sections', addQ='';
+const pvTheme = ()=>{ const d=C().doc; const st=d&&d.getElementById('mtb-theme'); if(st){ try{ return JSON.parse(st.getAttribute('data-theme')||'{}'); }catch(e){} } return {}; };
 P.add = async function(){
   const el=$('#p-add');
   const blocks = addTab==='mine' ? await MTB.store.listBlocks() : [];
@@ -23,7 +24,7 @@ P.add = async function(){
     body = MTB.groups.map(([g,ar,en])=>{
       const items = MTB.sections.filter(s=>s.group===g && match(s));
       if(!items.length) return '';
-      return `<h4>${L()?en:ar}</h4><div class="tiles">${items.map(s=>`<button type="button" class="tile" data-sec="${s.id}"><span class="mini mini-${s.id}" aria-hidden="true"></span><span>${esc(nm(s))}</span></button>`).join('')}</div>`;
+      return `<h4>${L()?en:ar}</h4><div class="tiles">${items.map(s=>`<button type="button" class="tile" data-sec="${s.id}"><span class="mini pvbox" aria-hidden="true">${MTB.previewFrame(MTB.previewDoc(MTB.sectionHtml(s.id, docLang(), MTB.app.project&&MTB.app.project.wa), {lang:docLang(), theme:pvTheme()}), 900, 0.14)}</span><span>${esc(nm(s))}</span></button>`).join('')}</div>`;
     }).join('');
   } else if(addTab==='elements'){
     const items = MTB.elements.filter(match);
