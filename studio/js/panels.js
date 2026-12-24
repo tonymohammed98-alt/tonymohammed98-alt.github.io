@@ -55,7 +55,14 @@ MTB.ensureBase = function(){
   d.head.append(ln,st,base); d.documentElement.setAttribute('data-mtb-foreign','');
   return true;
 };
+/* keep the studio's base styles current, so sections added later look right in older projects */
+MTB.refreshBase = function(){
+  const d=C().doc; const el=d&&d.getElementById('mtb-base'); if(!el) return false;
+  const css = d.documentElement.hasAttribute('data-mtb-foreign') ? MTB.baseCss.replace(/^\*\{[^}]*\}/m,'').replace('html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px}','') : MTB.baseCss;
+  if(el.textContent===css) return false; el.textContent=css; return true;
+};
 MTB.addSection = function(id){
+  try{ MTB.refreshBase(); }catch(e){}
   MTB.ensureBase();
   let html = MTB.sectionHtml(id, docLang(), MTB.app.project.wa);
   const d=C().doc;

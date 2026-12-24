@@ -397,7 +397,7 @@ async function init(){
     if(a==='photo'){ if(el.tagName==='IMG') MTB.inspector.img(el,'upload'); else MTB.inspector.bg(el,'upload'); }
     else if(a==='add') app.setPanel('add');
     else if(a==='more'){ if(MTB.mobile()) app.setPanel('inspect'); else { const b=document.querySelector('#insp'); b && b.scrollIntoView({block:'nearest'}); } } });
-  C.on('mounted', ()=>{ if(!MTB.pref.get('tour1') && !MTB.isArtifact) setTimeout(()=>MTB.tour(0),700); });
+  C.on('mounted', ()=>{ try{ MTB.refreshBase(); }catch(e){}  if(!MTB.pref.get('tour1') && !MTB.isArtifact) setTimeout(()=>MTB.tour(0),700); });
   const hb=$('#helpBtn'); if(hb) hb.onclick=()=>MTB.help();
   document.addEventListener('keydown', onKey);
   // toolbar
