@@ -190,7 +190,7 @@ function setMeta(d,name,val,isProp){
 P.page = async function(){
   const el=$('#p-page'); const c=C(); const d=c.doc; if(!d){ el.innerHTML=''; return; }
   const pr=MTB.app.project; const lang=docLang();
-  const vers = await MTB.store.listVersions(pr.id);
+  const vers = await MTB.store.listVersions(pr.id); if(C().doc!==d) return;
   const hasFloat = !!d.querySelector('.mtb-float');
   const custom = d.getElementById('mtb-custom');
   const pages = MTB.app.pages(); const curI = pr.cur||0;

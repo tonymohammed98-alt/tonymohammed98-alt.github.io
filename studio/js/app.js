@@ -288,6 +288,7 @@ app.addPage = async function(name, how){
     else { [...d.body.children].forEach(ch=>{ if(!/^(HEADER|FOOTER|NAV|SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(ch.tagName) && !ch.classList.contains('mtb-float') && !ch.querySelector('header,nav')) ch.remove(); }); const m=d.createElement('main'); m.innerHTML=starter; const f=d.body.querySelector('footer'); f? f.before(m) : d.body.appendChild(m); }
     const h=d.querySelector('main h1, main h2'); if(h) h.textContent=name;
     if(!d.body.classList.contains('mtb')) d.querySelectorAll('main [data-mtb-section]').forEach(x=>x.classList.add('mtb'));
+    d.querySelectorAll('a[href^="#"]').forEach(a=>{ const h=a.getAttribute('href'); if(h.length>1 && h!=='#top' && !a.closest('main') && !d.getElementById(h.slice(1))) a.setAttribute('href','index.html'+h); });
   }
   d.title = name + (d.title ? ' | '+d.title.split('|').pop().trim() : '');
   let html='<!DOCTYPE html>\n'+d.documentElement.outerHTML;
