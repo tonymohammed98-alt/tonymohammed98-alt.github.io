@@ -15,6 +15,7 @@ function shell(){
  $$('[data-wa]').forEach(a=>{a.href=hi;a.target='_blank';a.rel='noopener'});
  $$('[data-ig]').forEach(a=>{a.href='https://www.instagram.com/'+s.instagram+'/';a.target='_blank';a.rel='noopener'});
  $$('[data-addr]').forEach(e=>e.textContent=T(s.address,'Americana Plaza, Sheikh Zayed. Opposite Costa Coffee, next to the cinema.'));
+ if(S.lang==='en')$$('.map iframe').forEach(f=>{f.src=f.src.replace('hl=ar','hl=en');f.title='Map of Americana Plaza, Sheikh Zayed'});
  $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
  if(S.test&&!$('.testbar')){const b=document.createElement('p');b.className='testbar';b.textContent=T('وضع التجربة: مفيش طلب هيتسجل ولا هيتبعت.','Test mode: no order is saved or sent.');document.body.prepend(b)}
  counts();
