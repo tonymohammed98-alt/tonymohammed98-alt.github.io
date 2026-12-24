@@ -314,3 +314,55 @@ footer a{color:inherit}
 .chip.dept.other{border:1px solid #f5c542;background:rgba(245,197,66,.16);color:var(--ink)}
 .memi{flex:1;min-width:0}
 .herorole{opacity:.85;font-size:12.5px;margin-top:2px}
+
+/* ===================== v3: Vikings colours and effects ===================== */
+/* hero: the board's flat team colour with soft moving light */
+.hero{background:var(--hd);position:relative;overflow:hidden;isolation:isolate}
+.hero.tall{border-radius:0}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.08;z-index:-1;animation:float 9s ease-in-out infinite;pointer-events:none}
+.hero:before{width:220px;height:220px;inset-inline-end:-70px;top:-90px}
+.hero:after{width:130px;height:130px;inset-inline-start:-50px;bottom:-60px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(14px) scale(1.05)}}
+/* stats: glass tiles on the darker strip, gold progress */
+.stats{background:var(--hd2);padding:10px 12px 12px;margin-top:0}
+.stat{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border-radius:14px;padding:9px 11px;transition:transform .2s,background .2s}
+.stat:active{transform:scale(.97)}
+.stat .lbl{color:#fff;opacity:.85}
+.stat .tr{background:rgba(255,255,255,.22)}.stat .tr i{background:var(--sun);animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.stat.on{outline:0;background:var(--card);color:var(--ink)}
+.stat.on .lbl{color:var(--ink3)}.stat.on .tr{background:var(--line)}.stat.on .tr i{background:var(--accent)}
+@keyframes grow{from{width:0}}
+/* progress ring and streak */
+.hring{filter:drop-shadow(0 0 0 transparent);transition:filter .4s}
+.hring.full{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--sun) 70%,transparent))}
+.hring.full b{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+.streak .fl{display:inline-block}
+.streak.hot .fl{animation:flick 1.2s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(1.18) rotate(-8deg)}}
+/* tasks: board checkbox, strike-through, entrance */
+.check{border-radius:10px;width:28px;height:28px;border-color:var(--ink3)}
+.task.done .check{transform:scale(1.05)}
+.task.done{opacity:1;background:var(--card)}
+.task.done .t-title{color:var(--ink3);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--accent) 65%,transparent);text-decoration-thickness:2px}
+.task.pop .check{animation:pop .45s}
+.enter .swipe,.enter .lcard,.enter .card,.enter .empty,.enter .allclear{animation:in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.swipe .task{transition:transform .25s}
+/* leader cards lift, bars grow */
+.lcard{transition:transform .2s,border-color .2s}
+.lcard:hover{transform:translateY(-3px)}
+.bar .fill{animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.crown{position:absolute;inset-inline-end:8px;top:8px;font-size:11px;font-weight:800;background:var(--sun);color:#2a2200;border-radius:999px;padding:2px 8px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+/* all clear: green-teal gradient with a light sweep */
+.allclear{background:linear-gradient(120deg,#17b26a,#0ea5a4);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.allclear:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 2.6s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(100%)}}
+/* +1 sparkle when a task is finished */
+.plus1{position:fixed;z-index:90;pointer-events:none;font-weight:900;font-size:15px;color:var(--accent);transform:translate(-50%,-50%);animation:rise .9s ease-out forwards;text-shadow:0 1px 0 var(--card)}
+@keyframes rise{to{transform:translate(-50%,-180%) scale(1.3);opacity:0}}
+.spark{position:fixed;z-index:89;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:burst .6s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+/* buttons press */
+.btn{transition:transform .15s,opacity .2s}.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

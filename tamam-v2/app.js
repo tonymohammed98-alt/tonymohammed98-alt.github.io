@@ -44,7 +44,7 @@ const T = {
     rvTitle: 'مراجعات المدير', rvLead: 'حاجات بتراجعها على كل ليدر، وتعلّم عليها لما تتعمل.', rvText: 'هتراجع إيه؟', noRv: 'مفيش مراجعات لسه',
     delTitle: 'اتشالت من الليدرز', delLead: 'أي مهمة حد يمسحها بتيجي هنا، وتقدر ترجّعها.', noDel: 'مفيش حاجة اتمسحت', restore: 'رجّعها', deletedBy: (n, w) => `مسحها ${n} · ${w}`, restored: 'رجعت',
     delQ: 'تمسح المهمة دي؟', delDone: 'اتمسحت. المدير يقدر يرجعها.', delDoneMgr: 'اتمسحت، تلاقيها في المحذوفات',
-    mgrChecked: 'المدير راجع معاك', cheers: ['تمام!', 'برافو، كمّل', 'واحدة كمان خلصت', 'يلا اللي بعدها'],
+    mgrChecked: 'المدير راجع معاك', cheers: ['تمام!', 'برافو، كمّل', 'واحدة كمان خلصت', 'يلا اللي بعدها', 'عاش يا بطل', 'شغل نضيف'], starWeek: 'نجم الأسبوع', mile: n => `${n} أيام ورا بعض خلصت كل مهامك. إنت نار!`,
     ciTitle: 'تشيك إن النهارده', ciMood: 'عامل إيه النهارده؟', ciWin: 'أحسن حاجة عملتها', ciBlock: 'في حاجة موقفاك؟', ciSaved: 'اتبعت للمدير',
     chat: 'الشات', chatSub: 'التيم كله، أو خاص بينك وبين المدير', room: 'التيم كله', roomMgr: 'المدير (خاص)', typeMsg: 'اكتب رسالة…', send: 'ابعت', noMsgs: 'لسه مفيش رسايل هنا',
     theme: 'خليها على ذوقك', colour: 'اللون', mode: 'الوضع', field: 'أخضر', nile: 'نيلي', blue: 'أزرق', day: 'نهار', night: 'ليل', auto: 'تلقائي',
@@ -96,7 +96,7 @@ const T = {
     rvTitle: 'Manager reviews', rvLead: 'Things you check on each leader, ticked when done.', rvText: 'What will you review?', noRv: 'No reviews yet',
     delTitle: 'Deleted by leaders', delLead: 'Any task someone deletes lands here, and you can restore it.', noDel: 'Nothing deleted', restore: 'Restore', deletedBy: (n, w) => `Deleted by ${n} · ${w}`, restored: 'Restored',
     delQ: 'Delete this task?', delDone: 'Deleted. Your manager can restore it.', delDoneMgr: 'Deleted, it is in the Deleted tab',
-    mgrChecked: 'Your manager checked', cheers: ['Nice one!', 'Done and dusted.', 'Another one down.', 'Yalla, next!'],
+    mgrChecked: 'Your manager checked', cheers: ['Nice one!', 'Done and dusted.', 'Another one down.', 'Yalla, next!', 'Great work!', 'Clean job.'], starWeek: 'Star of the week', mile: n => `${n} days in a row with everything done. You're on fire!`,
     ciTitle: 'Today’s check-in', ciMood: 'How is today going?', ciWin: 'Best thing you did', ciBlock: 'Anything blocking you?', ciSaved: 'Sent to your manager',
     chat: 'Chat', chatSub: 'The whole team, or private with your manager', room: 'Whole team', roomMgr: 'Manager (private)', typeMsg: 'Write a message…', send: 'Send', noMsgs: 'No messages here yet',
     theme: 'Make it yours', colour: 'Colour', mode: 'Mode', field: 'Field green', nile: 'Nile blue', blue: 'Deep blue', day: 'Day', night: 'Night', auto: 'Auto',
@@ -456,7 +456,7 @@ function renderHero() {
 function heroSide(multi) {
   if (isMgr()) return multi ? '' : `<div class="streak"><i></i>${esc(S.team?.name || '')}</div>`;
   const c = cnt(todayList(live().filter(x => x.assignee === S.user.id))), p = pctOf(c), st = streakOf(S.user.id), C = 2 * Math.PI * 24;
-  return `<div class="hside">${st ? `<div class="streak">🔥 ${esc(t('streak', st))}</div>` : ''}<div class="hring"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" class="bg"/><circle cx="30" cy="30" r="24" class="fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p / 100)}"/></svg><b>${p}%</b></div></div>`;
+  return `<div class="hside">${st ? `<div class="streak ${st >= 3 ? 'hot' : ''}"><span class="fl">🔥</span> ${esc(t('streak', st))}</div>` : ''}<div class="hring ${p === 100 ? 'full' : ''}"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" class="bg"/><circle cx="30" cy="30" r="24" class="fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p / 100)}"/></svg><b>${p}%</b></div></div>`;
 }
 function statTile(key, val, lbl, pct) {
   return `<button class="stat ${S.tab === key ? 'on' : ''}" data-go="${key}"><div class="val">${val}</div><div class="lbl">${lbl}</div>${pct == null ? '' : `<div class="tr"><i style="width:${pct}%"></i></div>`}</button>`;
@@ -484,7 +484,13 @@ function renderMain() {
   if (!$('#main')) return;
   renderHero(); renderStats(); renderNav();
   const views = { today: isMgr() ? vMgrToday : vToday, week: vWeek, checkin: vCheckin, team: vTeam, reviews: vReviews, deleted: vDeleted };
-  (views[S.tab] || views.today)($('#main'));
+  const key = S.tab + '|' + (S.tab === 'today' && isMgr() ? '' : S.sel) + '|' + S.teamId, mm = $('#main');
+  (views[S.tab] || views.today)(mm);
+  if (key !== S.viewKey) {
+    S.viewKey = key; mm.classList.add('enter');
+    mm.querySelectorAll('.swipe,.lcard').forEach((el, i) => el.style.animationDelay = Math.min(i, 12) * 35 + 'ms');
+    clearTimeout(S.enterT); S.enterT = setTimeout(() => { mm.classList.remove('enter'); mm.querySelectorAll('.swipe,.lcard').forEach(el => el.style.animationDelay = ''); }, 1000);
+  }
 }
 
 /* ---------------- task UI ---------------- */
@@ -528,9 +534,12 @@ async function toggleTask(id) {
   const before = !isMgr() && allDoneToday();
   renderMain();
   if (!was) {
-    const el = document.querySelector(`.swipe[data-id="${id}"] .task`); if (el) el.classList.add('pop');
+    const el = document.querySelector(`.swipe[data-id="${id}"] .task`); if (el) { el.classList.add('pop'); sparkle(el.querySelector('.check') || el); }
     if (navigator.vibrate) navigator.vibrate(12);
-    if (!isMgr() && !before && allDoneToday()) { confetti(); toast(t('allClear')); }
+    if (!isMgr() && !before && allDoneToday()) {
+      confetti(); const st = streakOf(S.user.id), mk = 'tamam_mile_' + S.user.id + '_' + today();
+      if ([3, 7, 14].includes(st) && !localStorage.getItem(mk)) { localStorage.setItem(mk, '1'); setTimeout(confetti, 900); toast(t('mile', st)); } else toast(t('allClear'));
+    }
     else { const ch = t('cheers'); toast(ch[Math.floor(Math.random() * ch.length)]); }
   }
   const { error } = was ? await sb.from('completions').delete().eq('task_id', id).eq('period', per)
@@ -750,6 +759,22 @@ function toastAction(msg, label, fn) {
   el.querySelector('.tact').onclick = () => { el.classList.remove('show'); fn(); };
   clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 5000);
 }
+function sparkle(el) {
+  const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const p = document.createElement('div'); p.className = 'plus1'; p.textContent = '+1'; p.style.left = x + 'px'; p.style.top = y + 'px';
+  document.body.appendChild(p); setTimeout(() => p.remove(), 950);
+  const cs = ['var(--sun)', 'var(--accent)', '#ff6fb5'];
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement('i'), a = i / 10 * Math.PI * 2, d = 26 + Math.random() * 14;
+    s.className = 'spark'; s.style.cssText = `left:${x - 3}px;top:${y - 3}px;background:${cs[i % 3]};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px`;
+    document.body.appendChild(s); setTimeout(() => s.remove(), 650);
+  }
+}
+function weekScore(uid) {
+  let sum = 0, n = 0;
+  for (let i = 0; i < 7; i++) { const d = dayStats(uid, addDays(today(), -i)); if (d.total) { sum += d.done / d.total; n++; } }
+  return n ? sum / n : 0;
+}
 function confetti() {
   const cs = ['#f5c542', '#3fcf8e', '#2f5fd0', '#ff6fb5', '#ffffff'];
   for (let i = 0; i < 60; i++) {
@@ -843,10 +868,12 @@ function vMgrToday(m) {
   if (!S.sel || !L.some(l => l.user_id === S.sel)) S.sel = L[0].user_id;
   const sel = L.find(l => l.user_id === S.sel), mine = all.filter(x => x.assignee === sel.user_id);
   const td = todayList(mine), wk = weekList(mine), ct = cnt(td), cw = cnt(wk), ci = S.checkins.find(c => c.user_id === sel.user_id);
+  let star = null, best = 0;
+  if (L.length > 1) L.forEach(l => { const sc = weekScore(l.user_id); if (sc > best + 1e-9) { best = sc; star = l.user_id; } else if (Math.abs(sc - best) < 1e-9) star = best > 0 ? null : star; });
   m.innerHTML = installBar() + (late ? `<div class="duebar bad"><div>${t('needsYou')}: ${t('teamLate', late)}</div></div>` : '') +
     `<div class="grid5">${L.map(l => {
       const lm = all.filter(x => x.assignee === l.user_id), a = cnt(todayList(lm)), w = cnt(weekList(lm)), ll = lm.filter(isLate).length;
-      return `<button class="lcard ${l.user_id === S.sel ? 'on' : ''}" style="--c:${esc(l.color)}" data-sel="${l.user_id}">
+      return `<button class="lcard ${l.user_id === S.sel ? 'on' : ''}" style="--c:${esc(l.color)}" data-sel="${l.user_id}">${l.user_id === star ? `<span class="crown">👑 ${t('starWeek')}</span>` : ''}
         <div class="top"><div class="av">${esc(initials(l.display_name))}</div><div style="min-width:0"><h3>${esc(l.display_name)}</h3><div class="sub">${ll ? esc(t('nLate', ll)) : esc(t('ofDone', a.done, a.total))}</div></div></div>
         <div class="lmeta">${roleChip(l)}${deptChip(l)}</div>
         <div class="bars"><div class="bar">${t('today')} ${a.done}/${a.total}<div class="track"><div class="fill" style="width:${pctOf(a)}%"></div></div></div>
