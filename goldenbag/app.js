@@ -81,7 +81,7 @@ const home={
   $('#label').innerHTML=`<a href="${p.url}"><b>${esc(p.name)}</b>${price(p)}</a>`;
   $('#see').href=p.url;$('#n').textContent=`${home.i+1} / ${home.list.length}`;
   $('#all').href='shop.html?wear='+home.wear;
-  $('#all').textContent=T(`كل اللي يليق على ${WEAR[home.wear].ar}`,`All bags for ${WEAR[home.wear].en.toLowerCase()}`);
+  $('#all').textContent=T(`كل اللي يليق على ${WEAR[home.wear].ar}`,`All for ${WEAR[home.wear].en.toLowerCase()}`);
   const nx=home.list[(home.i+1)%home.list.length];if(nx&&!first)new Image().src=nx.cut.src;
  },
  async photo(file){
@@ -159,7 +159,7 @@ const bag={
   S.see(id);document.title=p.name+' | Golden Bag';
   const own=bag.view=p.cut?'cut':'photo',on=S.favs().includes(id),rows=[[T('الكود','Code'),p.code],[T('المقاس','Size'),S.lang==='en'&&p.size?p.size.replace('سم','cm'):p.size],[T('الخامة','Material'),p.material],[p.colorsText?T('الألوان','Colours'):T('اللون','Colour'),p.colorsText||p.colors.map(c=>T(COL[c][0],COL[c][1])).join(T('، ',', '))]].filter(r=>r[1]);
   const go=p.colors[0]?Object.keys(WEAR).filter(w=>WEAR[w].go.includes(p.colors[0])).sort((a,b)=>WEAR[a].go.indexOf(p.colors[0])-WEAR[b].go.indexOf(p.colors[0])):[];
-  const buy=p.sold?`<a class="btn wa" target="_blank" rel="noopener" href="${waAsk(p)}">${T('بلغوني لما ترجع','Tell me when it is back')}</a>`:p.price?`<button class="btn" type="button" data-add="${id}">${T('ضيفي للسلة','Add to bag')}</button><a class="btn wa" target="_blank" rel="noopener" href="${waAsk(p)}">${T('اسألي على واتساب','Ask on WhatsApp')}</a>`:`<a class="btn wa" target="_blank" rel="noopener" href="${waAsk(p)}">${T('اعرفي السعر على واتساب','Get the price on WhatsApp')}</a><button class="btn line" type="button" data-add="${id}">${T('ضيفي للسلة','Add to bag')}</button>`;
+  const buy=p.sold?`<a class="btn wa" target="_blank" rel="noopener" href="${waAsk(p)}">${T('بلغوني لما ترجع','Tell me when it is back')}</a>`:p.price?`<button class="btn" type="button" data-add="${id}">${T('ضيفي للسلة','Add to bag')}</button><a class="btn wa" target="_blank" rel="noopener" href="${waAsk(p)}">${T('اسألي على واتساب','Ask on WhatsApp')}</a>`:`<a class="btn wa" target="_blank" rel="noopener" href="${waAsk(p)}">${T('اعرفي السعر على واتساب','Ask the price')}</a><button class="btn line" type="button" data-add="${id}">${T('ضيفي للسلة','Add to bag')}</button>`;
   m.innerHTML=`<nav class="crumb" aria-label="${T('مكانك','You are here')}"><a href="shop.html">${T('كل الشنط','All bags')}</a><a href="shop.html?type=${p.cat}">${p.catName}</a></nav>
   <div class="pd"><div class="see"><div class="view" id="view"><div class="cloth" id="cloth"></div>${p.cut?`<img id="big" class="cut" src="${p.cut.src}" width="${p.cut.w}" height="${p.cut.h}" style="--z:${p.cut.z};--ar:${p.cut.w/p.cut.h}" alt="${esc(p.name)}" fetchpriority="high">`:''}<button id="full" type="button" ${p.cut?'hidden':''} data-zoom="${esc(p.photo)}" data-alt="${esc(p.name)}" aria-label="${T('كبري الصورة','Enlarge photo')}"><img src="${esc(p.photo)}" width="523" height="653" alt="${esc(p.name)}"></button></div>
   ${p.cut?`<div class="thumbs" role="group" aria-label="${T('الصور','Photos')}"><button type="button" data-v="cut" aria-pressed="true"><img src="${p.cut.s}" alt="${T('الشنطة لوحدها','Bag only')}"></button><button type="button" data-v="photo" aria-pressed="false"><img class="ph" src="${esc(p.photo)}" alt="${T('صورة المحل','Shop photo')}"></button></div><div class="try"><h2>${T('شوفيها على لبسك','See it on your outfit')}</h2><div class="sws" id="sws">${swatches('')}</div></div>`:''}</div>

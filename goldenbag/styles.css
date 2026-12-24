@@ -168,3 +168,5 @@ fieldset{border:0;padding:0;margin-bottom:26px;min-width:0}legend{font:500 21px/
 }
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
+/* labels hidden for sight stay inside their own scroller, and Arabic letters fit the drop-down */
+.chips,.dots,.dot,.chip{position:relative}select{padding-block:4px;line-height:1.9}
