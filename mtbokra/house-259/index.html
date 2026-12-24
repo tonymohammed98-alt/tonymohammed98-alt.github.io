@@ -62,7 +62,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 </head>
 <body>
 <div id="view" tabindex="0" aria-label="3D"></div>
-<div class="top"><div class="card title"><h1 data-t="title"></h1><div class="by" dir="ltr">3D by Mohamed Tony · MT Bokra</div></div>
+<div class="top"><div class="card title"><h1 data-t="title">بيت 14 × 18.5 م</h1><div class="by" dir="ltr">3D by Mohamed Tony · MT Bokra</div></div>
 <div class="tools">
 <button id="bTour" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></button>
 <button id="bTop" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h9M13 4v10M13 14h7M9 14v6"/></svg></button>
@@ -80,8 +80,14 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <p data-t="notes"></p>
 <p dir="ltr" lang="en">Furniture: Amazon Berkeley Objects by Amazon.com (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; resized, simplified and relit), Poly Haven (CC0) and the MT Bokra 3D library. ABO dataset: M. Guillaumin, T. Dideriksen, K. Deng, H. Arora, J. Collins, J. Malik.</p>
 </div>
-<div id="load"><div class="card"><b data-t="title"></b><div id="lt"></div><div id="bar"><i></i></div></div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<div id="load"><div class="card"><b data-t="title">بيت 14 × 18.5 م</b><div id="lt">بيحمّل البيت…</div><div id="bar"><i></i></div></div></div>
+<script>
+// say so when the 3D cannot start, instead of an empty box
+(function(){function say(e){if(e.target&&e.target.tagName&&e.target.tagName!=='SCRIPT')return;var t=document.getElementById('lt'),c;if(!t)return;try{c=document.createElement('canvas').getContext('webgl2')}catch(e){}
+t.textContent=c?'البيت مش راضي يحمّل. جرّب تفتح الصفحة تاني.':'المتصفح ده مش بيشغّل 3D. افتح اللينك من Chrome أو Safari.';document.getElementById('bar').style.display='none'}
+addEventListener('error',say,true);addEventListener('unhandledrejection',say)})();
+</script>
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/addons/"}}</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
