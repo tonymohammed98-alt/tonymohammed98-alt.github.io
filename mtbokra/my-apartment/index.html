@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>شقتي، جولة 3D</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="اتمشى جوه شقة مفروشة من موبايلك، أوضة أوضة، وغيّر ألوان الحوائط والأرضيات والمطبخ. Design concept by Mohamed Tony, MT Bokra.">
+<meta property="og:title" content="اتمشى جوه الشقة من موبايلك، جولة 3D | MT Bokra">
+<meta property="og:description" content="شقة مفروشة بمقاساتها الحقيقية قبل التشطيب. Design concept by Mohamed Tony">
+<meta property="og:image" content="https://tonymohammed98-alt.github.io/mtbokra/my-apartment/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tonymohammed98-alt.github.io/mtbokra/my-apartment/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a2520;--mute:#6d6257;--paper:#fbf8f3;--line:#e3d9ca;--acc:#1f4a38;--gold:#b48a4a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#d9cfbf;color:var(--ink);font:15px/1.5 "Readex Pro",Tahoma,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#view{position:fixed;inset:0;touch-action:none;outline:0}
+#view canvas{display:block;width:100%;height:100%}
+.top{position:fixed;inset-inline:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
+.card{background:rgba(251,248,243,.93);border-radius:14px;box-shadow:0 2px 14px rgba(40,30,15,.16);pointer-events:auto}
+.title{padding:8px 14px}
+h1{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.by{font-size:12.5px;color:var(--mute);line-height:1.35}
+.tools{display:flex;gap:6px;pointer-events:auto}
+.tools button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(251,248,243,.93);box-shadow:0 2px 14px rgba(40,30,15,.16);cursor:pointer;display:grid;place-items:center;font-weight:600;font-size:14px}
+.tools button[aria-pressed=true]{background:var(--acc);color:#fff}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom{position:fixed;inset-inline:0;bottom:0;padding:0 0 calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.rooms{display:flex;gap:7px;overflow-x:auto;padding:6px 12px;scrollbar-width:none;pointer-events:auto;scroll-snap-type:x proximity}
+.rooms::-webkit-scrollbar{display:none}
+.rooms button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(251,248,243,.95);box-shadow:0 2px 10px rgba(40,30,15,.16);cursor:pointer;scroll-snap-align:center;font-size:14.5px}
+.rooms button.on{background:var(--acc);color:#fff}
+#map{position:fixed;inset-inline-end:12px;bottom:calc(74px + env(safe-area-inset-bottom));padding:7px;line-height:0;cursor:pointer}
+#map canvas{width:112px;height:116px}
+#stick{position:fixed;inset-inline-start:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:rgba(251,248,243,.42);border:2px solid rgba(251,248,243,.85);touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:rgba(251,248,243,.96);box-shadow:0 2px 10px rgba(40,30,15,.3)}
+#hint{position:fixed;inset-inline:0;bottom:calc(238px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:min(88vw,430px);padding:8px 16px;text-align:center;font-size:14px;transition:opacity .5s;pointer-events:none}
+#panel{position:fixed;top:calc(66px + env(safe-area-inset-top));inset-inline-end:12px;width:min(300px,calc(100vw - 24px));padding:14px 16px;display:grid;gap:12px;max-height:60vh;overflow-y:auto}
+#panel label{display:grid;gap:4px;font-size:14px}
+#panel input[type=range]{width:100%;height:30px;accent-color:var(--acc)}
+#panel p{margin:0;font-size:12.5px;color:var(--mute);line-height:1.55}
+#panel a{color:var(--acc)}
+.lab{position:absolute;left:0;top:0;padding:4px 11px;border-radius:9px;border:0;background:rgba(251,248,243,.94);box-shadow:0 1px 8px rgba(40,30,15,.22);font-size:12.5px;line-height:1.35;text-align:center;cursor:pointer;white-space:nowrap}
+.lab small{display:block;color:var(--mute);font-size:11px;direction:ltr}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#d9cfbf url(poster.jpg) center/cover;transition:opacity .7s}
+#load .card{padding:18px 22px;width:min(320px,86vw);text-align:center}
+#bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px;direction:ltr}
+#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+#paint{position:fixed;inset-inline-end:12px;top:calc(66px + env(safe-area-inset-top));width:330px;max-height:calc(100vh - 160px);overflow-y:auto;padding:12px 14px 14px;display:grid;gap:10px}
+#paint h2{margin:0;font-size:14px;font-weight:600}
+.phead{display:flex;align-items:center;gap:8px}
+.seg{display:flex;flex:1;background:var(--line);border-radius:12px;padding:3px}
+.seg button{flex:1;min-height:38px;border:0;border-radius:9px;background:none;font-size:13.5px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px rgba(40,30,15,.2);font-weight:600}
+#pClose{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;flex:none}
+.sw{display:flex;flex-wrap:wrap;gap:6px 4px}
+.sw button{width:70px;padding:4px 2px;border:0;background:none;border-radius:10px;cursor:pointer;display:grid;justify-items:center;gap:4px;font-size:11.5px;line-height:1.3;color:var(--ink)}
+.sw i{width:46px;height:46px;border-radius:50%;border:1px solid rgba(60,45,25,.28);box-shadow:0 0 0 3px transparent}
+.sw button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--acc)}
+.sw button[aria-pressed=true]{font-weight:600}
+.sw button:disabled{opacity:.4;cursor:default}
+#tiled{margin:0;font-size:12.5px;color:var(--mute)}
+#sReset{min-height:42px;border:1px solid var(--line);border-radius:11px;background:none;cursor:pointer;font-size:13.5px}
+[hidden]{display:none!important}
+@media(min-width:900px){#map canvas{width:168px;height:175px}#hint{bottom:calc(90px + env(safe-area-inset-bottom))}.rooms{justify-content:safe center}h1{font-size:19px}}
+@media(max-width:700px){#paint{inset-inline:0;top:auto;bottom:0;width:auto;max-height:46vh;border-radius:18px 18px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}.sw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px 2px}.sw button{flex:none}.painting #stick,.painting #map,.painting .bottom,.painting #hint{display:none}}
+@media(max-width:560px){.tools{flex-direction:column}#panel{top:calc(10px + env(safe-area-inset-top));inset-inline-end:66px;width:min(290px,calc(100vw - 78px))}.title{padding:7px 12px}}
+@media(max-height:520px){#stick{width:92px;height:92px;bottom:66px}#map canvas{width:84px;height:87px}#map{bottom:62px}#hint{bottom:auto;top:66px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="view" tabindex="0" aria-label="3D"></div>
+<div class="top"><div class="card title"><h1 data-t="title"></h1><div class="by" dir="ltr">Design concept by Mohamed Tony · MT Bokra</div></div>
+<div class="tools">
+<button id="bTour" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+<button id="bTop" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h9M13 4v10M13 14h7M9 14v6"/></svg></button>
+<button id="bPaint" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h13v5H4zM17 6.5h3V12h-8.5v3"/><path d="M10 15h3v6h-3z"/></svg></button>
+<button id="bSet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+<button id="bLang"></button>
+</div></div>
+<div id="labels"></div>
+<div id="hint" class="card"></div>
+<div id="stick"><i></i></div>
+<div id="map" class="card"><canvas width="336" height="349"></canvas></div>
+<div class="bottom"><nav class="rooms" id="rooms"></nav></div>
+<div id="panel" class="card" hidden>
+<label><span data-t="bright"></span><input id="ex" type="range" min="0.6" max="1.8" step="0.05" value="1.1"></label>
+<label><span data-t="speed"></span><input id="sp" type="range" min="0.8" max="3" step="0.1" value="1.6"></label>
+<p data-t="notes"></p>
+<p dir="ltr" lang="en">Furniture: Amazon Berkeley Objects by Amazon.com (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; resized, simplified and relit), Poly Haven (CC0) and the MT Bokra 3D library. ABO dataset: M. Guillaumin, T. Dideriksen, K. Deng, H. Arora, J. Collins, J. Malik.</p>
+</div>
+<div id="paint" class="card" hidden>
+<div class="phead"><div class="seg"><button id="sAll" data-t="whole"></button><button id="sOne" data-t="here"></button></div><button id="pClose"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h2 data-t="walls"></h2><div class="sw" id="sw"></div>
+<h2 data-t="floors"></h2><div class="sw" id="sf"></div>
+<p id="tiled" data-t="tiled" hidden></p>
+<h2 data-t="kitchen"></h2><div class="sw" id="sk"></div>
+<button id="sReset" data-t="reset"></button>
+</div>
+<div id="load"><div class="card"><b data-t="title">شقتي</b><div id="lt">بيحمّل الشقة…</div><div id="bar"><i></i></div></div></div>
+<script>
+// say so when the 3D cannot start, instead of an empty box
+(function(){function say(e){if(e.target&&e.target.tagName&&e.target.tagName!=='SCRIPT')return;var t=document.getElementById('lt'),c;if(!t)return;try{c=document.createElement('canvas').getContext('webgl2')}catch(e){}
+t.textContent=c?'الشقة مش راضية تحمّل. جرّب تفتح الصفحة تاني.':'المتصفح ده مش بيشغّل 3D. افتح اللينك من Chrome أو Safari.';document.getElementById('bar').style.display='none'}
+addEventListener('error',say,true);addEventListener('unhandledrejection',say)})();
+</script>
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/addons/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
