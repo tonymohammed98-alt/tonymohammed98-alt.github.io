@@ -85,7 +85,7 @@ function delta(cur, prev) {
   if (!prev && !cur) return '<small>زي الأسبوع اللي فات</small>';
   if (!prev) return `<small class="up">جديد الأسبوع ده</small>`;
   const p = Math.round((cur - prev) / prev * 100);
-  return p === 0 ? '<small>زي الأسبوع اللي فات</small>' : `<small class="${p > 0 ? 'up' : 'down'}">${p > 0 ? '▲' : '▼'} ${nf(Math.abs(p))}% عن الأسبوع اللي فات</small>`;
+  return p === 0 ? '<small>زي الأسبوع اللي فات</small>' : `<small class="${p > 0 ? 'up' : 'down'}">${p > 0 ? '▲' : '▼'} ${nf(Math.abs(p))}٪ عن الأسبوع اللي فات</small>`;
 }
 function attention() {
   const out = [];
@@ -132,7 +132,7 @@ function vHome(att) {
   $('#main').innerHTML = head('أهلاً يا Mohamed', `صورة تمام كلها في مكان واحد · آخر تحديث ${S.loadedAt.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' })}${S.demo ? ' · فيها بيانات التجربة' : ''}`) + `
     <div class="kpis">
       ${kpi('المستخدمين', nf(c.users), `<small>${nf(su7)} جداد الأسبوع ده</small>`)}
-      ${kpi('نشطين آخر ٧ أيام', nf(c.active7), `<small>${c.users ? nf(Math.round(c.active7 / c.users * 100)) : 0}% من المستخدمين</small>`)}
+      ${kpi('نشطين آخر ٧ أيام', nf(c.active7), `<small>${c.users ? nf(Math.round(c.active7 / c.users * 100)) : 0}٪ من المستخدمين</small>`)}
       ${kpi('التيمات', nf(teams().length), `<small>${nf(act)} شغالين الأسبوع ده</small>`)}
       ${kpi('مهام خلصت', nf(dn7), delta(dn7, dn14))}
       ${kpi('رسايل', nf(ms7), delta(ms7, ms14))}
