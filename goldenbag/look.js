@@ -38,9 +38,9 @@ denim:{ar:'جينز',en:'Denim',ph:'1631112230741-446762ee05ac',bg:'#4f719c',go:
 black:{ar:'أسود',en:'Black',ph:'1686175600613-2093947b8639',bg:'#17171a',go:['red','camel','white','green','blue','cream']},
 white:{ar:'أبيض',en:'White',ph:'1594734415578-00fc9540929b',bg:'#d9dcdf',go:['green','camel','black','red','navy','blue']},
 beige:{ar:'بيج',en:'Beige',ph:'1757382603782-839864de55d7',bg:'#b7a08f',go:['black','red','green','camel','navy','white']},
-red:{ar:'أحمر ونبيتي',en:'Red',ph:'1518893063132-36e46dbe2428',bg:'#7f1518',go:['cream','white','black','beige']},
+red:{ar:'أحمر',en:'Red',ph:'1518893063132-36e46dbe2428',bg:'#7f1518',go:['cream','white','black','beige']},
 pink:{ar:'بينك',en:'Pink',ph:'1617055407123-3d7130c1f940',bg:'#cf8b94',go:['white','red','black','cream','navy']},
-green:{ar:'أخضر وبترولي',en:'Green',ph:'1676696706907-0e04665b80bd',bg:'#2d6467',go:['camel','cream','white','beige','black']},
-camel:{ar:'جملي ودهبي',en:'Camel',ph:'1620763050148-af058ab2fff0',bg:'#b9854c',go:['black','red','white','navy','green']},
+green:{ar:'أخضر',en:'Green',ph:'1676696706907-0e04665b80bd',bg:'#2d6467',go:['cream','camel','white','beige','black']},
+camel:{ar:'جملي',en:'Camel',ph:'1620763050148-af058ab2fff0',bg:'#b9854c',go:['black','red','white','navy','green']},
 grey:{ar:'رمادي',en:'Grey',ph:'1675784332655-675d1a1ddcf6',bg:'#4d4d4f',go:['red','blue','white','camel','black']}
 };

@@ -10,7 +10,7 @@ html{overflow-x:clip;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.75 Text,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 [lang=en] body{line-height:1.6}
 img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
-h1,h2{font-family:Head,Text,sans-serif;font-weight:500;line-height:1.35;text-wrap:balance}[lang=en] h1,[lang=en] h2{line-height:1.14}
+h1,h2{font-family:Head,Text,sans-serif;font-weight:600;line-height:1.35;text-wrap:balance}[lang=en] h1,[lang=en] h2{line-height:1.14}
 h1{font-size:clamp(32px,4.4vw,60px)}h2{font-size:clamp(26px,2.9vw,38px)}h3{font-size:16px;font-weight:500;line-height:1.5}
 ul,ol{list-style:none;padding:0}[hidden]{display:none!important}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
