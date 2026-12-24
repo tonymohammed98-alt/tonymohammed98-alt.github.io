@@ -336,3 +336,10 @@ kbd{font:12px/1 ui-monospace,Menlo,monospace;background:var(--soft);border:1px s
 .ins-body>.qgrid{margin-bottom:18px}
 .imgprev.big{max-height:220px;overflow:hidden}
 .tabs button{padding-inline:4px;font-size:12.5px;min-width:0}
+
+.pages-box{border:1px solid var(--line,#e3e5e8);border-radius:12px;padding:12px;margin:0 0 18px;background:#fafbfc}
+.pages-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pg-row{display:flex;align-items:center;gap:4px;border-radius:10px;padding:2px}
+.pg-row.on{background:#e8efff}
+.pg-open{all:unset;flex:1;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:8px 10px;min-height:44px;box-sizing:border-box;justify-content:center}
+.pg-open b{font-size:14px}.pg-open code{font-size:11px;color:#6b7280}

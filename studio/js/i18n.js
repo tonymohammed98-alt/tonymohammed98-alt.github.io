@@ -2,6 +2,11 @@
 (function(){
 const MTB = window.MTB = window.MTB || {};
 const D = {
+ homePage:['الرئيسية','Home'], sitePages:['صفحات الموقع','Site pages'], addPage:['صفحة جديدة','New page'], pageName:['اسم الصفحة','Page name'], rename:['غيّر الاسم','Rename'],
+ pagesHint:['الموقع صفحة واحدة دلوقتي. ضيف صفحة زي "من إحنا" أو "المنيو" وهتتضاف في القائمة لوحدها.','The site is one page now. Add a page like "About" or "Menu" and it goes into the menu by itself.'],
+ addPageHow:['تبدأها فاضية بنفس الهيدر والفوتر، ولا نسخة من الصفحة دي؟','Start it empty with the same header and footer, or as a copy of this page?'], pageBlank:['فاضية','Empty'], pageCopy:['نسخة من دي','Copy of this one'],
+ pageAdded:['الصفحة اتضافت وفي القائمة','Page added and linked in the menu'], onPage:['دلوقتي في صفحة: {n}','Now on page: {n}'], deletePageQ:['تمسح صفحة "{n}"؟ اللينكات اللي عليها في القائمة هتتشال.','Delete the "{n}" page? Its menu links will be removed.'], lt_page:['صفحة في الموقع','A page of this site'],
+
  siteIcon:['أيقونة الموقع (اللي في التاب)','Site icon (in the browser tab)'], siteIconHint:['صورة مربعة، اللوجو غالبًا.','A square image, usually the logo.'],
  quick:['سريع','Quick'], changePhoto:['غيّر الصورة','Change photo'], addPhoto:['حط صورة','Add photo'], addBelow:['ضيف قسم تحته','Add a section below'], settings:['كل الإعدادات','All settings'],
  allSettings:['كل الإعدادات (الخط، المسافات، الإطار…)','All settings (font, spacing, border…)'], editOnPage:['اكتب على الصفحة نفسها','Type on the page'], editOnPageHint:['الكلام ده فيه تنسيق، اكتبه على الصفحة نفسها.','This text has formatting; type on the page itself.'],

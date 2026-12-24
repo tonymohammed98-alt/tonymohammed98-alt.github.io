@@ -127,7 +127,7 @@ MTB.exportDialog = async function(){
         const raw = MTB.canvas.serialize();
         const {html} = await MTB.prepare(raw,{mode:'embed', base:MTB.app.project.base||location.href, folderUrl:''});
         if(x==='html') await dl(name+'.html', html, 'text/html');
-        else if(x==='proj') await dl(name+'.mtbstudio.json', JSON.stringify({kind:'mtb-studio-project',v:1,name:MTB.app.project.name,slug:MTB.app.project.slug||'',wa:MTB.app.project.wa||'',html}), 'application/json');
+        else if(x==='proj'){ await MTB.app.saveNow(); const pr=MTB.app.project; let pages; if(pr.pages && pr.pages.length>1){ pages=[]; for(const pg of pr.pages){ pages.push({id:pg.id,name:pg.name,file:pg.file,html:(await MTB.prepare(pg.html,{mode:'embed', base:pr.base||location.href, folderUrl:''})).html}); } } await dl(name+'.mtbstudio.json', JSON.stringify({kind:'mtb-studio-project',v:2,name:pr.name,slug:pr.slug||'',wa:pr.wa||'',html,pages}), 'application/json'); }
         else { await navigator.clipboard.writeText(html); MTB.toast(T('copied')); }
         close();
       }catch(e){ MTB.toast(String(e.message||e)); b.disabled=false; }
@@ -207,10 +207,15 @@ MTB.publishDialog = async function(){
           if(choice!=='mine'){ prog.hidden=true; dlg.querySelectorAll('.dlg-foot button').forEach(b=>b.disabled=false); return true; }
         }
         const folderUrl = gh.pagesBase()+slug+'/';
-        const raw = MTB.canvas.serialize();
+        await MTB.app.saveNow();
         const sameFolder = pr.base && pr.base===folderUrl;
-        const {html, files} = await MTB.prepare(raw,{mode:'files', base:pr.base||location.href, copy:dlg.querySelector('#pbC').checked, folderUrl, sameFolder});
-        const all = [{path:slug+'/index.html', b64:textB64(html)}, ...files.map(f=>({path:slug+'/'+f.path, b64:f.b64}))];
+        const pgs = (pr.pages && pr.pages.length>1) ? pr.pages : [{file:'index.html', html:MTB.canvas.serialize()}];
+        const all = [];
+        for(const pg of pgs){
+          const {html, files} = await MTB.prepare(pg.html,{mode:'files', base:pr.base||location.href, copy:dlg.querySelector('#pbC').checked, folderUrl, sameFolder});
+          all.push({path:slug+'/'+pg.file, b64:textB64(html)});
+          files.forEach(f=>{ if(!all.some(x=>x.path===slug+'/'+f.path)) all.push({path:slug+'/'+f.path, b64:f.b64}); });
+        }
         const sha = await gh.commit(all, `Studio: ${pr.name||slug} (${slug})`, s=>prog.textContent=s);
         const after = await gh.latest(slug+'/index.html').catch(()=>null);
         pr.slug = slug; pr.ghSha = (after&&after.sha)||sha; pr.publishedAt = Date.now(); pr.pagesUrl = folderUrl;

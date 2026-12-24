@@ -111,7 +111,11 @@ I.tab_quick = function(el,k){
   }
   if(k.isLink){
     const href = el.getAttribute('href')||''; const kind=linkKind(href); const w=waParts(href);
-    h += `<div class="qsec"><span>${T('whenPressed')}</span>${seg('lkind',[['wa',T('lt_wa')],['tel',T('lt_tel')],['sec',T('lt_sec')],['url',T('lt_url')]],kind)}</div>`;
+    const pgs = (MTB.app.project.pages||[]); const multi = pgs.length>1; const pgKind = multi && pgs.some(x=>x.file===href.split('#')[0]);
+    const kk = pgKind?'page':kind;
+    h += `<div class="qsec"><span>${T('whenPressed')}</span>${seg('lkind',[['wa',T('lt_wa')],['tel',T('lt_tel')],['sec',T('lt_sec')],...(multi?[['page',T('lt_page')]]:[]),['url',T('lt_url')]],kk)}</div>`;
+    if(kk==='page'){ h += `<label class="qfld"><span>${T('lt_page')}</span><select class="in big" data-href-page>${pgs.map(x=>`<option value="${esc(x.file)}" ${href.split('#')[0]===x.file?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`; }
+    else
     if(kind==='wa') h += `<label class="qfld"><span>${T('waNum')}</span><input class="in big" data-wa-n dir="ltr" inputmode="tel" value="${esc(w.n)}"></label><label class="qfld"><span>${T('waMsg')}</span><textarea class="in" data-wa-m rows="2">${esc(w.m)}</textarea></label>`;
     else if(kind==='tel') h += `<label class="qfld"><span>${T('number')}</span><input class="in big" data-href-pre="tel:" dir="ltr" inputmode="tel" value="${esc(href.replace('tel:',''))}"></label>`;
     else if(kind==='sec'){ const ids=[...c.doc.querySelectorAll('[id]')].filter(x=>!x.closest('mtb-ui')&&!['STYLE','SCRIPT','LINK'].includes(x.tagName)).map(x=>x.id).slice(0,60); h += `<label class="qfld"><span>${T('lt_sec')}</span><select class="in big" data-href-sec><option value="">—</option>${ids.map(i=>`<option ${href==='#'+i?'selected':''}>${esc(i)}</option>`).join('')}</select></label>`; }
@@ -247,6 +251,7 @@ I.wire = function(box, el){
   q('[data-startedit]').forEach(b=>b.onclick=()=>{ c.startEdit(el); MTB.mobileClose(); });
   q('[data-href]').forEach(i=>i.oninput=()=>{ el.setAttribute('href',i.value); c.commitSoon('link'); });
   q('[data-href-pre]').forEach(i=>i.oninput=()=>{ el.setAttribute('href',i.dataset.hrefPre+i.value.trim()); c.commitSoon('link'); });
+  q('[data-href-page]').forEach(s=>s.onchange=()=>{ el.setAttribute('href',s.value); c.commit('link'); });
   q('[data-href-sec]').forEach(s=>s.onchange=()=>{ el.setAttribute('href','#'+s.value); c.commit('link'); });
   const waUp=()=>{ const n=(box.querySelector('[data-wa-n]').value||'').replace(/\D/g,''); const m=box.querySelector('[data-wa-m]').value; el.setAttribute('href','https://wa.me/'+n+(m?'?text='+encodeURIComponent(m):'')); el.setAttribute('target','_blank'); el.setAttribute('rel','noopener'); c.commitSoon('link'); };
   q('[data-wa-n],[data-wa-m]').forEach(i=>i.oninput=waUp);
@@ -286,7 +291,7 @@ I.seg = function(el, name, v){
   else if(name==='anim'){ el.classList.remove('mtb-appear','mtb-appear-zoom'); if(v==='up') el.classList.add('mtb-appear'); if(v==='zoom') el.classList.add('mtb-appear-zoom'); if(!el.className) el.removeAttribute('class'); }
   else if(name==='qspace'){ const v2={s:'16px',m:'48px',l:'96px'}[v]; set(el,'padding-block-start',v2); set(el,'padding-block-end',v2); }
   else if(name==='cols'){ set(el,'grid-template-columns',`repeat(${v},minmax(0,1fr))`); }
-  else if(name==='lkind'){ const k={url:'https://',wa:'https://wa.me/'+(MTB.app.project.wa||''),tel:'tel:',mail:'mailto:',sec:'#'}[v]; el.setAttribute('href',k); }
+  else if(name==='lkind'){ const pgs=MTB.app.project.pages||[]; const k={url:'https://',wa:'https://wa.me/'+(MTB.app.project.wa||''),tel:'tel:',mail:'mailto:',sec:'#',page:(pgs.find((x,i)=>i!==(MTB.app.project.cur||0))||pgs[0]||{file:'index.html'}).file}[v]; el.setAttribute('href',k); if(v==='page'){ el.removeAttribute('target'); el.removeAttribute('rel'); } }
   c.commit('style'); I.render();
 };
 I.img = async function(el, how){

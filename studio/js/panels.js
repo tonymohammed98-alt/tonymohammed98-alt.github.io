@@ -193,7 +193,12 @@ P.page = async function(){
   const vers = await MTB.store.listVersions(pr.id);
   const hasFloat = !!d.querySelector('.mtb-float');
   const custom = d.getElementById('mtb-custom');
-  el.innerHTML = `<div class="ph"><h3>${T('page')}</h3></div><div class="pbody">
+  const pages = MTB.app.pages(); const curI = pr.cur||0;
+  const pagesBox = `<div class="pages-box"><div class="pages-head"><b>${T('sitePages')}</b><button type="button" class="btn small primary" id="pgAdd">+ ${T('addPage')}</button></div>
+   ${pages.map((pg,i)=>`<div class="pg-row${i===curI?' on':''}"><button type="button" class="pg-open" data-pgo="${i}"><b>${esc(pg.name)}</b><code dir="ltr">${esc(pg.file)}</code></button>
+     ${i>0?`<button type="button" class="ib sm" data-pgu="${i}" title="${T('moveUp')}"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button type="button" class="ib sm" data-pgr="${i}" title="${T('rename')}"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="ib sm danger" data-pgd="${i}" title="${T('delete')}"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`:`<button type="button" class="ib sm" data-pgr="${i}" title="${T('rename')}"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button>`}</div>`).join('')}
+   ${pages.length===1?`<p class="hint">${T('pagesHint')}</p>`:''}</div>`;
+  el.innerHTML = `<div class="ph"><h3>${T('page')}</h3></div><div class="pbody">${pagesBox}
    <label class="fld"><span>${T('pTitle')}</span><input class="in" id="pgTitle" value="${esc(d.title)}"></label>
    <label class="fld"><span>${T('pDesc')}</span><textarea class="in" id="pgDesc" rows="3">${esc(meta(d,'meta[name=description]','content'))}</textarea></label>
    <div class="fld"><span>${T('plang')}</span><div class="seg"><button type="button" data-lang="ar" class="${lang==='ar'?'on':''}">${T('arabic')}</button><button type="button" data-lang="en" class="${lang==='en'?'on':''}">${T('english')}</button></div></div>
@@ -221,6 +226,15 @@ P.page = async function(){
   $('#pgIcoUp').onclick = ()=>MTB.pickFile('image/*', async f=>setIco(await MTB.compress(f, 256)));
   $('#pgIcoPick').onclick = ()=>MTB.pickPageImage(setIco);
   $('#pgOgPick').onclick = ()=>MTB.pickPageImage(src=>{ $('#pgOg').value=src; setMeta(d,'og:image',src,true); c.commit('page'); });
+  el.querySelectorAll('[data-pgo]').forEach(b=>b.onclick=()=>MTB.app.switchPage(+b.dataset.pgo));
+  el.querySelectorAll('[data-pgu]').forEach(b=>b.onclick=()=>MTB.app.movePage(+b.dataset.pgu,-1));
+  el.querySelectorAll('[data-pgr]').forEach(b=>b.onclick=async()=>{ const i=+b.dataset.pgr; const v=await MTB.ask(T('rename'), T('pageName'), pages[i].name); if(v&&v.trim()) MTB.app.renamePage(i, v.trim()); });
+  el.querySelectorAll('[data-pgd]').forEach(b=>b.onclick=async()=>{ const i=+b.dataset.pgd; const ok=await MTB.confirm(T('deletePageQ',{n:pages[i].name})); if(ok) MTB.app.deletePage(i); });
+  $('#pgAdd').onclick = async()=>{
+    const v = await MTB.choose(T('addPage'), T('addPageHow'), [{label:T('pageBlank'),value:'blank',primary:true},{label:T('pageCopy'),value:'copy'},{label:T('cancel'),value:null}]);
+    if(!v) return; const name = await MTB.ask(T('addPage'), T('pageName'), v==='copy'?pages[curI].name+' 2':(L()?'About':'من إحنا'));
+    if(name && name.trim()) MTB.app.addPage(name.trim(), v);
+  };
   $('#pgWa').oninput = e=>{ pr.wa=e.target.value.replace(/[^\d]/g,''); if(pr.wa.length>=10){ d.querySelectorAll('a[href*="wa.me/"],form[action*="wa.me/"]').forEach(x=>{ const at=x.tagName==='FORM'?'action':'href'; x.setAttribute(at, x.getAttribute(at).replace(/wa\.me\/\d*/,'wa.me/'+pr.wa)); }); c.commitSoon('wa'); } MTB.app.dirty(); };
   $$('[data-lang]',el).forEach(b=>b.onclick=()=>{ d.documentElement.lang=b.dataset.lang; d.documentElement.dir=b.dataset.lang==='en'?'ltr':'rtl'; c.commit('lang'); P.page(); });
   $('#pgFloat').onchange = e=>{

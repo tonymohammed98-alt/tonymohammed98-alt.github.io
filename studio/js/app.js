@@ -151,6 +151,7 @@ app.dirty = function(){ $('#saveState').textContent=T('saving'); clearTimeout(sa
 app.saveNow = async function(){
   clearTimeout(saveT); const p=app.project; if(!p||!C.doc) return;
   p.html = C.serialize(); p.name = $('#projName').value.trim()||p.name;
+  if(p.pages && p.pages[p.cur||0]) p.pages[p.cur||0].html = p.html;
   try{ await MTB.store.saveProject(p); $('#saveState').textContent=T('saved'); }catch(e){ $('#saveState').textContent=''; MTB.toast(T('storageFull'),null,6000); }
 };
 app.saveVersion = async function(label){ await app.saveNow(); await MTB.store.addVersion(app.project.id, app.project.html, label||''); MTB.toast(T('saved')); };
@@ -240,12 +241,74 @@ app.importFile = function(){
   MTB.pickFile('.html,.htm,.json,text/html,application/json', async f=>{
     const text = await f.text();
     try{
-      if(/\.json$/i.test(f.name)){ const j=JSON.parse(text); if(j.kind!=='mtb-studio-project'||!j.html) throw 0; const p=await app.newProject({name:j.name||f.name, html:j.html, suggest:j.slug||'', wa:j.wa||'', source:{type:'file',foreign:!/id="mtb-base"/.test(j.html)}}); return app.open(p.id); }
+      if(/\.json$/i.test(f.name)){ const j=JSON.parse(text); if(j.kind!=='mtb-studio-project'||!j.html) throw 0; const p=await app.newProject({name:j.name||f.name, html:j.html, suggest:j.slug||'', wa:j.wa||'', pages:Array.isArray(j.pages)&&j.pages.length?j.pages:undefined, cur:0, source:{type:'file',foreign:!/id="mtb-base"/.test(j.html)}}); if(p.pages) { p.html=p.pages[0].html; await MTB.store.saveProject(p); } return app.open(p.id); }
       if(!/<html|<body|<!doctype/i.test(text)) throw 0;
       const p=await app.newProject({name:f.name.replace(/\.\w+$/,''), html:text, source:{type:'file',foreign:!/id="mtb-base"/.test(text)}}); app.open(p.id);
     }catch(e){ MTB.toast(T('fileBad')); }
   });
 };
+
+
+/* ---------- pages: one site can have several pages ---------- */
+app.pages = function(){
+  const p=app.project; if(!p) return [];
+  if(!p.pages || !p.pages.length){ p.pages=[{id:'home', name:T('homePage'), file:'index.html', html:p.html}]; p.cur=0; }
+  if(p.cur==null || !p.pages[p.cur]) p.cur=0;
+  return p.pages;
+};
+app.curPage = ()=>{ const ps=app.pages(); return ps[app.project.cur||0]; };
+app.switchPage = async function(i){
+  const p=app.project; const ps=app.pages(); if(!ps[i] || i===p.cur) return;
+  await app.saveNow(); p.cur=i; p.html=ps[i].html; await MTB.store.saveProject(p);
+  await app.load(p.html); MTB.toast(T('onPage',{n:ps[i].name}));
+};
+const navOf = d=>d.querySelector('header nav, .mtb-nav, nav');
+function addNavLink(html, file, name){
+  const d=new DOMParser().parseFromString(html,'text/html'); const nav=navOf(d); if(!nav) return html;
+  if([...nav.querySelectorAll('a')].some(a=>(a.getAttribute('href')||'')===file)) return html;
+  const model=nav.querySelector('a'); const a=d.createElement('a'); a.setAttribute('href',file); a.textContent=name; if(model && model.className) a.className=model.className;
+  (model && model.parentElement && model.parentElement.tagName==='LI') ? (()=>{ const li=d.createElement('li'); li.appendChild(a); model.parentElement.parentElement.appendChild(li); })() : nav.appendChild(a);
+  return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;
+}
+function removeNavLink(html, file){
+  const d=new DOMParser().parseFromString(html,'text/html'); let hit=false;
+  d.querySelectorAll('a[href="'+file+'"]').forEach(a=>{ const li=a.parentElement; if(li && li.tagName==='LI' && li.children.length===1) li.remove(); else a.remove(); hit=true; });
+  return hit ? '<!DOCTYPE html>\n'+d.documentElement.outerHTML : html;
+}
+app.addPage = async function(name, how){
+  const p=app.project; const ps=app.pages(); await app.saveNow();
+  let base=MTB.slugify(name)||'page'; if(base==='index') base='page';
+  let file=base+'.html', n=2; while(ps.some(x=>x.file===file)) file=base+'-'+(n++)+'.html';
+  const lang = (C.doc.documentElement.getAttribute('lang')||'ar').startsWith('en')?'en':'ar';
+  const d=new DOMParser().parseFromString(p.html,'text/html');
+  if(how!=='copy'){
+    const starter = MTB.sectionHtml('text', lang, p.wa) || `<section><h1>${MTB.esc(name)}</h1></section>`;
+    const main=d.querySelector('main');
+    if(main){ main.innerHTML=starter; }
+    else { [...d.body.children].forEach(ch=>{ if(!/^(HEADER|FOOTER|NAV|SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(ch.tagName) && !ch.classList.contains('mtb-float') && !ch.querySelector('header,nav')) ch.remove(); }); const m=d.createElement('main'); m.innerHTML=starter; const f=d.body.querySelector('footer'); f? f.before(m) : d.body.appendChild(m); }
+    const h=d.querySelector('main h1, main h2'); if(h) h.textContent=name;
+    if(!d.body.classList.contains('mtb')) d.querySelectorAll('main [data-mtb-section]').forEach(x=>x.classList.add('mtb'));
+  }
+  d.title = name + (d.title ? ' | '+d.title.split('|').pop().trim() : '');
+  let html='<!DOCTYPE html>\n'+d.documentElement.outerHTML;
+  ps.push({id:MTB.uid(), name, file, html});
+  ps.forEach(pg=>{ pg.html = addNavLink(pg.html, file, name); });
+  p.cur = ps.length-1; p.html = ps[p.cur].html;
+  await MTB.store.saveProject(p); await app.load(p.html);
+  if(how!=='copy' && C.doc && !C.doc.getElementById('mtb-base')){ MTB.ensureBase(); await app.saveNow(); }
+  MTB.toast(T('pageAdded'));
+};
+app.renamePage = async function(i, name){ const ps=app.pages(); if(!ps[i]||!name) return; await app.saveNow(); const old=ps[i].name; ps[i].name=name;
+  ps.forEach(pg=>{ const d=new DOMParser().parseFromString(pg.html,'text/html'); let hit=false; d.querySelectorAll('a[href="'+ps[i].file+'"]').forEach(a=>{ if(a.textContent.trim()===old){ a.textContent=name; hit=true; } }); if(hit) pg.html='<!DOCTYPE html>\n'+d.documentElement.outerHTML; });
+  app.project.html=ps[app.project.cur].html; await MTB.store.saveProject(app.project); await app.load(app.project.html); };
+app.deletePage = async function(i){
+  const p=app.project; const ps=app.pages(); if(i===0 || !ps[i]) return;
+  await app.saveNow(); const file=ps[i].file; ps.splice(i,1);
+  ps.forEach(pg=>{ pg.html=removeNavLink(pg.html, file); });
+  if(p.cur>=i) p.cur=Math.max(0,p.cur-1); p.html=ps[p.cur].html;
+  await MTB.store.saveProject(p); await app.load(p.html);
+};
+app.movePage = async function(i, dir){ const ps=app.pages(); const j=i+dir; if(i===0||j<=0||j>=ps.length) return; await app.saveNow(); const cur=ps[app.project.cur]; [ps[i],ps[j]]=[ps[j],ps[i]]; app.project.cur=ps.indexOf(cur); await MTB.store.saveProject(app.project); MTB.panels.refresh(); };
 
 /* ---------- views ---------- */
 app.refreshAll = function(){ MTB.inspector.render(); MTB.panels.refresh(); app.refreshTop(); };
@@ -327,7 +390,7 @@ async function init(){
   C.on('editend', ()=>{ $('#rich').hidden=true; });
   C.on('key', onKey);
   C.on('dropfile', async ({el,file})=>{ if(!/^image\//.test(file.type)) return; const src=await MTB.compress(file); if(el.tagName==='IMG') MTB.setImage(el,src); else { C.setStyle(el,'background-image',`url("${src}")`,true); C.setStyle(el,'background-size','cover',true); C.commit('bg'); } });
-  C.on('link', h=>MTB.toast((L()?'Link: ':'اللينك: ')+h));
+  C.on('link', h=>{ const ps=app.project&&app.project.pages; const i=ps?ps.findIndex(x=>x.file===h.split('#')[0]):-1; if(i>=0) return app.switchPage(i); MTB.toast((L()?'Link: ':'اللينك: ')+h); });
   C.on('tbar', a=>{ const el=C.sel; if(!el) return;
     if(a==='photo'){ if(el.tagName==='IMG') MTB.inspector.img(el,'upload'); else MTB.inspector.bg(el,'upload'); }
     else if(a==='add') app.setPanel('add');
