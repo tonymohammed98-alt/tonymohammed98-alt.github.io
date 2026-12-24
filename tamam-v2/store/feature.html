@@ -1,21 +1,52 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#0f1512}
-.fg{width:1024px;height:500px;position:relative;overflow:hidden;font-family:Cairo,sans-serif;color:#fff;
- background:radial-gradient(circle at 85% 20%,#3a9a72 0,transparent 45%),linear-gradient(135deg,#123d2d,#1d5c43 55%,#2c7a5a)}
-.txt{position:absolute;right:64px;top:92px;width:520px}
-.txt h1{margin:0;font-size:104px;line-height:1;font-weight:800}
-.txt p{margin:18px 0 0;font-size:34px;font-weight:600;opacity:.92;line-height:1.4}
-.txt .by{margin-top:26px;font-size:20px;opacity:.7;direction:ltr;text-align:right}
-.phone{position:absolute;left:70px;top:40px;width:250px;height:450px;border-radius:34px;background:#f3f5f4;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;border:6px solid #0c1f17}
+.fg{width:1024px;height:500px;position:relative;overflow:hidden;font-family:Cairo,sans-serif;color:#fff;background:#1d5c43}
+.fg:before,.fg:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.fg:before{width:420px;height:420px;right:-120px;top:-170px}
+.fg:after{width:300px;height:300px;left:300px;bottom:-190px;background:rgba(255,255,255,.05)}
+.dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.band{position:absolute;right:0;left:0;bottom:0;height:120px;background:#164a36}
+.txt{position:absolute;right:64px;top:64px;width:500px;z-index:2}
+.logo{display:flex;align-items:center;gap:16px}
+.logo img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.logo h1{margin:0;font-size:96px;line-height:1;font-weight:800}
+.txt p{margin:20px 0 0;font-size:32px;font-weight:700;line-height:1.4}
+.stats{position:absolute;right:64px;bottom:22px;display:flex;gap:12px;z-index:2}
+.st{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 18px;min-width:120px}
+.st b{display:block;font-size:30px;line-height:1.1}
+.st span{font-size:16px;opacity:.85}
+.st i{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}
+.st i:after{content:"";display:block;height:100%;width:var(--w);background:#f5c542;border-radius:5px}
+.by{position:absolute;left:28px;bottom:16px;font-size:16px;opacity:.7;direction:ltr;z-index:2}
+.phone{position:absolute;width:230px;height:414px;border-radius:32px;background:#f3f5f4;box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden;border:6px solid #0c1f17;z-index:3}
 .phone img{width:100%;display:block}
-.chip{position:absolute;left:300px;top:300px;background:#fff;color:#1d5c43;border-radius:18px;padding:12px 18px;font-size:22px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.chip2{position:absolute;left:330px;top:130px;background:#f5c542;color:#3a2a00;border-radius:18px;padding:10px 16px;font-size:20px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.p1{left:190px;top:34px}
+.p2{left:40px;top:70px;transform:rotate(-6deg);z-index:2;opacity:.97}
+.chip{position:absolute;border-radius:16px;padding:10px 16px;font-size:20px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:4}
+.crown{left:362px;top:76px;background:#f5c542;color:#3a2a00}
+.fire{left:370px;top:330px;background:#fff;color:#1d5c43}
+.plus{left:20px;top:40px;background:#1a8457;color:#fff;border:2px solid rgba(255,255,255,.5)}
 </style></head><body>
 <div class="fg">
-  <div class="phone"><img src="../screens/manager.png" alt=""></div>
-  <div class="chip2">🔥 9 أيام ورا بعض</div>
-  <div class="chip">✓✓ شافها نور، يوسف</div>
-  <div class="txt"><h1>تمام</h1><p>مهام التيم اليومية والأسبوعية، للمدير والليدرز، في مكان واحد</p><div class="by">by Mohamed Tony · MT Bokra</div></div>
+  <div class="dot" style="width:18px;height:18px;right:560px;top:60px"></div>
+  <div class="dot" style="width:10px;height:10px;right:520px;top:240px"></div>
+  <div class="dot" style="width:26px;height:26px;right:40px;top:300px"></div>
+  <div class="band"></div>
+  <div class="phone p2"><img src="../screens/leader.png" alt=""></div>
+  <div class="phone p1"><img src="../screens/manager.png" alt=""></div>
+  <div class="chip crown">👑 نجم الأسبوع</div>
+  <div class="chip fire">🔥 7 أيام ورا بعض</div>
+  <div class="chip plus">✓ +1</div>
+  <div class="txt">
+    <div class="logo"><img src="../icons/icon-192.png" alt=""><h1>تمام</h1></div>
+    <p>مهام التيم اليومية والأسبوعية، للمدير والليدرز، في مكان واحد</p>
+  </div>
+  <div class="stats">
+    <div class="st" style="--w:44%"><b>44%</b><span>خلصان النهارده</span><i></i></div>
+    <div class="st" style="--w:100%"><b>5</b><span>في التيم</span><i></i></div>
+  </div>
+  <div class="by">by Mohamed Tony · MT Bokra</div>
 </div></body></html>
