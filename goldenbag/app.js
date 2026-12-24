@@ -15,10 +15,23 @@ function shell(){
  $$('[data-wa]').forEach(a=>{a.href=hi;a.target='_blank';a.rel='noopener'});
  $$('[data-ig]').forEach(a=>{a.href='https://www.instagram.com/'+s.instagram+'/';a.target='_blank';a.rel='noopener'});
  $$('[data-addr]').forEach(e=>e.textContent=T(s.address,'Americana Plaza, Sheikh Zayed. Opposite Costa Coffee, next to the cinema.'));
- if(S.lang==='en')$$('.map iframe').forEach(f=>{f.src=f.src.replace('hl=ar','hl=en');f.title='Map of Americana Plaza, Sheikh Zayed'});
+ if(S.lang==='en')$$('.map iframe[src*="hl=ar"]').forEach(f=>{f.src=f.src.replace('hl=ar','hl=en');f.title='Map of Americana Plaza, Sheikh Zayed'});
+ own(s);
  $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
  if(S.test&&!$('.testbar')){const b=document.createElement('p');b.className='testbar';b.textContent=T('وضع التجربة: مفيش طلب هيتسجل ولا هيتبعت.','Test mode: no order is saved or sent.');document.body.prepend(b)}
  counts();
+}
+/* wording and customer pictures the shop changes from its admin page; anything left alone keeps the design's own words */
+function own(s){
+ const seed=window.GB_DEFAULT,D=S.data,en=S.lang==='en',changed=JSON.stringify(D.announcements)!==JSON.stringify(seed.announcements),lines=en?s.noteEn:changed?D.announcements:null;
+ if(lines&&lines.length)$$('.note').forEach(n=>{n.innerHTML=lines.slice(0,3).map(l=>`<span>${esc(l)}</span>`).join('')});
+ if(page!=='home')return;
+ const h=en?s.titleEn:s.titleAr,p=en?s.textEn:s.textAr;if(h)$('#h').textContent=h;if(p)$('#h+p').textContent=p;
+ const L=D.reviews||[],ul=$('.said');
+ $$('li',ul).forEach(li=>{const b=$('[data-zoom^="img/r"]',li);if(b)li.hidden=!L.includes(b.dataset.zoom.replace('.webp','.jpg'))});
+ const more=L.filter(x=>!seed.reviews.includes(x)&&/^(data:image|https:)/.test(x)).slice(0,8),word=T('رسالة عميلة','A customer message');
+ let box=$('.shots');if(!box&&more.length){box=document.createElement('div');box.className='shots';ul.after(box)}
+ if(box)box.innerHTML=more.map(x=>`<button type="button" data-zoom="${esc(x)}" data-alt="${word}"><img src="${esc(x)}" alt="${word}" loading="lazy"></button>`).join('');
 }
 function counts(){const n=S.count(),f=S.favs().length;$$('[data-count=cart]').forEach(e=>{e.textContent=n||'';e.hidden=!n});$$('[data-count=fav]').forEach(e=>{e.textContent=f||'';e.hidden=!f})}
 document.addEventListener('cart',counts);

@@ -179,3 +179,4 @@ fieldset{border:0;padding:0;margin-bottom:26px;min-width:0}legend{font:500 21px/
 /* labels hidden for sight stay inside their own scroller, and Arabic letters fit the drop-down */
 .chips,.dots,.dot,.chip{position:relative}select{padding-block:4px;line-height:1.9}
 .none .b{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.shots{display:flex;gap:12px;overflow-x:auto;margin-top:22px;padding-bottom:6px}.shots button{flex:none;padding:0;border:0;background:none}.shots img{height:190px;width:auto;border-radius:var(--r)}

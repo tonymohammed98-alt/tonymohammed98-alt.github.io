@@ -28,12 +28,12 @@ const S={
   const src=same?`img/${p.id}.webp`:(/^(data:|https?:)/.test(p.img)?p.img:'../gold1/'+p.img);
   const ownText=!seed||seed.desc!==p.desc;
   return {id:p.id,raw:p,cat:p.cat,catName:S.T(...(CATS[p.cat]||['',''])),
-   name:S.T(p.name,name),nameAr:p.name,nameEn:l.en||'',
-   desc:ownText?(p.desc||''):S.T(l.d||p.desc,l.dEn),
+   name:S.T(p.name,p.en||name),nameAr:p.name,nameEn:p.en||l.en||'',
+   desc:ownText?S.T(p.desc||'',p.descEn):S.T(l.d||p.desc,p.descEn||l.dEn),
    price:p.price||null,old:p.old&&p.price&&p.old>p.price?p.old:null,sold:!!p.soldout,badge:p.badge,featured:!!p.featured,
    code:p.code,size:p.size,material:p.material,colorsText:p.colors,
    photo:src,cut:same&&l.cut?{src:`img/${p.id}-cut.webp`,s:`img/${p.id}-cut-s.webp`,w:l.cut[0],h:l.cut[1],z:l.z||.8}:null,
-   colors:l.c&&same?l.c:guess(p.name),url:seed?`bag/${p.id}.html`:`bag.html?id=${encodeURIComponent(p.id)}`}},
+   colors:p.tone&&p.tone.length?p.tone:l.c&&same?l.c:guess(p.name),url:seed?`bag/${p.id}.html`:`bag.html?id=${encodeURIComponent(p.id)}`}},
  bundles(){return (S.data.bundles||[]).filter(b=>b.active).map(b=>{const m=/p\d+/.exec(b.img||'');return {id:'bundle:'+b.id,name:S.T(b.title,BUN[b.id]&&BUN[b.id][0]),items:S.T(b.items,BUN[b.id]&&BUN[b.id][1]),price:b.price||null,photo:/^(data:|https?:)/.test(b.img)?b.img:m&&LOOK[m[0]]?`img/${m[0]}.webp`:'../gold1/'+b.img,raw:b,nameAr:'طقم: '+b.title}})},
  /* offers the shop typed itself; the sample offers the first site shipped with are not confirmed, so they stay out */
  offers(){const s=new Set(SEED.offers.map(o=>o.title+o.text));return (S.data.offers||[]).filter(o=>o.active&&!s.has(o.title+o.text))},
