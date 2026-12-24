@@ -135,3 +135,5 @@ html[data-dark="1"] .btn{color:#0b1512}
   .kpi b{font-size:25px}
   .hide-s{display:none}
 }
+.grid2>*{min-width:0}
+html,body{overflow-x:hidden}
