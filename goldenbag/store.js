@@ -19,7 +19,8 @@ const S={
  T(ar,en){return S.lang==='en'&&en?en:ar},
  esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))},
  money(n){const v=Number(n).toLocaleString('en-US');return S.lang==='en'?'EGP '+v:v+' ج.م'},
- wa(text){return 'https://wa.me/'+String(S.data.settings.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(text)},
+ /* the sample view (?test=1) writes to MT Bokra; the shop's own link writes to the shop */
+ wa(text){return 'https://wa.me/'+(S.test?'201008702744':String(S.data.settings.whatsapp).replace(/\D/g,''))+'?text='+encodeURIComponent((S.test?S.T('من المتجر التجريبي على موقع MT Bokra:','From the sample store on the MT Bokra website:')+'\n':'')+text)},
  products(){return S.data.products.filter(p=>!p.hidden).map(S.view)},
  product(id){const p=S.data.products.find(x=>x.id===id);return p&&S.view(p)},
  /* one product, ready to show */

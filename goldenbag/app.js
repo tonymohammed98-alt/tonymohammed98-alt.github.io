@@ -12,13 +12,13 @@ function shell(){
  if(S.lang==='en'){$$('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en});$$('[data-en-label]').forEach(e=>e.setAttribute('aria-label',e.dataset.enLabel));$$('[data-en-ph]').forEach(e=>e.placeholder=e.dataset.enPh);const t=document.body.dataset.titleEn;if(t)document.title=t}
  $$('.lang').forEach(b=>{b.textContent=S.lang==='en'?'عربي':'English';b.lang=S.lang==='en'?'ar':'en';b.onclick=()=>S.setLang(S.lang==='en'?'ar':'en')});
  const s=S.data.settings, hi=S.wa(T('السلام عليكم، عايزة أسأل عن الشنط','Hello, I have a question about your bags'));
- $$('[data-wa]').forEach(a=>{a.href=hi;a.target='_blank';a.rel='noopener'});
+ $$('[data-wa]').forEach(a=>{a.href=hi;a.target='_blank';a.rel='noopener';const n=S.test&&a.querySelector('bdi');if(n)n.textContent='0100 870 2744'});
  $$('[data-ig]').forEach(a=>{a.href='https://www.instagram.com/'+s.instagram+'/';a.target='_blank';a.rel='noopener'});
  $$('[data-addr]').forEach(e=>e.textContent=T(s.address,'Americana Plaza, Sheikh Zayed. Opposite Costa Coffee, next to the cinema.'));
  if(S.lang==='en')$$('.map iframe[src*="hl=ar"]').forEach(f=>{f.src=f.src.replace('hl=ar','hl=en');f.title='Map of Americana Plaza, Sheikh Zayed'});
  own(s);
  $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
- if(S.test&&!$('.testbar')){const b=document.createElement('p');b.className='testbar';b.textContent=T('وضع التجربة: مفيش طلب هيتسجل ولا هيتبعت.','Test mode: no order is saved or sent.');document.body.prepend(b)}
+ if(S.test&&!$('.testbar')){const b=document.createElement('p');b.className='testbar';b.textContent=T('نموذج من MT Bokra: مفيش طلب هيتسجل، وواتساب هنا بيوصل لـ MT Bokra مش للمحل.','Sample by MT Bokra: no order is saved, and WhatsApp here reaches MT Bokra, not the shop.');document.body.prepend(b)}
  counts();
 }
 /* wording and customer pictures the shop changes from its admin page; anything left alone keeps the design's own words */
