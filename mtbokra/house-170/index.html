@@ -27,9 +27,10 @@ nav input{width:100px;accent-color:var(--acc)}
 .pad{position:absolute;bottom:14px;width:52px;height:52px;border-radius:50%;border:none;background:rgba(255,255,255,.9);color:#2c2621;font-size:22px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 footer{padding:0 max(4vw,12px) 26px;color:var(--mute);font-size:13px}
 </style>
+<style>.mtb{display:flex;gap:8px;pointer-events:auto;font-size:14.5px;line-height:1.3}.mtb a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:6px;text-decoration:none;font-weight:600;background:#0e1830;color:#fff;box-shadow:0 2px 12px #0004}.mtb a+a{background:#f2963c;color:#170c02}.mtb a:focus-visible{outline:3px solid #fff;outline-offset:2px}.mtb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6}[dir=ltr] .mtb svg{scale:-1 1}@media(max-width:400px){.mtb{gap:6px;font-size:14px}.mtb a{padding:0 10px}}.mtb{flex-basis:100%;margin-top:6px}</style>
 </head>
 <body>
-<header><h1>بيت 170 م² — جولة 3D</h1><span class="by">Design concept by Mohamed Tony · MT Bokra</span></header>
+<header><h1>بيت 170 م² — جولة 3D</h1><span class="by">Design concept by Mohamed Tony · MT Bokra</span><div class="mtb" id="mtb"><a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span></span></a><a><span></span></a></div></header>
 <nav id="nav">
 <button data-r="0" class="on">نظرة عامة</button>
 <button data-r="1">غرفة نوم 1</button>
@@ -120,5 +121,6 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
  if(HD&&walk)composer.render();else R.render(scene,cam);requestAnimationFrame(loop);}
 goRoom(0);requestAnimationFrame(loop);
 </script>
+<script>(function(){var W={"ar": ["MT Bokra", "اطلب زيه", "../../#homes", "أهلاً MT Bokra، شفت «بيت 170 متر» على الموقع ونفسي في حاجة زي كده."], "en": ["MT Bokra", "I want one like this", "../../en.html#homes", "Hi MT Bokra, I saw the 170 m² house on your site and I want one like this."]},d=document.documentElement,a=document.querySelectorAll('#mtb a');function set(){var w=W[d.lang==='en'?'en':'ar'];a[0].href=w[2];a[0].lastChild.textContent=w[0];a[0].setAttribute('aria-label',d.lang==='en'?'Back to MT Bokra':'ارجع لموقع MT Bokra');a[1].href='https://wa.me/201008702744?text='+encodeURIComponent(w[3]);a[1].lastChild.textContent=w[1]}set();new MutationObserver(set).observe(d,{attributes:true,attributeFilter:['lang']})})()</script>
 </body>
 </html>
