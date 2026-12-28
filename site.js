@@ -150,7 +150,19 @@ if (shop) {
   shop.addEventListener('input', name); name();
 }
 
-// 7. On phones, a way to the prices stays in reach, but never over the order form or a video
+// 7. The sample store: one outfit colour, one screen
+const wear = $('#wear');
+if (wear) {
+  const phone = $('#gb'), box = $('#sample'), all = $$('button', wear), src = (c) => `img/gb-${c}-${ar ? 'ar' : 'en'}.webp`;
+  const load = () => all.forEach((b) => { new Image().src = src(b.dataset.c); });
+  new IntersectionObserver((s, o) => { if (s[0].isIntersecting) { o.disconnect(); load(); } }).observe(wear);
+  wear.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    all.forEach((x) => x.setAttribute('aria-pressed', x === b)); phone.src = src(b.dataset.c); box.dataset.c = b.dataset.c;
+  });
+}
+
+// 8. On phones, a way to the prices stays in reach, but never over the order form or a video
 const bottom = $('#dock');
 if (bottom) {
   const hide = ['#order', '#videos', '#contact'].map((s) => $(s));

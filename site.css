@@ -162,4 +162,18 @@ html:not(.js) .hero{height:auto}html:not(.js) .pin{position:static;height:auto}h
  .videos .two{grid-template-columns:.8fr 1.2fr}.arch{width:100%;max-width:460px}.reels{padding-top:72px}
  .phone{width:320px}.dock{display:none}.foot{padding-bottom:60px}
 }
+/* sample store: the section wears the outfit colour */
+.sample{--w:#2f4b78;background:var(--w);color:#fff;padding-block:clamp(56px,8vw,112px);transition:background-color .5s var(--ease)}
+.sample[data-c=black]{--w:#1b1719}.sample[data-c=red]{--w:#6e0d13}.sample[data-c=camel]{--w:#7d5025}
+.sample .wrap{display:grid;gap:34px}.sample .fine{color:#ffffffd9;margin-top:18px;max-width:38em}
+.wear{display:none;gap:10px;margin-top:24px}.js .wear{display:flex}
+.wear button{flex:1;max-width:92px;min-height:44px;padding:0 0 8px;background:none;border:0;color:inherit;font:400 1rem/1.4 Readex,sans-serif;cursor:pointer;border-bottom:3px solid transparent}
+.wear img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:8px;border-radius:4px;transition:transform .16s var(--ease)}.wear button:active img{transform:scale(.96)}
+.wear button[aria-pressed=true]{font-weight:600;border-color:var(--copper)}.wear button[aria-pressed=true] img{outline:3px solid #fff;outline-offset:-3px}
+.sample :focus-visible{outline-color:#fff}
+.hand{margin-inline:auto;width:min(330px,82vw);text-align:center}.hand div{border:9px solid #0b0a0c;border-radius:40px;overflow:hidden;background:#fff;box-shadow:0 26px 60px #0006}.hand img{width:100%}
+.hand figcaption{margin-top:16px;font-weight:600}
+.can{display:grid;gap:26px}.can ul{padding-inline-start:20px;margin-top:8px}.can li{padding-block:4px}.go2{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(min-width:900px){.sample .wrap{grid-template-columns:1fr 372px;column-gap:clamp(40px,7vw,110px);row-gap:44px;grid-template-rows:auto 1fr}.hand{grid-column:2;grid-row:1/3;width:372px}.can{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.go2 .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.hero{height:150svh}}
