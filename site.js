@@ -27,6 +27,23 @@ $('#lang').addEventListener('click', (e) => {
   if (here && here.id !== 'top') e.currentTarget.hash = here.id;
 });
 
+// The change button: green marble, burgundy and travertine, black and white marble. The choice is remembered.
+const root = document.documentElement, lookBtn = $('#look'), said = $('#lookname');
+const LOOK = { 1: ar ? 'رخام أخضر ونحاس' : 'Green marble and brass', 2: ar ? 'نبيتي وترافرتين' : 'Burgundy and travertine', 3: ar ? 'رخام أبيض وأسود' : 'Black and white marble' };
+const tint = () => { $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue($('.hero') ? '--paper' : '--barbg').trim(); };
+let quiet = 0, busy = false;
+tint();
+lookBtn.addEventListener('click', async () => {
+  if (busy) return; busy = true;
+  const k = String(root.dataset.look % 3 + 1), n = ['brass', 'wine', 'black'][k - 1];
+  const files = [`t-${['green', 'trav', 'white'][k - 1]}`]; if ($('.ink')) files.push(`i-${n}${innerWidth <= 700 ? '-m' : ''}`);
+  await Promise.race([Promise.allSettled(files.map((f) => { const i = new Image(); i.src = `img/${f}.webp`; return i.decode(); })), new Promise((r) => setTimeout(r, 1500))]);
+  const put = () => { root.dataset.look = k; mtInk($('.ink')); tint(); dispatchEvent(new Event('look')); };
+  if (document.startViewTransition && !still) document.startViewTransition(put); else put();
+  try { localStorage.setItem('mtb-look', k); } catch {}
+  said.textContent = LOOK[k]; said.classList.add('on'); clearTimeout(quiet); quiet = setTimeout(() => said.classList.remove('on'), 1900); busy = false;
+});
+
 // 1. The house: three rooms light by themselves, scrolling lights the rest, a tap switches one, then night falls
 const hero = $('.hero');
 if (hero) {
@@ -60,6 +77,7 @@ if (hero) {
   });
   rove(polys); $('#house').addEventListener('pointerleave', () => { who.hidden = true; });
   calm(); document.fonts?.ready.then(calm); let wide = innerWidth;
+  addEventListener('look', () => { calm(); setTimeout(() => document.fonts?.ready.then(() => { calm(); paint(); }), 60); });
   addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; calm(); } paint(); });
   onScroll.push(() => paint()); paint();
   ['entry', 'living', 'master'].forEach((r, i) => setTimeout(() => { auto.add(r); paint(); }, still ? 0 : 700 + i * 550));
