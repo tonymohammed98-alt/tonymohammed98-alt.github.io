@@ -17,7 +17,7 @@ body{margin:0;background:#07323c;color:#fff5ee;font:500 22px/1.5 Markazi,"Geeza 
 #home{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;text-align:center;background:linear-gradient(#052a33,#0c4a57 55%,#1c6f7a);transition:opacity .7s 1.1s}
 #home header{position:relative;z-index:2;padding:clamp(26px,6vh,64px) 20px 0}
 h1{margin:0;font:700 clamp(38px,11.5vw,66px)/1.5 Ruqaa,"Geeza Pro",serif;text-wrap:balance}
-p{margin:0}
+p{margin:0}.to{font-size:clamp(21px,5.800vw,26px);color:#f5c6c2}header h1{font-size:clamp(38px,min(12.500vw,7.500vh),64px);line-height:1.4}.say{font-size:clamp(20px,min(5.900vw,3.100vh),27px);line-height:1.4;font-weight:600}.two{margin-top:6px;color:#ffdf9f}
 form{position:relative;z-index:2;margin:14px auto 0;padding:0 20px;width:100%;max-width:380px}
 .code{position:relative;direction:ltr;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .code i{height:54px;border-radius:10px;background:#07323c;box-shadow:inset 0 0 0 2px #3c8b8e;display:grid;place-items:center}
@@ -46,14 +46,15 @@ form{position:relative;z-index:2;margin:14px auto 0;padding:0 20px;width:100%;ma
 @keyframes fall{to{transform:translate3d(var(--x),112vh,0)}}
 .typing#home header{padding-top:8px}.typing h1{font-size:30px;line-height:1.35}.typing header p{display:none}.typing form{margin-top:0}.typing .code{margin-top:4px}.typing .code i{height:46px}.typing #msg{margin-top:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.f{display:none}}
-</style>
+.xl{position:absolute;inset:0 0 auto;height:44px;z-index:3;pointer-events:none;direction:ltr}.xl svg{display:block;width:100%;height:100%;overflow:visible}.xb{animation:xtw 2.2s ease-in-out infinite}@keyframes xtw{0%,100%{opacity:1}50%{opacity:.35}}
+#home header{padding-top:clamp(48px,6.500vh,76px)}.typing .xl{height:34px;opacity:.9}.typing#home header{padding-top:34px}</style>
 </head>
 <body>
 <div id="home">
- <header><h1>البيت ده فيه هدية</h1><p>كل رقم بينوّر شباك. نوّريهم كلهم والباب هيفتح.</p></header>
+ <header><p class="to">إلى من له قلبي ينبض</p><h1>حبيبتي سارة</h1><p class="say">افتحي البيت، ادخلي برجلك اليمين<br>استبشارًا ببيتنا</p><p class="say two">البيت ده أول واحد في واحد<br>ندخل فيه أنا وانتي، نجيب كمان واحد</p></header>
  <form id="f" autocomplete="off">
   <div class="code"><input id="c" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="الرقم السري، ٦ أرقام" aria-describedby="msg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <p id="msg" role="status">اكتبي الرقم السري</p>
+  <p id="msg" role="status">اكتبي الرقم السري، وكل رقم ينوّر شباك</p>
  </form>
  <div id="scene"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
   <defs>
@@ -61,31 +62,45 @@ form{position:relative;z-index:2;margin:14px auto 0;padding:0 20px;width:100%;ma
    <linearGradient id="r" x2="1" y2="1"><stop stop-color="#d42a3a"/><stop offset="1" stop-color="#b11a2b"/></linearGradient>
    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0c4" stop-opacity=".9"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></linearGradient>
    <radialGradient id="g"><stop stop-color="#ffd98f"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient>
-   <g id="t"><path d="M0-52 17-18H9L22 6H-22L-9-18H-17Z" fill="#25604f"/><path d="M0-52 17-18H9L22 6H0Z" fill="#1b4a3d"/><rect x="-4" y="6" width="8" height="10" fill="#6d4630"/></g>
   </defs>
-  <use href="#t" transform="translate(48 350) scale(1.700)"/><use href="#t" transform="translate(356 352) scale(1.250)"/>
   <path d="M262 34H288V128L262 104Z" fill="#c21f30"/><path d="M256 28h38v12h-38z" fill="#fff5ee"/>
   <path d="M296 164 320 156V360L296 372Z" fill="#8d1424"/>
   <rect x="104" y="150" width="192" height="222" fill="url(#r)"/>
   <path d="M104 156 200 66 296 156Z" fill="#7a1222"/>
   <use href="#h" transform="translate(200 122) scale(2.200)" fill="#ffd98f"/>
   <path d="M200 42 78 154C78 172 100 172 102 158 106 170 126 168 126 152 136 156 148 146 146 134 158 134 168 124 164 112 178 110 190 100 200 84 210 100 222 110 236 112 232 124 242 134 254 134 252 146 264 156 274 152 274 168 294 170 298 158 300 172 322 172 322 154Z" fill="#f5c6c2"/>
-  <g id="wins"></g>
+  <path d="M88 143 200 40 312 143" fill="none" stroke="#fff5ee" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><g id="wins"></g>
   <path d="M104 266H296" stroke="#fff5ee" stroke-width="3" stroke-dasharray=".1 7.350" stroke-linecap="round"/>
   <path d="M170 372V312a30 30 0 0 1 60 0V372Z" fill="#fff5ee"/><path d="M176 372V313a24 24 0 0 1 48 0V372Z" fill="#fff0c4"/>
   <path id="beam" d="M176 366H224L300 420H100Z" fill="url(#b)"/>
-  <g id="door"><path d="M176 372V313a24 24 0 0 1 48 0V372Z" fill="#25604f"/><g id="knob"><use href="#h" transform="translate(200 330) scale(1.250)" fill="#ffd98f"/></g></g>
+  <g id="door"><path d="M176 372V313a24 24 0 0 1 48 0V372Z" fill="#25604f"/><circle cx="200" cy="331" r="16" fill="none" stroke="#3f8f73" stroke-width="7"/><circle cx="200" cy="331" r="16" fill="none" stroke="#e23347" stroke-width="4" stroke-dasharray=".1 12.500" stroke-linecap="round"/><g id="knob"><use href="#h" transform="translate(200 332) scale(.85)" fill="#ffd98f"/></g></g>
   <path d="M-600 372C-300 360-60 374 104 370S330 362 430 372 800 366 1000 372V480H-600Z" fill="#fff5ee"/>
+  <g transform="translate(66 382) scale(1.1)"><rect x="-22" y="-30" width="44" height="34" fill="#2d7460"/><rect x="-25" y="-38" width="50" height="11" rx="2" fill="#2d7460"/><rect x="-25" y="-28" width="50" height="3" fill="#07323c" opacity=".25"/><rect x="-4" y="-38" width="8" height="42" fill="#ffd98f"/><path d="M0-38C-16-58-24-40 0-38 24-40 16-58 0-38Z" fill="none" stroke="#ffd98f" stroke-width="5" stroke-linejoin="round"/></g><g transform="translate(352 384) scale(0.95)"><rect x="-22" y="-30" width="44" height="34" fill="#f5c6c2"/><rect x="-25" y="-38" width="50" height="11" rx="2" fill="#f5c6c2"/><rect x="-25" y="-28" width="50" height="3" fill="#07323c" opacity=".25"/><rect x="-4" y="-38" width="8" height="42" fill="#c21f30"/><path d="M0-38C-16-58-24-40 0-38 24-40 16-58 0-38Z" fill="none" stroke="#c21f30" stroke-width="5" stroke-linejoin="round"/></g><g transform="translate(28 386) scale(0.7)"><rect x="-22" y="-30" width="44" height="34" fill="#c21f30"/><rect x="-25" y="-38" width="50" height="11" rx="2" fill="#c21f30"/><rect x="-25" y="-28" width="50" height="3" fill="#07323c" opacity=".25"/><rect x="-4" y="-38" width="8" height="42" fill="#fff5ee"/><path d="M0-38C-16-58-24-40 0-38 24-40 16-58 0-38Z" fill="none" stroke="#fff5ee" stroke-width="5" stroke-linejoin="round"/></g>
   <path d="M176 371h48l26 29H150Z" fill="#ffd98f" opacity=".35"/>
  </svg></div>
 </div>
 <script id="lockjs">
 (()=>{
 const $=s=>document.querySelector(s),home=$('#home'),inp=$('#c'),msg=$('#msg'),dots=[...document.querySelectorAll('.code i')];
-const M={"salt": "rq7PCY1XcWEVtnljqQ/vYg==", "n": 1500000, "page": "a/75ef70618252.bin", "img": {"arch": "a/fb42c97d29d8.bin", "bday": "a/eec69f143a4f.bin", "child": "a/56b10e0c7ce9.bin", "door": "a/a9451609cfbe.bin", "e1": "a/7d003d6d1d71.bin", "e2": "a/1394deb17271.bin", "e3": "a/13e73e56b10c.bin", "e4": "a/db09d0aabbdd.bin", "film-extra": "a/0e865c5670f7.bin", "film-voice": "a/5dc6ff734750.bin", "film": "a/c6fd9f855dc0.bin", "flower": "a/23210db6418f.bin", "hall1": "a/e8516c7d7754.bin", "hall2": "a/3d3fd03888f2.bin", "houses": "a/562bbde3a80b.bin", "us1": "a/0e80c29322d6.bin", "us2": "a/edaf4df2889c.bin", "us3": "a/baec6abf8341.bin", "us4": "a/3c614dcf97ad.bin", "us5": "a/2da199082d98.bin", "us6": "a/c4c8dc69537d.bin", "us8": "a/8044dc627a3e.bin", "w1": "a/b93ddf03bf57.bin", "w2": "a/0caf06b33e28.bin", "w3": "a/d9453be5cd7a.bin", "w4": "a/28c552b6a6a7.bin", "w5": "a/6beebaac759b.bin", "w6": "a/4c44ee004a86.bin", "w7": "a/d6d4d206949f.bin", "w8": "a/a10c09b8c771.bin"}, "film": {"video.mp4": "a/2e28baec3f4b.bin", "film-voice.mp4": "a/e9c52130c2a1.bin", "film-extra.mp4": "a/e49e9f489011.bin"}};
+const M={"salt": "rq7PCY1XcWEVtnljqQ/vYg==", "n": 1500000, "page": "a/ea59fd2c0f2d.bin", "img": {"arch": "a/fb42c97d29d8.bin", "bday": "a/eec69f143a4f.bin", "child": "a/56b10e0c7ce9.bin", "door": "a/a9451609cfbe.bin", "e1": "a/7d003d6d1d71.bin", "e2": "a/1394deb17271.bin", "e3": "a/13e73e56b10c.bin", "e4": "a/db09d0aabbdd.bin", "film-extra": "a/0e865c5670f7.bin", "film-voice": "a/5dc6ff734750.bin", "film": "a/c6fd9f855dc0.bin", "flower": "a/23210db6418f.bin", "hall1": "a/e8516c7d7754.bin", "hall2": "a/3d3fd03888f2.bin", "houses": "a/562bbde3a80b.bin", "us1": "a/0e80c29322d6.bin", "us2": "a/edaf4df2889c.bin", "us3": "a/baec6abf8341.bin", "us4": "a/3c614dcf97ad.bin", "us5": "a/2da199082d98.bin", "us6": "a/c4c8dc69537d.bin", "us8": "a/8044dc627a3e.bin", "w1": "a/b93ddf03bf57.bin", "w2": "a/0caf06b33e28.bin", "w3": "a/d9453be5cd7a.bin", "w4": "a/28c552b6a6a7.bin", "w5": "a/6beebaac759b.bin", "w6": "a/4c44ee004a86.bin", "w7": "a/d6d4d206949f.bin", "w8": "a/a10c09b8c771.bin"}, "film": {"video.mp4": "a/2e28baec3f4b.bin", "film-voice.mp4": "a/e9c52130c2a1.bin", "film-extra.mp4": "a/e49e9f489011.bin"}};
 $('#wins').innerHTML=[0,1,2,3,4,5].map(i=>{const x=138+i%3*62,y=190+(i/3|0)*50+(i>2?4:0);return`<g class="w" transform="translate(${x} ${y})"><circle class="ray" r="34" fill="url(#g)"/><path d="M-17 19V-5A17 17 0 0 1 17-5V19Z" fill="#fff5ee"/><path class="pane" d="M-13 15V-5A13 13 0 0 1 13-5V15Z"/><path d="M0-18V15M-13 1H13" stroke="#fff5ee" stroke-width="2.500"/></g>`}).join('');
 const wins=[...document.querySelectorAll('.w')];
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<20;i++){const f=document.createElement('i'),s=3+i%4*1.5;f.className='f';f.style.cssText=`left:${(i*37+11)%100}%;width:${s}px;height:${s}px;opacity:${.35+i%3*.2};--x:${(i%5-2)*22}px;animation-duration:${9+i%6*2}s;animation-delay:${-i*1.7}s`;home.append(f)}
+function xsnow(z,stop){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const c=document.createElement('canvas'),x=c.getContext('2d');c.setAttribute('aria-hidden','true');c.className='xsnow';c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:'+z;document.body.append(c);
+ let W,H,last=0;const D=Math.min(devicePixelRatio||1,2),size=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};size();
+ const fl=Array.from({length:46},(_,i)=>({x:Math.random(),y:Math.random(),r:i%5?1.2+Math.random()*2.3:6+Math.random()*5,v:.35+Math.random()*.7,p:Math.random()*6,a:.5+Math.random()*.45,s:!(i%5)}));
+ const draw=t=>{if(!c.isConnected)return;requestAnimationFrame(draw);if(t-last<30)return;const k=Math.min((t-last)/16,4);last=t;x.clearRect(0,0,W,H);
+  if(document.hidden||stop&&stop())return;if(innerWidth!==W||innerHeight!==H)size();
+  x.fillStyle=x.strokeStyle='#fff';x.lineCap='round';
+  for(const f of fl){f.y+=f.v*k/H*(f.s?1.1:1.4);f.p+=.012*k;if(f.y>1.04){f.y=-.04;f.x=Math.random()}
+   const X=f.x*W+Math.sin(f.p)*16,Y=f.y*H;x.globalAlpha=f.a;
+   if(!f.s){x.beginPath();x.arc(X,Y,f.r,0,7);x.fill();continue}
+   x.save();x.translate(X,Y);x.rotate(f.p*.6);x.lineWidth=1.3;x.beginPath();for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.moveTo(0,0);x.lineTo(0,-f.r);x.moveTo(-f.r*.28,-f.r*.86);x.lineTo(0,-f.r*.58);x.lineTo(f.r*.28,-f.r*.86)}x.stroke();x.restore()}
+  x.globalAlpha=1};
+ requestAnimationFrame(draw)}
+function xlights(el){const n=9,S=['#e23347','#ffdf9f','#3fa07f','#f5c6c2'];let w='',b='';for(let i=0;i<n;i++){const a=i*50,m=a+25;w+=`M${a} 4Q${m} 34 ${a+50} 4`;for(const[t,k]of[[.25,0],[.75,1]]){const px=a+50*t,py=4+60*t*(1-t);const col=S[(i*2+k)%4];b+=`<g class="xb" style="animation-delay:${-((i*2+k)%5)*.45}s"><circle cx="${px}" cy="${py+12}" r="13" fill="${col}" opacity=".22"/><rect x="${px-2.5}" y="${py-1}" width="5" height="5" rx="1" fill="#143b30"/><path d="M${px} ${py+20}c-7-5-6-16 0-16s7 11 0 16Z" fill="${col}"/></g>`}}
+ const d=document.createElement('div');d.className='xl';d.setAttribute('aria-hidden','true');d.innerHTML=`<svg viewBox="0 0 450 44" preserveAspectRatio="xMidYMin slice"><path d="${w}" fill="none" stroke="#143b30" stroke-width="2.5"/>${b}</svg>`;el.prepend(d)}
+xsnow(1);xlights(home);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const draw=()=>{const n=inp.value.length;dots.forEach((d,i)=>{d.classList.toggle('on',i<n);d.classList.toggle('at',i===Math.min(n,5))});wins.forEach((w,i)=>w.classList.toggle('lit',i<n))};
 draw();
