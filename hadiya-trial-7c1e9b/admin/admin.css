@@ -55,16 +55,16 @@ body>#app>.err{color:var(--light)}
 /* inside one part */
 .row{background:var(--snow);color:var(--wine);border-radius:14px;padding:12px;margin-top:12px}
 .row .ph{display:flex;gap:12px;align-items:flex-start}
-.row .ph>img{flex:none;width:96px;height:120px;object-fit:cover;border-radius:6px;background:var(--pink)}
+.row .ph>img{flex:none;width:84px;height:106px;object-fit:cover;border-radius:6px;background:var(--pink)}
 .row .ph>div{flex:1}
 .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .acts .ib,.acts .tx{background:#f6dfd9;color:var(--wine);height:42px}
-.acts .tx{border-radius:10px;padding:0 14px;font-weight:600}
+.acts .tx{border-radius:10px;padding:0 11px;font-weight:600}
 .acts .x{margin-inline-start:auto}
 .add{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .add button{min-height:56px;border-radius:12px;border:2px dashed rgba(255,245,238,.55);font-weight:600}
-.cols{display:flex;gap:12px;margin-top:8px}
-.cols button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(122,18,34,.25)}
+.cols{display:flex;gap:10px;margin-top:8px}
+.cols button{flex:0 1 46px;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(122,18,34,.25)}
 .cols [aria-pressed=true]{box-shadow:0 0 0 3px var(--snow),0 0 0 6px var(--wine)}
 
 .bar{position:fixed;z-index:5;inset:auto 0 0;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:var(--deep);box-shadow:0 -8px 24px rgba(4,22,27,.5)}
@@ -75,11 +75,13 @@ body>#app>.err{color:var(--light)}
 .sheet iframe{flex:1;width:100%;border:0;background:var(--deep)}
 .sheet .foot{padding:10px 16px max(12px,env(safe-area-inset-bottom))}
 .ask{position:fixed;z-index:25;inset:0;display:grid;place-items:end center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));background:rgba(4,22,27,.72)}
+.ask:has(input){place-items:start center;padding-top:max(8vh,env(safe-area-inset-top))}
 .ask .card{width:100%;max-width:520px;display:grid;gap:12px;max-height:90vh;overflow:auto}
 .cut{flex:1;display:grid;place-items:center;overflow:hidden;padding:12px}
 .cut canvas{max-width:100%;max-height:100%;border-radius:50% 50% 6px 6px/37% 37% 4px 4px;box-shadow:0 0 0 7px var(--snow);touch-action:none;cursor:grab}
 .cut.flat canvas{border-radius:6px}
 input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+textarea::placeholder,input::placeholder{color:#8a6a66}
 progress{width:100%;height:12px;accent-color:var(--red)}
 .home{display:block;width:150px;margin:5vh auto 8px}
 @media(prefers-reduced-motion:no-preference){.sheet,.ask .card{animation:in .25s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{transform:translateY(24px)}}}
