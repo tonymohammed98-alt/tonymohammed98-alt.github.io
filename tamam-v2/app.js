@@ -419,7 +419,7 @@ const compOf = tk => S.comps.find(c => c.task_id === tk.id && c.period === perio
 const isDone = tk => !!compOf(tk);
 const isLate = tk => tk.type === 'once' && tk.due && tk.due < today() && !isDone(tk);
 const isSoon = tk => tk.type === 'once' && tk.due && tk.due >= today() && tk.due <= addDays(today(), 1) && !isDone(tk);
-const openNow = tk => tk.type !== 'once' || !isDone(tk) || (compOf(tk)?.done_at || '').slice(0, 10) === today();
+const openNow = tk => tk.type !== 'once' || !isDone(tk) || ymd(new Date(compOf(tk)?.done_at || 0)) === today();
 const sortT = l => l.slice().sort((a, b) => (b.starred ? 1 : 0) - (a.starred ? 1 : 0) || a.sort_order - b.sort_order);
 const todayList = l => sortT(l.filter(x => (x.type === 'daily' || x.type === 'once') && openNow(x)));
 const weekList = l => sortT(l.filter(x => x.type === 'weekly'));
@@ -528,10 +528,9 @@ function wireTasks(root) {
 }
 async function toggleTask(id) {
   const tk = S.tasks.find(x => x.id === id); if (!tk) return;
-  const per = periodOf(tk), was = isDone(tk);
+  const per = periodOf(tk), was = isDone(tk), before = !isMgr() && allDoneToday(); // read before the tick is added
   if (was) S.comps = S.comps.filter(c => !(c.task_id === id && c.period === per));
   else S.comps.push({ task_id: id, period: per, done_by: S.user.id, done_at: new Date().toISOString() });
-  const before = !isMgr() && allDoneToday();
   renderMain();
   if (!was) {
     const el = document.querySelector(`.swipe[data-id="${id}"] .task`); if (el) { el.classList.add('pop'); sparkle(el.querySelector('.check') || el); }

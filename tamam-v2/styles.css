@@ -243,8 +243,8 @@ main{padding:0 12px 30px}
 .sw-bg{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 18px;font-weight:800;font-size:13.5px;color:#fff;opacity:0;transition:opacity .15s}
 .sw-done{background:var(--accent);justify-content:flex-start;flex-direction:row}
 .sw-del{background:var(--bad);justify-content:flex-end}
-[dir=rtl] .sw-done{justify-content:flex-end;flex-direction:row-reverse}
-[dir=rtl] .sw-del{justify-content:flex-start;flex-direction:row-reverse}
+[dir=rtl] .sw-done{justify-content:flex-start;flex-direction:row-reverse}
+[dir=rtl] .sw-del{justify-content:flex-end;flex-direction:row-reverse}
 .sw-bg span{display:grid;place-items:center}.sw-bg svg{width:22px;height:22px}
 .swipe.to-done .sw-done,.swipe.to-del .sw-del{opacity:1}
 .swipe.armed .sw-bg span{transform:scale(1.25);transition:transform .15s}
