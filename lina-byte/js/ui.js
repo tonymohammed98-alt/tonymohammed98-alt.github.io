@@ -87,5 +87,5 @@ export class UI{
   curtain(on,l){const c=$('#curtain');if(on){c.querySelector('h1').textContent=l.text[lang()].title;c.querySelector('p').textContent=t('load');this.load(0);this.snd.play('whoosh',{gain:.4})}c.classList.toggle('on',on);if(on)this.hud(false)}
   load(k){const p=document.querySelector('#load path')||$('#curtain path');for(const q of[p,$('#curtain path')])q.style.strokeDashoffset=300*(1-Math.min(1,k))}
   ready(){document.body.classList.remove('loading');setTimeout(()=>$('#load').remove(),900)}
-  broke(e){($('#load p')||$('#curtain p')).textContent=lang()==='ar'?'اللعبة محتاجة متصفح أحدث أو جهاز بيشغّل الرسم ثلاثي الأبعاد.':'This game needs a newer browser with 3D drawing turned on.';console.error(e)}
+  broke(e){($('#load p')||$('#curtain p')).textContent=lang()==='ar'?'اللعبة محتاجة متصفح أحدث أو جهاز بيشغّل الرسم ثلاثي الأبعاد.':'This game needs a newer browser with 3D drawing turned on.';console.error(e);const m=document.createElement('small');m.dir='ltr';m.style.cssText='display:block;margin-top:1.2em;opacity:.55;font-size:.75em';m.textContent=String(e?.message||e).slice(0,140);($('#load')||$('#curtain')).append(m)}
 }
