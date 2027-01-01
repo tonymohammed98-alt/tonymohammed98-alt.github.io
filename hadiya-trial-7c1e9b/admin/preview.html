@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>معاينة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<style>html{background:#07323c}</style>
+</head>
+<body>
+<script>
+/* Filled only by admin.js, from the same phone. Opened alone it stays empty. */
+window.showPage=(html,gift,at)=>{
+ window.__gift=gift;
+ html=html.replace(/(src|data-img)="img\/([\w-]+)\.webp"/g,(m,a,n)=>`${a}="${gift.img[n]||''}"`).replace(/url\(fonts\//g,'url(../fonts/');
+ const d=new DOMParser().parseFromString(html,'text/html'),js=d.body.querySelector('script');js.remove();
+ document.head.append(...[...d.head.querySelectorAll('style')].map(s=>document.importNode(s,true)));
+ document.body.innerHTML=d.body.innerHTML;
+ const s=document.createElement('script');s.textContent=js.textContent;document.body.append(s);
+ if(at&&at!=='gift'){document.body.classList.add('open');document.body.classList.remove('shut');document.querySelector('#story').hidden=false;
+  const go=()=>{document.documentElement.style.scrollBehavior='auto';const e=document.getElementById(at);if(e)e.scrollIntoView()};go();setTimeout(go,350)}
+};
+window.showHome=idx=>{document.open();document.write(idx.replace('<head>','<head><base href="../">').replace('</head>','<style>form{pointer-events:none}</style></head>'));document.close()};
+</script>
+</body>
+</html>
