@@ -53,7 +53,9 @@ async function treeAt(commit){const c=await gh('/git/commits/'+commit),pick=(x,n
  let x=await gh('/git/trees/'+c.tree.sha);for(const p of DIR.split('/'))x=await gh('/git/trees/'+pick(x,p));
  const a=await gh('/git/trees/'+pick(x,'a')),files={};for(const f of a.tree)files['a/'+f.path]=f.sha;return{tree:c.tree.sha,idxSha:pick(x,'index.html'),files}}
 const headNow=async()=>(await gh('/git/ref/heads/'+BRANCH)).object.sha;
-async function bytes(name,files){try{const r=await fetch('../'+name);if(r.ok)return await r.arrayBuffer()}catch(e){}
+/* a file is read from the site only when the site already serves it: asking too early could leave a 'not found' behind for her */
+let served=new Set();async function seeSite(){served=new Set();try{const x=await(await fetch('../index.html?t='+Date.now(),{cache:'no-store'})).text(),m=readM(x).M;served=new Set([m.page,...Object.values(m.img),...Object.values(m.film)])}catch(e){}}
+async function bytes(name,files){if(served.has(name))try{const r=await fetch('../'+name);if(r.ok)return await r.arrayBuffer()}catch(e){}
  if(!files[name])throw new Say(t('ملف ناقص من الموقع.','A file is missing from the site.'));return gh('/git/blobs/'+files[name],{raw:true})}
 /* reads one version of the page: the live one, or an earlier one */
 async function readVersion(commit){const v=await treeAt(commit);v.idx=dec.decode(await gh('/git/blobs/'+v.idxSha,{raw:true}));v.M=readM(v.idx).M;v.key=await pageKey(me.code,v.M);
@@ -61,7 +63,7 @@ async function readVersion(commit){const v=await treeAt(commit);v.idx=dec.decode
 async function pictures(v){const url={};await Promise.all(Object.entries(v.M.img).map(async([n,f])=>{try{url[n]=S.byFile&&S.byFile[f]||URL.createObjectURL(new Blob([await open(v.key,await bytes(f,v.files))],{type:'image/webp'}));(S.byFile=S.byFile||{})[f]=url[n]}catch(e){if(e.net)throw e}}));return url}
 
 /* ---------- the page as something he can edit ---------- */
-const CSS='/*adm1*/.solo{margin:10px -12px 0}.solo img{border-radius:4px}.solo figcaption,.pair figcaption{padding:10px 8px 0;text-align:center}.pair>:last-child:nth-child(odd):not(:nth-child(1)){grid-column:1/-1}.adm .pair{grid-template-columns:1fr 1fr;margin-top:10px}.adm h2{margin-bottom:22px}.adm p+p,.adm .pair+p,.adm .solo+p,.adm .screen+p{margin-top:22px}.adm p+.pair,.adm p+.solo{margin-top:26px}.adm.c-snow{background:var(--snow);color:var(--wine)}.adm.c-pink{background:var(--pink);color:var(--wine)}.adm.c-teal{background:var(--teal)}.adm.c-deep{background:var(--deep)}.adm.c-red{background:var(--red)}.adm.c-wine{background:var(--wine)}';
+const CSS='/*adm1*/.solo{margin:10px -12px 0}.solo img{border-radius:4px}.solo figcaption,.pair figcaption{padding:10px 8px 0;text-align:center}.pair:has(figcaption){align-items:start}.pair>:last-child:nth-child(odd):not(:nth-child(1)){grid-column:1/-1}.adm .pair{grid-template-columns:1fr 1fr;margin-top:10px}.adm h2{margin-bottom:22px}.adm p+p,.adm .pair+p,.adm .solo+p,.adm .screen+p{margin-top:22px}.adm p+.pair,.adm p+.solo{margin-top:26px}.adm.c-snow{background:var(--snow);color:var(--wine)}.adm.c-pink{background:var(--pink);color:var(--wine)}.adm.c-teal{background:var(--teal)}.adm.c-deep{background:var(--deep)}.adm.c-red{background:var(--red)}.adm.c-wine{background:var(--wine)}';
 const safeJSON=v=>JSON.stringify(v,(k,x)=>x).replace(/</g,'\\u003c').replace(/\u2028|\u2029/g,' ');
 /* the first time only: lets windows and films be added or taken away without breaking anything */
 function upgrade(html){if(html.includes('/*adm1*/'))return html;const miss=[];
@@ -189,13 +191,13 @@ async function goBack(c){const sheet=progress(t('برجّع النسخة دي','
  if(!done)return sheet.end();await idb('readwrite',s=>s.delete('draft')).catch(()=>{});sheet.set(1,t('رجعت. مستنيين الموقع يتحدّث، دقيقة تقريبًا.','Done. Waiting for the site to refresh, about a minute.'));await boot();await live(M.page,sheet)}catch(e){sheet.end();throw e}}
 
 /* ---------- opening ---------- */
-async function boot(){const head=await headNow(),v=await readVersion(head);Object.assign(S,v,{head,hist:[],dirty:false,fromDraft:false,media:new Map(),at:S.at||null,miss:[]});S.url=await pictures(v);S.home=readHome(v.idx);S.doc=parse(upgrade(v.html));if(S.at&&S.at!=='home'&&!sec(S.at))S.at=null;render()}
+async function boot(){const head=await headNow();await seeSite();const v=await readVersion(head);Object.assign(S,v,{head,hist:[],dirty:false,fromDraft:false,media:new Map(),at:S.at||null,miss:[]});S.url=await pictures(v);S.home=readHome(v.idx);S.doc=parse(upgrade(v.html));if(S.at&&S.at!=='home'&&!sec(S.at))S.at=null;render()}
 async function offerDraft(){let d;try{d=await idb('readonly',s=>s.get('draft'))}catch(e){return}if(!d)return;let b;try{b=JSON.parse(dec.decode(await open(S.key,d.body)))}catch(e){return idb('readwrite',s=>s.delete('draft')).catch(()=>{})}
  const same=d.page===S.M.page;if(!await ask(t('عندك تعديلات ما نزلتش','You have unpublished edits'),same?t('نكمّل من مكان ما وقفت؟','Carry on where you stopped?'):t('بس الصفحة اتغيرت من ساعتها، ولو كمّلت تعديلاتك هتبقى مكان الجديد.','The page has changed since, and your edits would replace that.'),t('كمّل','Carry on'),t('ارميها','Discard them')))return idb('readwrite',s=>s.delete('draft')).catch(()=>{});
  for(const m of d.media){S.media.set(m.f,m);if(m.kind==='img')S.url[m.name]=URL.createObjectURL(new Blob([await open(S.key,m.enc)],{type:'image/webp'}))}S.doc=parse(b.html);S.home=b.home;S.dirty=S.fromDraft=true;render()}
 function preview(o){const f=h('iframe',{src:'preview.html',title:t('معاينة','Preview')}),w=h('div',{class:'sheet'},h('div',{class:'top'},h('h2',{},o.title||t('كده هتبقى','How it will look')),ib('x',t('اقفل','Close'),()=>w.remove())),f);f.addEventListener('load',()=>{const c=f.contentWindow;if(o.home){if(c.showHome)c.showHome(o.home)}else if(c.showPage)c.showPage(o.html,o.gift,o.at)},{once:true});document.body.append(w)}
-const previewNow=at=>at==='home'?preview({home:writeHome(S.idx,S.home)}):preview({html:serial(),at,gift:{img:S.url,film:n=>{for(const m of S.media.values())if(m.name===n)return URL.createObjectURL(new Blob([m.enc]));return'../'+S.M.film[n]},open:b=>open(S.key,b)}});
-const previewOld=guard(async c=>{toast(t('بفتح النسخة','Opening that version'),0);const v=await readVersion(c),url=await pictures(v);toast();preview({title:t('النسخة دي','That version'),html:v.html,gift:{img:url,film:n=>'../'+v.M.film[n],open:b=>open(v.key,b)}})});
+const previewNow=at=>at==='home'?preview({home:writeHome(S.idx,S.home)}):preview({html:serial(),at,gift:{img:S.url,film:n=>{for(const m of S.media.values())if(m.name===n)return URL.createObjectURL(new Blob([m.enc]));return'../'+S.M.film[n]+'?p'},open:b=>open(S.key,b)}});
+const previewOld=guard(async c=>{toast(t('بفتح النسخة','Opening that version'),0);const v=await readVersion(c),url=await pictures(v);toast();preview({title:t('النسخة دي','That version'),html:v.html,gift:{img:url,film:n=>'../'+v.M.film[n]+'?p',open:b=>open(v.key,b)}})});
 
 /* ---------- screens ---------- */
 function setLang(l){lang=l;try{localStorage.setItem('hadiya-lang',l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';document.title=t('مفتاح البيت','House key')}
