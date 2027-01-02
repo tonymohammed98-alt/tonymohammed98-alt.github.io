@@ -16,6 +16,12 @@ const AIRS={fridge:.07,cooker:.10,sink:.10,count:.11,gas:.14},PACE={fridge:1.28,
 
 export class Kitchen extends Stage{
   static id='fridge';static people=PEOPLE;static icon=ICON;static plan=PLAN;static ideas=IDEAS;static text=TEXT;static col=COL;rise=1;
+  // what hangs, grows, glows and flies about here
+  dress(){return{
+    vines:[['vineJ',1.0,2.30,.03,0,.62,'kN'],['vineT',-0.15,0.02,1.0,-PI/2,1.05],['vineJ',-0.15,0.02,3.3,-PI/2,1.05],['vineJ',0.9,0.02,4.88,PI,0.95]],
+    bulbs:[[.06,2.52,.06,1.94,2.52,.06,'kN'],[2.955,2.56,2.3,2.955,2.56,4.6,'hE']],
+    perch:[[.74,1.085,-.12,1],[-3.4,0,1.2],[-3.9,0,2.2],[-3.1,0,3.0],[-4.2,0,3.4]],steam:[[1.9,1.0,.5]],noCat:['cup','gas'],noHide:['cup','count','sink'],catFirst:'fridge',
+    flock:[1.5,2.0,8,3.8],lit:g=>1-sm(g.day,.30,.55),dark:g=>g.day<.34}}
   setup({P,C,D},S){setSite(SITE);
     Object.assign(this,{R,A:{w:3,wr:2,d:2,h0:2.12,h1:4.72,dx0:.70,dx1:1.50},stat:STAT,fixed:[STAIRS],len:7*60,store:'fridge.album',eye:{x:1.35,zr:1.3,zh:2.35,d:8.3,dp:14.8,az:-.42,el:.76},door:{in:{x:1.1,z:1.85},way:[{x:1.45,z:3.3},{x:1.1,z:2.6},{x:1.1,z:1.95}]},band:{mama:'oud',baba:'drum',karim:'qan',nour:'box',byte:'riq'},castRest:7,girth:.15});
     this.W=new World(P,C);S.add(this.W.g);this.bits=new Bits(P,S,PEOPLE,COL);
@@ -23,7 +29,7 @@ export class Kitchen extends Stage{
     this.hose=new Hose(S);this.zoneA=new Chalk(S);this.zoneB=new Chalk(S);this.V.extra.push(this.zoneA.g,this.zoneB.g,this.hose.m);
     // the kitchen door can be used like anything else
     const W=this.W;this.pd={id:'door',kind:'door',use:1,bias:.10,parts:[W.leaf,...W.wheels],x:1.1,z:2.06,r:0,box:()=>({x0:.42,x1:1.50,z0:2.02,z1:2.10})};this.uses=[this.pd];
-    this.boys=WHO.map((k,i)=>{const d=new Doll(D,k).add(S);d.i=i;d.off=i*1.7;d.st='sit';return d});
+    this.boys=WHO.map((k,i)=>{const d=new Doll(D,k).add(S);d.i=i;d.who=k;d.off=i*1.7;d.st='sit';return d});
     this.hold={tray:make(P.tray),cup:make(P.pcup),milk:make(P.milkb),sand:make(P.sand)};for(const k in this.hold){this.hold[k].cast=7;S.add(this.hold[k])}
   }
   who={kin:'B',kwhy:'B',kinside:'B',kfire:'B',kpots:'B',kwhere:'B',kstand:'B',kagain:'B'};

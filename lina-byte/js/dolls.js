@@ -1,5 +1,6 @@
 // Lina, the brothers and Byte: bones, faces and how they move.
 import {T,G,make,setFaceCode} from './engine.js';
+import {lookAt} from './anim.js';
 const V3=T.Vector3,V4=T.Vector4,Q4=T.Quaternion;
 setFaceCode(/*glsl*/`
 uniform vec4 uHead; uniform vec2 uBlink; uniform float uPat;
@@ -9,9 +10,9 @@ vec3 gScreen=vec3(0.);
 vec4 face(vec3 p,vec3 c){ // Byte's screen: two round eyes, drawn like lamps behind smoked glass
   vec3 q=(p-uHead.xyz)/uHead.w; if(q.z<.2||vL.x>.5&&false) return vec4(c,0.);
   float s4=pow(pow(abs(q.x)/1.545,4.6)+pow(abs(q.y+.165)/1.19,4.6),1./4.6); float w=fwidth(s4); float ins=smoothstep(.985+w,.985-w,s4); if(ins<=0.) return vec4(c,0.);
-  float tot=0.; for(int i=0;i<2;i++){ float s=i==0?-1.:1.; vec2 d=vec2(q.x-.735*s,q.y+.30)-uEye.xy*vec2(.30,.22); float op=i==0?uBlink.x:uBlink.y; float rx=.36*uEye.w,ry=max(rx*op,.045); float e=length(d/vec2(rx,ry)); float fw=.05; float a=smoothstep(1.+fw,1.-fw,e);
+  float tot=0.,hrt=0.; for(int i=0;i<2;i++){ float s=i==0?-1.:1.; vec2 d=vec2(q.x-.735*s,q.y+.30)-uEye.xy*vec2(.30,.22); if(uBrow.x>.5){ vec2 z=d/.34; float r=length(z),a=atan(z.y,z.x*s); float sp=smoothstep(.34,.0,abs(fract(r*2.3-a/6.2832+uBrow.y*.9)-.5)*1.0)*smoothstep(1.08,.96,r); tot+=sp*1.2; continue; } if(uBrow.z>.5){ vec2 z=d/.30; z.y-=.12; float hq=pow(z.x*z.x+pow(1.15*z.y-.62*sqrt(abs(z.x)+1e-4),2.),.5); tot+=smoothstep(1.04,.94,hq); hrt=1.; continue; } float op=i==0?uBlink.x:uBlink.y; float rx=.36*uEye.w,ry=max(rx*op,.045); float e=length(d/vec2(rx,ry)); float fw=.05; float a=smoothstep(1.+fw,1.-fw,e);
     float cut=smoothstep(1.+fw,1.-fw,length((d+vec2(0.,.22))/vec2(.40,.36)))*uMouth.x; float cutS=smoothstep(.0,.06,d.y-.10+d.x*s*.55)*uMouth.y; a*=1.-max(cut,cutS); a*=1.-.35*smoothstep(.35,.10,length(d-vec2(.12,.14)*uEye.w)); tot+=a; }
-  float dots=.86+.14*sin(q.x*120.)*sin(q.y*120.); gScreen=vec3(.16,.72,.86)*tot*ins*dots*1.5;
+  float dots=.86+.14*sin(q.x*120.)*sin(q.y*120.); gScreen=mix(vec3(.16,.72,.86),vec3(1.,.22,.30),hrt)*tot*ins*dots*1.5;
   return vec4(mix(c,vec3(.05,.055,.065),ins),ins); }
 vec3 faceGlow(vec3 p){return gScreen;}
 #else
@@ -34,6 +35,9 @@ vec4 face(vec3 p,vec3 c){
   vec2 ic=e-vec2(uEye.x*s*.085,uEye.y*.075); float ir=length(ic)/(.142*sz); vec3 ey=white; vec3 irc=uLook.rgb*(.62+.75*smoothstep(.25,-.9,ic.y/(.142*sz))); ey=mix(ey,uLook.rgb*.30,AA((ir-1.)*.14,w)); ey=mix(ey,irc,AA((ir-.88)*.14,w)); ey=mix(ey,vec3(.045,.03,.03),AA((ir-.50)*.14,w));
   vec2 hp=e-vec2(.050*s*s*(x<0.?-1.:1.)*s,.0); float h1=length(vec2(x-s*EC.x-uEye.x*.085+.048,ic.y-.055)/vec2(.040,.046)); ey=mix(ey,vec3(1.),AA((h1-1.)*.04,w)); float h2=length(vec2(x-s*EC.x-uEye.x*.085-.045,ic.y+.060)); ey=mix(ey,vec3(1.),AA(h2-.017,w)*.75);
   ey*=1.-.34*smoothstep(.10,.0,min(lid-e.y,R.y-e.y+0.)); o=mix(o,ey,in_); gl=in_*.9;
+  // the crease over the eye, and light that gathers low in the iris
+  { float cr=abs(length((e-vec2(0.,-.02))/(R*vec2(1.16,1.24)))-1.)*R.y; o=mix(o,o*vec3(.70,.50,.44),AA(cr-.011,w*1.4)*smoothstep(.02,.14,e.y)*(1.-in_)*.62); float gw=exp(-dot(ic+vec2(0.,.062*sz),ic+vec2(0.,.062*sz))/.0022)*in_; o+=uLook.rgb*gw*.55; }
+  { float nb=exp(-dot(vec2(x*1.1,(y+.215)*1.0),vec2(x*1.1,(y+.215)*1.0))/.0036); o=mix(o,o*1.18+.02,nb*.55); float nu=exp(-dot(vec2(x*.62,(y+.305)*1.7),vec2(x*.62,(y+.305)*1.7))/.0030); o=mix(o,o*vec3(.72,.50,.43),nu*.55); float ns=AA(length(vec2((ax-.040)*1.0,(y+.292)*1.5))-.013,w*1.6); o=mix(o,o*vec3(.55,.32,.27),ns*.6); }
   // lash line, drawn with a brush
   float lw=(.022+.018*uLook.w)*smoothstep(-.24,.10,e.x)*1.15+.006; float edge=max(d,-9.); float top=abs(e.y-min(lid,sqrt(max(0.,1.-e.x*e.x/(R.x*R.x)))*R.y)); float on=AA(ax-EC.x-R.x*(1.+.10*uLook.w),w)*AA(EC.x-ax-R.x,w); 
   o=mix(o,vec3(.10,.055,.045),AA(top-lw,w)*on); 
@@ -44,6 +48,7 @@ vec4 face(vec3 p,vec3 c){
   vec2 m=vec2(x,y+.475); float W=.20*uMouth.z; float u=clamp(ax/W,0.,1.); float cv=uMouth.x*.105*(u*u-.35); float op=uMouth.y; float upy=cv+op*.030*(1.-u*u),loy=cv-op*(.165*(1.-pow(u,2.4)))-.004; float mi=AA(ax-W,w)*AA(m.y-upy,w)*AA(loy-m.y,w); 
   vec3 inside=vec3(.36,.10,.09); inside=mix(inside,vec3(.83,.40,.36),smoothstep(loy+.02,loy+.06,m.y)*0.+AA(length(vec2(x*.8,m.y-loy+.0))-.085*op-.0,w)); inside=mix(inside,vec3(.97,.95,.90),AA(upy-.042*min(1.,op*1.6)-m.y,w)*AA(ax-W*.80,w)); o=mix(o,inside,mi*smoothstep(.02,.10,op));
   float ln=abs(m.y-mix(cv,upy,step(.05,op))); o=mix(o,vec3(.42,.16,.13),AA(ln-.0125*(1.-.55*u),w)*AA(ax-W*1.02,w)*.95); o=mix(o,vec3(.50,.22,.17),AA(abs(m.y-loy)-.010,w)*AA(ax-W*.96,w)*smoothstep(.02,.1,op)*.8);
+  { float lp=exp(-pow((m.y-loy+.030)/.018,2.))*AA(ax-W*.72,w*3.); o=mix(o,o*vec3(1.10,.80,.76)+vec3(.03,.01,.01),lp*.55); }
   o=mix(o,o*vec3(.78,.58,.52),AA(length(vec2(ax-W*1.10,(m.y-cv*1.02)*1.)) -.020,w*2.)*.55*smoothstep(.2,.8,uMouth.x)); // dimples
   return vec4(o,gl*.9);
 }
@@ -88,8 +93,32 @@ export class Doll{
     const jump=P.distanceToSquared(g.position)>.09||Math.abs(Q.dot(g.quaternion))<.90||!this.mesh.visible;P.copy(g.position);Q.copy(g.quaternion);if(jump){this.still=1}
     const f=k=>jump?1:1-Math.exp(-k*dt),feet=f(this.amp>.15?42:20),hand=f(22),body=f(18),hip=f(26);
     for(const k in a){const e=k==='fL'||k==='fR'||k==='ftL'||k==='ftR'?feet:k==='hL'||k==='hR'||k==='hrL'||k==='hrR'?hand:k==='hip'?hip:k==='head'?1:body;if(a[k].clone)s[k].lerp(a[k],e);else s[k]+=(a[k]-s[k])*e}return s}
+  // a small thing to do with the hands, laid over whatever the body is doing
+  gesture(n,d=1.5,o={}){if(this.ge&&this.ge.n===n)return;this.ge={n,d,t:-(o.wait||0),o}}
+  gest(dt){const p=this.p,k=this.k,g=this.groove||0,m=this.mood;if(g>.03&&!this.shut){const b=(this.beat||0)*Math.PI,s=Math.sin(b),c=Math.abs(Math.cos(b));p.hip.y-=.016*k*c*g;p.spine.z+=.055*s*g;p.chest.z+=.045*s*g;p.chest.y+=.05*Math.sin(b*.5)*g}
+    const e=this.ge;if(!e)return;e.t+=dt;if(e.t<0)return;if(e.t>e.d){this.ge=null;return}const t=e.t,w=Math.min(1,t/.16)*Math.min(1,Math.max(0,(e.d-t)/.2)),q=this._g||(this._g=new V3),hy=this.hipY+p.hip.y,H=this.rig.head[1]+p.hip.y+p.hip.z*0,fw=(p.spine.x+p.chest.x)*.30*k+p.hip.z,L=(v,x,y,z)=>v.lerp(q.set(x,y,z+fw),w),S=Math.sin,A=Math.abs,sg=e.s??=(Math.random()<.5?1:-1),near=sg>0?p.hL:p.hR,far=sg>0?p.hR:p.hL,M=(n,v)=>m[n]+=(v-m[n])*w,hd=(x,y,z)=>{p.head.x+=(x-p.head.x)*w*.35;p.head.y+=(y-p.head.y)*w*.35;p.head.z+=(z-p.head.z)*w*.35};
+    switch(e.n){
+      case'wave':L(near,sg*(.30+.055*S(t*13))*k,H+.10*k,.10*k);p.chest.z-=sg*.07*w;M('smile',1);M('open',.45);M('brow',.7);break;
+      case'clap':{const c=A(S(t*12.5));L(p.hL,(.016+.10*c)*k,hy+.33*k,.25*k);L(p.hR,-(.016+.10*c)*k,hy+.33*k,.25*k);p.hip.y+=.012*k*A(S(t*6.2))*w;M('smile',1);M('open',.6);M('brow',.5);break}
+      case'laugh':{const c=S(t*21);p.chest.x+=(-.10+.055*c)*w;p.spine.x+=.10*w;L(p.hL,.075*k,hy+.15*k,.17*k);L(p.hR,-.075*k,hy+.17*k,.18*k);hd(-.22+.05*c,0,.10*sg);M('smile',1);M('open',.85);M('squint',1);M('brow',.5);break}
+      case'dance':{const c=S(t*9);L(p.hL,.24*k,hy+(.44+.18*c)*k,.12*k);L(p.hR,-.24*k,hy+(.44-.18*c)*k,.12*k);p.hip.y+=.03*k*A(S(t*9))*w;p.spine.z+=.13*S(t*4.5)*w;p.rot.y+=.25*S(t*4.5)*w;hd(-.08,.15*S(t*4.5),.16*S(t*4.5));M('smile',1);M('open',.6);break}
+      case'tada':L(p.hL,.34*k,hy+.60*k,.10*k);L(p.hR,-.34*k,hy+.60*k,.10*k);p.chest.x-=.14*w;p.hip.y+=.05*k*S(Math.min(1,t*3)*3.14)*w;M('smile',1);M('open',.8);M('brow',.8);break;
+      case'startle':L(p.hL,.20*k,H-.02*k,.13*k);L(p.hR,-.20*k,H-.02*k,.13*k);p.spine.x-=.20*w;p.hip.y+=.06*k*S(Math.min(1,t*4)*3.14);M('open',.9);M('brow',1);M('smile',.1);M('squint',-1);break;
+      case'no':p.head.y=S(t*11)*.34*w;L(near,sg*.10*k,hy+.44*k+.02*S(t*16)*k,.25*k);M('smile',-.3);M('ang',.4);M('brow',-.3);break;
+      case'palm':L(near,sg*.035*k,H+.045*k,.150*k);hd(.36,0,.05*sg);this.ge.sh=1;M('smile',-.2);M('squint',1);break;
+      case'yawn':{const c=S(Math.min(1,t/e.d)*3.14);L(near,sg*.045*k,H-.055*k,.165*k);L(far,-sg*.30*k,hy+.56*k*c,.0);p.chest.x-=.16*c*w;hd(-.28*c,0,.06*sg);M('open',c);M('squint',c);M('smile',0);break}
+      case'scratch':L(near,sg*.155*k,H+(.085+.014*S(t*19))*k,.02*k);hd(.04,-.18*sg,.16*sg);M('brow',.6);M('smile',.2);break;
+      case'stretch':{const c=S(Math.min(1,t/e.d)*3.14);L(p.hL,.13*k,H+.20*k*c+.05*k,-.02*k);L(p.hR,-.13*k,H+.20*k*c+.05*k,-.02*k);p.chest.x-=.16*c*w;p.spine.z+=.12*S(t*2.4)*w;hd(-.16*c,0,0);M('squint',c);M('smile',.6);break}
+      case'whisper':L(near,sg*.10*k,H-.03*k,.14*k);p.spine.z-=sg*.20*w;hd(.02,sg*.6,0);M('open',.25+.25*A(S(t*11)));M('smile',.8);break;
+      case'sneeze':{const u=t/e.d,c=u<.45?u/.45:0,z=u>=.45?Math.exp(-(u-.45)*6):0;p.chest.x+=(-.18*c+.50*z)*w;L(near,sg*.03*k,H-.06*k,.16*k);hd(-.25*c+.5*z,0,0);M('squint',1);M('open',c*.6);break}
+      case'phew':L(near,sg*(.07-.10*S(Math.min(1,t*1.6)*3.14))*k,H+.075*k,.140*k);p.spine.x+=.06*w;hd(.10,0,.06*sg);M('open',.45);M('brow',.6);M('smile',.5);break;
+      case'dust':{const c=S(t*17)*.05;L(p.hL,(.05+c)*k,hy+.30*k,.22*k);L(p.hR,(-.05-c)*k,hy+.27*k,.22*k);M('smile',.9);break}
+      case'pet':case'point':{const a=e.o.at;if(a){const g=this.g;q.set(a.x-g.position.x,0,a.z-g.position.z);const y=Math.atan2(q.x,q.z)-g.rotation.y,x=S(y),z=Math.cos(y),s=x>0?1:-1;if(e.n==='pet'){this.ptb=1;p.spine.x+=.55*w;p.hip.y-=.10*k*w;const r=Math.min(.42,Math.hypot(a.x-g.position.x,a.z-g.position.z));(s>0?p.hL:p.hR).lerp(new V3(x*r+.05*S(t*6),Math.max(.22,(a.y||0)+.25-g.position.y),z*r),w);M('smile',1)}else{(s>0?p.hL:p.hR).lerp(new V3(x*.46*k,hy+(.34+.02*S(t*8))*k,Math.max(.06,z)*.46*k),w);lookAt(this,q.copy(a).setY(.7),dt*2.5,.95);M('open',.35);M('smile',.9);M('brow',.8)}}break}
+      case'look':hd(-.05,S(t*2.6)*.75,0);M('brow',.4);break;
+      case'kick':{const c=S(t*11);p.fL.z+=.10*c*k*w;p.fR.z-=.10*c*k*w;M('smile',1);break}
+    }}
   pose(dt){
-    const B=this.B,p=this.flow(dt),k=this.k;
+    this.gest(dt);const B=this.B,p=this.flow(dt),k=this.k;
     B.hips.position.set(p.hip.x,this.hipY+p.hip.y,p.hip.z);B.hips.rotation.set(p.rot.x,p.rot.y,p.rot.z,'YXZ');B.spine.rotation.set(p.spine.x,p.spine.y,p.spine.z,'YXZ');B.chest.rotation.set(p.chest.x,p.chest.y,p.chest.z,'YXZ');
     // feet are given in doll space, hands in chest space or doll space (p.world)
     const ih=_q2.copy(B.hips.quaternion).invert();
@@ -113,7 +142,7 @@ export class Doll{
   face(dt){
     const n=this.now,m=this.mood,f=this.f;for(const k in m)n[k]=damp(n[k],m[k],14,dt);
     this.blinkT-=dt;if(this.blinkT<0){this.blinkT=Math.random()<.18?.16:1.8+Math.random()*3.4;this.bk=1}this.bk=Math.max(0,this.bk-dt*6.5);const c=Math.sin(Math.min(1,this.bk)*Math.PI);
-    const open=(this.shut?0:this.lid)*(1-c)*(1-.25*n.squint)+(.02);const o=this.shut?.02:open;f.uBlink.value.set(o,this.wink?0.02:o);
+    const open=(this.shut||(this.ge?.n==='palm'&&this.ge.t>.15)||(this.ge?.n==='sneeze'&&this.ge.t>.25)?0:this.lid)*(1-c)*(1-.25*n.squint)+(.02);const o=this.shut?.02:open;f.uBlink.value.set(o,this.wink?0.02:o);
     this.eyeX=damp(this.eyeX,this.lx||0,18,dt);this.eyeY=damp(this.eyeY,this.ly||0,18,dt);f.uEye.value.x=this.eyeX;f.uEye.value.y=this.eyeY;
     let op=n.open;if(this.talk>0){this.talk-=dt;const t=performance.now()/1000;op=.25+.45*Math.abs(Math.sin(t*9.5)*Math.sin(t*5.3+1))}
     f.uMouth.value.set(n.smile,op,n.wide,n.squint);f.uBrow.value.x=n.brow;f.uBrow.value.y=n.ang;
@@ -129,8 +158,10 @@ export class Byte{
     this.pos=new V3;this.vel=new V3;this.yaw=0;this.hop=0;this.lean=new V3;this.look=new V3;this.hx=0;this.hy=0;this.bk=0;this.blinkT=2;this.happy=0;this.sad=0;this.nh=0;this.ns=0;this.wide=1;this.nw=1;this.talk=0;this.ph=Math.random()*9}
   hand(i,x,y,z){this.arms[i].t.set(x,y,z)}
   pose(dt,time){
-    this.root.position.y=Math.sin(time*2.1+this.ph)*.018+this.hop;this.root.rotation.set(this.lean.x,0,this.lean.z);const sq=this.sq||0;this.root.scale.set(this.size*(1+sq*.5),this.size*(1-sq),this.size*(1+sq*.5));
-    this.hx=damp(this.hx,this.look.x,9,dt);this.hy=damp(this.hy,this.look.y,9,dt);const tk=this.talk>0?Math.sin(time*17)*.05:0;this.talk=Math.max(0,this.talk-dt);this.head.rotation.set(this.hx+tk,this.hy,Math.sin(time*1.3+this.ph)*.03+(this.tilt||0),'YXZ');
+    this.f.uBrow.value.set(this.dz?1:0,time,this.love?1:0);
+    if(this.ge){this.gt=(this.gt||0)+dt;const u=this.gt/(this.ge==='no'?.9:this.ge==='spin'?.75:.5),s=Math.sin(Math.min(1,u)*Math.PI);if(this.ge==='spin'){this.fx=-6.2832*(u*u*(3-2*u));this.hop2=s*.16}else if(this.ge==='jump'){this.hop2=s*.30;this.sq2=-.18*s}else this.nod=Math.sin(u*19)*.45*s;if(u>=1){this.ge=null;this.gt=0;this.fx=this.hop2=this.sq2=this.nod=0}}
+    this.root.position.y=Math.sin(time*2.1+this.ph)*.018+this.hop+(this.hop2||0);this.root.rotation.set(this.lean.x+(this.fx||0),0,this.lean.z+(this.dz?Math.sin(time*7)*.22:0));if(this.fx){const a=this.fx,h=.30;this.root.position.y+=h*(1-Math.cos(a));this.root.position.z=-h*Math.sin(a)}else this.root.position.z=0;const sq=(this.sq||0)+(this.sq2||0);this.root.scale.set(this.size*(1+sq*.5),this.size*(1-sq),this.size*(1+sq*.5));
+    this.hx=damp(this.hx,this.look.x,9,dt);this.hy=damp(this.hy,this.look.y,9,dt);const tk=this.talk>0?Math.sin(time*17)*.05:0;this.talk=Math.max(0,this.talk-dt);this.head.rotation.set(this.hx+tk,this.hy+(this.nod||0)+(this.dz?Math.sin(time*5)*.4:0),Math.sin(time*1.3+this.ph)*.03+(this.tilt||0),'YXZ');
     for(const a of this.arms){this._rp=new V3(0,0,-1);const t=new V3().copy(a.t).sub(a.sh.position);const pole=new V3(.7*a.s,-.1,-1);Doll.prototype.reach.call(Object.assign(this,{aim:Doll.prototype.aim}),a.up,a.fo,t,a.s,DOWN,pole,a.l1,a.l2)}
     this.blinkT-=dt;if(this.blinkT<0){this.blinkT=2+Math.random()*3;this.bk=1}this.bk=Math.max(0,this.bk-dt*7);const c=Math.sin(Math.min(1,this.bk)*Math.PI);this.nh=damp(this.nh,this.happy,12,dt);this.ns=damp(this.ns,this.sad,12,dt);this.nw=damp(this.nw,this.wide,12,dt);const o=this.shut?0.02:(1-c);this.f.uBlink.value.set(o,o);this.f.uMouth.value.set(this.nh,this.ns,1,0);this.f.uEye.value.w=this.nw;this.f.uEye.value.x=damp(this.f.uEye.value.x,this.ex||0,14,dt);this.f.uEye.value.y=damp(this.f.uEye.value.y,this.ey||0,14,dt);
   }

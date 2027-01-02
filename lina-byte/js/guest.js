@@ -16,13 +16,19 @@ const val=p=>R.GOLD[p.kind]||R.COST[p.kind]||0,loc=(p,x,y,z)=>{const c=Math.cos(
 
 export class Guest extends Stage{
   static id='guest';static people=PEOPLE;static icon=ICON;static plan=PLAN;static ideas=IDEAS;static text=TEXT;static col=COL;
+  // what hangs, grows, glows and flies about here
+  dress(){return{
+    curtains:[],vines:[['vineJ',1.5,2.74,-.08,0,1.35,'oN'],['vineT',-0.15,0.02,1.2,-PI/2,1.15],['vineJ',-0.15,0.02,3.7,-PI/2,1.15],['vineT',-0.15,0.02,6.2,-PI/2,1.15]],
+    bulbs:[[4.615,2.52,3.2,4.615,2.52,5.2,'pE'],[4.615,2.52,5.2,4.615,2.52,7.3,'pE']],
+    deco:[['draws',.015,1.78,4.2,PI/2,'pW',{cast:0}]],planes:[[3.3,2.30,4.2,.6]],
+    perch:[[1.1,.96,-.16,1],[1.9,.96,-.16,1]],noCat:['gtable'],noHide:['bed','desk','ward','niche'],catFirst:'gsofa',flock:[2.3,2.6,9,4.0]}}
   setup({P,C,D},S){setSite(SITE);G.lampR.value=.30;
     Object.assign(this,{R,A:{w:4.66,wr:3,d:3,h0:3.12,h1:7.46,dx0:.26,dx1:1.18},stat:STAT,fixed:[NOOK,CHEST],len:9*60,store:'guest.album',eye:{x:1.55,zr:1.9,zh:4.3,d:12.0,dp:19,az:-.62,el:.82},door:{in:{x:.72,z:2.85},way:[]},band:{salma:'oud',farah:'qan',adam:'drum',mama:'box',baba:'riq'},castRest:7,girth:.155});
     this.W=new World(P,C);S.add(this.W.g);this.bits=new Bits(P,S,[...PEOPLE,'gold'],COL);
     for(const[id,k]of[['gsofa','gsofa'],['gchair1','gchair'],['gchair2','gchair'],['gtable','gtable'],['niche','niche']])this.reg(id,new Gold(P,k,id));
     for(const C_ of[Bed,Ward,Desk,Sofa]){const p=new C_(P);this.reg(p.kind,p)}
     const W=this.W;this.uc={id:'curtain',kind:'curtain',use:1,bias:-.05,parts:W.cur,x:1.5,z:.12,r:0,box:()=>({x0:.9,x1:2.1,z0:0,z1:.16})};this.ub={id:'bell',kind:'bell',use:1,bias:.04,parts:[W.bellM],x:3.20,z:6.20,r:0,box:()=>({x0:3.08,x1:3.34,z0:6.14,z1:6.32})};this.uses=[this.uc,this.ub];
-    this.boys=WHO.map((k,i)=>{const d=new Doll(D,k,undefined,k==='baba'?'baba4':k).add(S);d.i=i;d.off=i*1.7;d.st='sit';return d});
+    this.boys=WHO.map((k,i)=>{const d=new Doll(D,k,undefined,k==='baba'?'baba4':k).add(S);d.i=i;d.who=k;d.off=i*1.7;d.st='sit';return d});
     this.guests=['khala','khalo'].map((k,i)=>{const d=new Doll(D,k).add(S);d.off=i*2+.6;d.show(false);return d});
     this.lumps={salma:make(P.lump4,{cast:7}),farah:make(P.lumpt,{cast:7}),guests:make(P.lumpg,{cast:7})};for(const k in this.lumps){this.lumps[k].visible=false;S.add(this.lumps[k])}
   }
@@ -109,7 +115,7 @@ export class Guest extends Stage{
       const near=Math.sin(t*.31+d.i*2.1)>.72&&!this.carry,o=this.boys[(d.i+1)%5];A.lookAt(d,near&&o.st==='sit'?o.g.position.clone().setY(1.0):this.carry?new V3(this.carry.x,.8,this.carry.z):new V3(this.pos.x,1.2,this.pos.z),dt,.9)}
     d.g.updateMatrixWorld(true);d.pose(dt)}
   lights(){const t=this.day,W=this.W,o=W.open,dk=1-o,mul=(v,r,g,b)=>{v.value.x*=1+(r-1)*dk;v.value.y*=1+(g-1)*dk;v.value.z*=1+(b-1)*dk};
-    mul(G.skyCol,.075,.030,.030);mul(G.ambUp,.34,.25,.27);mul(G.ambDn,.34,.24,.26);
+    mul(G.skyCol,.16,.085,.07);mul(G.ambUp,.68,.50,.50);mul(G.ambDn,.66,.46,.46);
     const k=sm(t,.70,.98)*(this.lamp??1)*(.35+.65*o),n=this.night||0;G.lampPos.value.set(LAMP.x-Math.sin(W.naga.rotation.z)*.5,LAMP.y,LAMP.z+Math.sin(W.naga.rotation.x)*.5);G.lampCol.value.set(3.5*k,2.25*k,1.15*k);G.glow.value=.10+.90*Math.max(k,n);G.lampSh.value=0;G.winMix.value=1;this.V.lampView=null;
     const h=sm(t,.50,.95)*(1-.72*n);W.shade.u.uHi.value=.9*h;G.bulbCol.value.set(1.25*h,.84*h,.50*h);
     const m=W.new[0],s=(m.k||0)*(m.fit||0)*(.15+.85*Math.max(sm(t,.6,1),n)),w=1.1*(m.fit||0);G.strA.value.set(2.90,1.95,m.position.z-w);G.strB.value.set(2.90,1.95,m.position.z+w);G.strCol.value.set(.80*s,.46*s,.19*s)}

@@ -175,3 +175,24 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-user-selec
 #s-install ol{margin:1em 0;padding-inline-start:1.4em;max-width:27em;line-height:1.7}
 #s-install li{margin:.45em 0}
 @media (max-height:460px) and (min-aspect-ratio:1/1){#s-title .by{inset-inline-start:auto;inset-inline-end:max(4vw,var(--l));bottom:calc(var(--b) + 1.9em)}#s-title .it{min-height:31px}#s-install ol{line-height:1.5;margin:.6em 0}}
+
+/* the fun of it */
+#pops{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+#pops b{position:absolute;transform:translate(-50%,-50%);font:400 clamp(20px,4.6vmin,34px)/1 Rakkas,serif;color:#fff6de;-webkit-text-stroke:.16em #4a2a1a;paint-order:stroke fill;white-space:nowrap;animation:pop 1.5s cubic-bezier(.2,1.4,.4,1) both}
+#pops b.big{font-size:clamp(28px,7vmin,52px);color:#ffd45e}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-10%) scale(.3) rotate(var(--r))}16%{opacity:1;transform:translate(-50%,-60%) scale(1.12) rotate(var(--r))}28%{transform:translate(-50%,-60%) scale(1) rotate(var(--r))}72%{opacity:1;transform:translate(-50%,-90%) scale(1) rotate(var(--r))}100%{opacity:0;transform:translate(-50%,-150%) scale(.9) rotate(var(--r))}}
+#socks{position:absolute;top:calc(100% + 7px);inset-inline-start:2px;display:flex;gap:2px;pointer-events:none}
+#sun #socks svg{width:clamp(20px,5vmin,30px);height:auto;fill:rgba(40,26,18,.34);stroke:rgba(255,246,222,.75);stroke-width:1.8;stroke-linejoin:round}
+#socks .l{fill:none}
+#socks .f{fill:#e8503c;stroke:#fff6de;animation:hopin .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hopin{0%{transform:scale(2) rotate(-25deg)}100%{transform:none}}
+body:not(.hud) #socks,body:not(.hud) #pops{opacity:0}
+@media (max-height:460px) and (min-aspect-ratio:1/1){#s-result .hd{font-size:1.9em;line-height:1.25}#s-result .new{margin:0 0 .2em}#s-result .it{min-height:29px;padding-block:.1em}#s-result .facts{margin:.5em 0}}
+.medals{display:flex;gap:.9em;margin:.7em 0 .2em}
+.medals span{display:flex;flex-direction:column;align-items:center;gap:.3em;max-width:6.2em;text-align:center}
+.medals svg{width:2.5em;height:2.5em;border-radius:50%;padding:.28em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;border:2px dashed currentColor;opacity:.38}
+.medals em{font-style:normal;font-size:.72em;line-height:1.25;opacity:.62}
+.medals .on svg{opacity:1;border:2px solid #a8741c;background:radial-gradient(circle at 35% 30%,#ffe9a0,#eab53c 60%,#c8862a);color:#5a3410}
+.medals .on em{opacity:1}
+.medals .got svg{animation:hopin .7s .5s cubic-bezier(.2,1.6,.4,1) both}
+@media (prefers-reduced-motion:reduce){#pops b{animation-duration:1.5s;animation-timing-function:linear}.medals .got svg,#socks .f{animation:none}}

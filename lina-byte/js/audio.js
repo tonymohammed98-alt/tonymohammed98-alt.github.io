@@ -33,10 +33,13 @@ export class Sound{
     const nb=c.createBuffer(2,c.sampleRate*4,c.sampleRate);for(let k=0;k<2;k++){const d=nb.getChannelData(k);let y=0;for(let i=0;i<d.length;i++){y=y*.985+(Math.random()*2-1)*.05;d[i]=y*Math.min(1,i/4000,(d.length-i)/4000)}}this.street=g(.0);const s=c.createBufferSource();s.buffer=nb;s.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=520;s.connect(f);f.connect(this.street);this.street.connect(this.out);s.start();
     this.load();
   }
+  // where we are in the bar, so that people can move to it
+  beat(){if(!this.ready||this.c.state!=='running')return null;return(this.step-(this.next-this.c.currentTime)/E8)/2}
+  async bits(){const[j,x]=await Promise.all([fetch('audio/sounds7.json').then(r=>r.json()),fetch('audio/fx7.mp3').then(r=>r.arrayBuffer())]);(this.more??=[]).push([7,j,[null,x,null]]);if(this.ready)await this.merge()}
   async load(){const J=await(await fetch('audio/sounds.json')).json();this.J=J;this.buf={};await Promise.all(['inst','fx','vo'].map(async k=>{const a=await(this.pre?.[k]||fetch('audio/'+k+'.mp3').then(r=>r.arrayBuffer()));this.buf[k]=await this.decode(a)}));await this.merge();this.ready=true;this.next=this.c.currentTime+.15;this.onready?.()}
   async bank(id){ // the sounds and voices of one flat
     this.song=id;const f={fridge:2,narrow:3,guest:4,grandma:5,roof:6}[id];if(!f||this.has?.[id])return;(this.has??={})[id]=1;const[j,...a]=await Promise.all([fetch(`audio/sounds${f}.json`).then(r=>r.json()),...['inst','fx','vo'].map(k=>fetch(`audio/${k}${f}.mp3`).then(r=>r.arrayBuffer()))]);(this.more??=[]).push([f,j,a]);if(this.ready)await this.merge()}
-  async merge(){for(const[f,j,a]of(this.more||[]).splice(0)){await Promise.all(['inst','fx','vo'].map(async(k,i)=>{this.buf[k+f]=await this.decode(a[i]);for(const n in j[k])this.J[k][n]=[...j[k][n],k+f]}));Object.assign(this.J.who,j.who)}}
+  async merge(){for(const[f,j,a]of(this.more||[]).splice(0)){await Promise.all(['inst','fx','vo'].map(async(k,i)=>{if(!a[i])return;this.buf[k+f]=await this.decode(a[i]);for(const n in j[k])this.J[k][n]=[...j[k][n],k+f]}));Object.assign(this.J.who,j.who)}}
   async decode(a){const b=await new Promise((ok,no)=>{const p=this.c.decodeAudioData(a.slice(0),ok,no);p?.then?.(ok,no)});
       const d=b.getChannelData(0),n=Math.min(d.length,b.sampleRate*.35|0);let m=0,at=0;for(let i=0;i<n;i++)if(Math.abs(d[i])>m){m=Math.abs(d[i]);at=i}return{b,o:at/b.sampleRate-(.1+12/44100)}}
   fetchEarly(add){this.pre={};for(const k of['inst','fx','vo'])this.pre[k]=fetch('audio/'+k+'.mp3').then(async r=>{const b=await r.arrayBuffer();add?.(b.byteLength);return b})}

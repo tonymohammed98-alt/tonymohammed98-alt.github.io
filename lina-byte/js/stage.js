@@ -3,6 +3,7 @@ import {T,G,make,drop,day,phone,solids,quality} from './engine.js';
 import {Bounce} from './gi.js';
 import {Doll,Byte} from './dolls.js';
 import * as A from './anim.js';
+import {Fun} from './fun.js';
 const V3=T.Vector3,{damp,glide,ease,out,back,angle}=A,PI=Math.PI,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),rnd=(a,b)=>a+Math.random()*(b-a);
 export {clamp,rnd};
 export class Chalk{ // the line on the floor that shows where a piece will stand
@@ -35,7 +36,7 @@ export class Stage{
     this.pos=new V3;this.vel=new V3;this.face=0;this.y=0;this.vy=0;this.time=0;this.co=[];this.mode='title';this.scene0=new Set(S.children);
     this.chalk=new Chalk(S);V.extra=[this.chalk.g];this.lina=new Doll(D,'lina').add(S);this.byte=new Byte(B);S.add(this.byte.g);
     this.birds=make(P.bird,{defines:{INST:1,FLAP:1},count:16,side:T.DoubleSide,cast:0});S.add(this.birds);
-    this.setup(data,S);this.all=Object.values(this.pc);const E=this.eye;this.cam={az:E.az,el:E.el,d:E.d,tgt:new V3(E.x,.6,E.zr+.8),zoom:1,sh:0,az2:E.az,el2:E.el,d2:E.d};this.album=this.loadAlbum();this.reset();
+    this.setup(data,S);this.all=Object.values(this.pc);if(data.F)this.fun=new Fun(this,data.F);const E=this.eye;this.cam={az:E.az,el:E.el,d:E.d,tgt:new V3(E.x,.6,E.zr+.8),zoom:1,sh:0,az2:E.az,el2:E.el,d2:E.d};this.album=this.loadAlbum();this.reset();
   }
   reg(id,o){o.id=id;o.g.name=id;this.S.add(o.g);this.pc[id]=o;return o}
   // everything this flat put into the world goes away with it
@@ -65,7 +66,7 @@ export class Stage{
     for(const p of[...this.all,...this.uses]){if(p.off)continue;const b=p.box?p.box():this.R.box(p),x=clamp(this.pos.x,b.x0,b.x1),z=clamp(this.pos.z,b.z0,b.z1);let dx=x-this.pos.x,dz=z-this.pos.z;const d=Math.hypot(dx,dz);if(d>.55)continue;const on=d<.02;if(on){dx=p.x-this.pos.x;dz=p.z-this.pos.z}const l=Math.hypot(dx,dz)||1,a=(dx*f.x+dz*f.z)/l;const s=d-(a*.28)+(on?.14:0)+(p.flat?.25:0)+(p.bias||0)-(p===this.sel||(this.sel&&this.twin(this.sel)===p)?.09:0);c.push([p,s]);if(s<bs){bs=s;best=p}}
     if(best&&this.twin(best)){const tw=this.twin(best);if(tw){if(this.swapTo===undefined)this.swapTo=0;const hi=best.up?best:tw,lo=best.up?tw:best;best=this.swapTo?lo:hi;this.canSwap=true;return best}}this.canSwap=false;this.swapTo=0;return best}
   grab(p){
-    p.held=true;p.drop=null;this.sel=null;p.cast(7);const S=this.snd;this.undo={x:p.x,z:p.z,r:p.r,up:p.up,flat:p.flat,on:p.kind==='rail'?p.on:undefined};
+    this.fun?.grabbed(p);p.held=true;p.drop=null;this.sel=null;p.cast(7);const S=this.snd;this.undo={x:p.x,z:p.z,r:p.r,up:p.up,flat:p.flat,on:p.kind==='rail'?p.on:undefined};
     if(p.light){this.hand={p,r:p.r,k:0,from:p.g.position.clone(),yaw0:p.yaw,roll0:p.roll};S.play(p.kind==='rug'&&p.flat?'roll':'pick',{gain:.6});S.play('cloth',{gain:.4});this.inp.rumble(.1,.3,60);if(p.kind==='rug')p.flat=false;this.picked(p)}
     else{const h=this.carry={p,x:p.x,z:p.z,vx:0,vz:0,r:p.r,yaw:p.yaw,yv:0,up:p.up,u:p.u,uv:0,air:0,t:0,per:null,lean:0,tx:0,tz:0,wob:0};h.per=this.perim(p,this.pos.x,this.pos.z);
       S.play(p.kind==='bed'?'creak2':p.snd||'creak1',{gain:.5});S.play('wood3',{gain:.35});S.play('cloth',{gain:.3});this.inp.rumble(.45,.25,110);p.twang=1;this.dustT=0;
@@ -81,7 +82,7 @@ export class Stage{
     if(I.hit('lift'))this.liftKey(h);
     const tr=h.up?1:0;h.uv+=((tr-h.u)*100-h.uv*16.5)*dt;h.u+=h.uv*dt;const air=this.airOf(p,h);h.air=damp(h.air,air*ease(h.t/.32),16,dt);
     // the stick moves the piece; the two of them go with it
-    const m=this.thumb(dt),vm=this.paceOf(p)*ease((h.t-.08)/.34),ac=(9.5/mass);h.vx+=(m.x*vm-h.vx)*(1-Math.exp(-ac*dt));h.vz+=(m.z*vm-h.vz)*(1-Math.exp(-ac*dt));
+    const m=this.thumb(dt),vm=this.paceOf(p)*1.18*ease((h.t-.08)/.30),ac=(9.5/mass);h.vx+=(m.x*vm-h.vx)*(1-Math.exp(-ac*dt));h.vz+=(m.z*vm-h.vz)*(1-Math.exp(-ac*dt));
     const ob=this.carryList(h);this.slide(h,h.vx*dt,0,ob);this.slide(h,0,h.vz*dt,ob);
     const ty=h.r*PI/2;h.yv+=(angle(h.yaw,ty)*88-h.yv*16)*dt;h.yaw+=h.yv*dt;
     // it swings a little behind the hands
@@ -114,7 +115,7 @@ export class Stage{
     const wx=clamp(h.x,a,this.A.w-a),wz=clamp(h.z,b,this.A.h1-b);if(Math.abs(wx-h.x)>1e-5){h.x=wx}if(Math.abs(wz-h.z)>1e-5)h.z=wz;
     if(hit&&!h.up&&h.z>this.A.d-.3&&h.z<this.A.h0+.78&&Math.abs(h.x-(this.A.dx0+this.A.dx1)/2)<.6&&a>(this.A.dx1-this.A.dx0)/2){h.jam=(h.jam||0)+1;if(h.jam===25)this.tell('tip_door')}
     if(hit){const v=hit;if(dx)h.vx*=-.12;else h.vz*=-.12;if(v>.55&&this.time-(this.bt||0)>.45){this.bt=this.time;const s=clamp((v-.4)/1.1,.2,1);this.snd.play('bump',{gain:.45+.5*s,rate:this.massOf(h.p)>1.2?.85:1});this.snd.play('wood'+(1+Math.random()*3|0),{gain:.4*s});this.inp.rumble(.5*s+.2,.3,130);this.cam.sh=Math.max(this.cam.sh,.5*s);h.wob=Math.max(h.wob,.6*s);this.bits.dust(h.x+(dx?Math.sign(dx)*a:0),h.z+(dz?Math.sign(dz)*b:0),dx?.05:a*.6,dz?.05:b*.6,5,.5+h.air,.7);
-        if(v>.95){this.bumps++;this.ui.bumps?.(this.bumps);for(const d of this.boys)if(d.st==='sit'){d.start=.35}if(this.bumps===3||this.bumps===9){this.run((function*(g){yield .5;g.snd.play('knock',{gain:.55,rate:.8});g.cam.sh=.35;if(g.bumps<5)g.ui.flash('neigh')})(this))}else if(this.bumps===2)this.ouch()}}}
+        this.fun?.knock(v);if(v>1.08){this.bumps++;this.ui.bumps?.(this.bumps);for(const d of this.boys)if(d.st==='sit'){d.start=.35}if(this.bumps===3||this.bumps===9){this.run((function*(g){yield .5;g.snd.play('knock',{gain:.55,rate:.8});g.cam.sh=.35;if(g.bumps<5)g.ui.flash('neigh')})(this))}else if(this.bumps===2)this.ouch()}}}
   }
   giveBack(){const h=this.carry||this.hand,p=h.p,u=this.undo;p.held=false;Object.assign(p,{x:u.x,z:u.z,r:u.r,up:u.up,flat:u.flat,on:u.on??p.on,yaw:u.r*PI/2});if(p.kind==='rug'){p.roll=u.flat?1:0;p.m.position.set(0,0,u.flat?0:.8);p.pose()}p.g.position.set(u.x,0,u.z);p.g.rotation.set(0,p.yaw,0);if(p.lift){p.lift.rotation.set(0,0,0);p.pose(u.up?1:0,0,1)}this.carry=this.hand=null;this.chalk.ta=0;this.lx=this.ly=this.lz=undefined;this.judge()}
   turn(d){const h=this.carry||this.hand;if(!h)return;if(this.hand){this.hand.r=(h.r+d+4)&3;this.snd.play('whoosh',{gain:.3,rate:1.3});this.hintDone('turn');return}
@@ -122,7 +123,7 @@ export class Stage{
     let ok=!bad(x,z);if(!ok)for(let q=.08;q<.75&&!ok;q+=.08)for(let i=0;i<12;i++){const X=x+Math.cos(i*PI/6)*q,Z=z+Math.sin(i*PI/6)*q;if(!bad(X,Z)){x=X;z=Z;ok=true;break}}
     // no room for a quarter turn: about face, where the level allows it
     if(!ok&&this.aboutFace){h.r=(h.r+2)&3;x=h.x;z=h.z}else if(!ok){h.wob=1;this.snd.play('no',{gain:.7});this.inp.rumble(.3,.5,160);this.ui.flash('no_full');return}else h.r=r;h.px=x;h.x+=(x-h.x);h.z+=(z-h.z);h.per=this.perim(p,this.pos.x,this.pos.z);this.snd.play('whoosh',{gain:.4,rate:this.massOf(p)>1.2?.8:1});this.snd.play('creak2',{gain:.18});this.inp.rumble(.15,.3,70);this.hintDone('turn')}
-  put(){const h=this.carry,p=h.p;if(h.why){h.wob=1;this.snd.play('no',{gain:.8});this.inp.rumble(.35,.6,170);this.refused(p,h.why);return}
+  put(){const h=this.carry,p=h.p;if(h.why){h.wob=1;this.snd.play('no',{gain:.8});this.inp.rumble(.35,.6,170);this.fun?.refused(p);this.refused(p,h.why);return}
     const l=h.land;p.held=false;p.x=l.x;p.z=l.z;p.r=h.r;p.up=h.up;p.drop={t:0,x:h.x+(h.ox||0),z:h.z+(h.oz||0),yaw:h.yaw,air:h.air,u:h.u,d:h.up?.44:.17,n:0};this.carry=null;this.lx=this.ly=this.lz=undefined;this.chalk.ta=0;this.vel.set(0,0,0);p.lift?.rotation.set(0,0,0);this.byteRest=.5;this.ladder?.(p);p.cast(this.castRest);
     if(p.up&&this.R.twins)for(const q of this.all)if(q!==p&&!q.held&&this.R.twins(p,p.x,p.z,p.r,q)&&(q.x!==p.x||q.z!==p.z)){const x0=q.x,z0=q.z;q.x=p.x;q.z=p.z;this.run((function*(g){let t=0;while(t<.26){t+=g.dt;const k=ease(t/.26);if(q.held)return;q.g.position.set(x0+(p.x-x0)*k,0,z0+(p.z-z0)*k);yield 0}})(this))}
    
@@ -135,7 +136,7 @@ export class Stage{
       if(k>=1){p.drop=null;p.yaw=ty;p.g.position.set(p.x,0,p.z);p.g.rotation.set(0,ty,0);if(p.lift)p.pose(hi?1:0,0,1);if(p.kind==='bed')p.sqV=hi?1.1:2.4;this.landed(p,d)}}}
   landed(p){const S=this.snd,[a,b]=this.R.half(p),big=this.weight(p);S.play(big>.9?'thudL':'thudM',{gain:.85*Math.min(1,big),rate:big>1.2?.88:p.up?1.08:1});S.play('wood'+(1+Math.random()*3|0),{gain:.5});if(p.kind==='bed')S.play('squish',{gain:.35});if(p.kind==='desk')S.play('wood2',{gain:.4,t:S.c?.currentTime+.05,rate:1.4});this.inp.rumble(.95*big,.5,150);this.cam.sh=Math.max(this.cam.sh,.55*big);this.bits.dust(p.x,p.z,a,b,14,.04,1);
     for(const q of this.all)if(q!==p&&q.kind==='bed'&&!q.held&&!q.drop&&Math.hypot(q.x-p.x,q.z-p.z)<1.3)q.sqV=(q.sqV||0)+.55;for(const d of this.boys)if(d.st==='sit')d.start=.22;
-    this.settled(p);this.judge(p)}
+    this.settled(p);this.fun?.landed(p);this.judge(p)}
   handStep(dt){const h=this.hand,p=h.p,I=this.inp;h.k=Math.min(1,h.k+dt*3.2);const f=new V3(Math.sin(this.face),0,Math.cos(this.face)),e=ease(h.k),rug=p.kind==='rug';
     if(I.hit('turn')||I.hit('turnL'))this.turn(I.hit('turn')?-1:1);const at=new V3(this.pos.x+f.x*(rug?.25:.235),this.y+(rug?.80:.52),this.pos.z+f.z*(rug?.25:.235));
     p.g.position.lerpVectors(h.from,at,e);p.g.position.y=h.from.y+(at.y-h.from.y)*back(h.k,1.2)+Math.sin(this.lina.ph*2||0)*.012*this.lina.amp;if(rug){p.roll=h.roll0*(1-ease(h.k*1.3));p.m.position.z=.80*(1-p.roll)+(0);p.m.position.y=-.05*(1-p.roll);p.pose();p.g.rotation.set(0,h.yaw0+angle(h.yaw0,this.face)*e,0)}else p.g.rotation.set(0,this.face,0);
@@ -148,7 +149,7 @@ export class Stage{
   judge(placed){
     const J=this.J=this.R.judge(this.all,this),was=this.ok;this.ok={...J.ok};let gained=[],lost=[];
     for(const k in J.ok){const c=this.band[k];if(c)this.snd.part[c]=J.ok[k]?1:0;if(J.ok[k]&&!was[k])gained.push(k);if(!J.ok[k]&&was[k])lost.push(k)}this.ui.wishes(J);
-    if(gained.length){this.snd.play('wish',{gain:.55});this.inp.rumble(.2,.7,260);gained.forEach((k,i)=>this.run((function*(g){yield .12+i*.35;g.joy(k)})(this)));this.hintT=0}
+    if(gained.length){this.snd.play('wish',{gain:.55});this.inp.rumble(.2,.7,260);gained.forEach((k,i)=>this.run((function*(g){yield .12+i*.35;g.joy(k);g.fun?.joy(k)})(this)));this.hintT=0}
     else if(lost.length&&placed!==undefined)this.snd.play('unwish',{gain:.35});
     this.judged(J,was,placed);
     if(placed&&J.n===5&&!this.allDone){this.allDone=1;this.run((function*(g){yield 1.6;g.snd.play('byyay',{gain:.5});g.byte.happy=1;yield 2.5;g.byte.happy=0})(this))}
@@ -157,12 +158,12 @@ export class Stage{
   // what the thumb asks, without its twitches
   thumb(dt){const m=this.stick(),w=this.want||(this.want={x:0,z:0}),l=Math.hypot(m.x,m.z),k=1-Math.exp(-(l>.05?28:34)*dt);w.x+=(m.x-w.x)*k;w.z+=(m.z-w.z)*k;if(l<.05&&Math.hypot(w.x,w.z)<.02)w.x=w.z=0;return w}
   walkStep(dt){if(this.hopT){const h=this.hopT;h.t+=dt;const k=clamp(h.t/h.d,0,1),e=ease(k);this.pos.x=h.x0+(h.x-h.x0)*e;this.pos.z=h.z0+(h.z-h.z0)*e;this.y=Math.sin(k*PI)*.42*Math.min(1.6,h.d*2.4);this.vy=.1;this.vel.set(0,0,0);if(k>=1){this.hopT=null;this.y=this.vy=0;this.land=.8;this.snd.play('thudS',{gain:.35});this.bits.dust(this.pos.x,this.pos.z,.1,.1,5,.03,.6)}return}
-    if(this.pos.z<this.A.d-.05)this.zone='room';else if(this.pos.z>this.A.h0+.05)this.zone='hall';const m=this.thumb(dt),run=this.hand?1.55:2.15,[gy,bed]=this.ground(this.pos.x,this.pos.z),cr=this.under(this.pos.x,this.pos.z),vm=run*(gy>.1?.72:1)*(cr?.6:1);this.vel.x+=(m.x*vm-this.vel.x)*(1-Math.exp(-13*dt));this.vel.z+=(m.z*vm-this.vel.z)*(1-Math.exp(-13*dt));const ox=this.pos.x,oz=this.pos.z;
+    if(this.pos.z<this.A.d-.05)this.zone='room';else if(this.pos.z>this.A.h0+.05)this.zone='hall';const m=this.thumb(dt),run=this.hand?1.85:2.5,[gy,bed]=this.ground(this.pos.x,this.pos.z),cr=this.under(this.pos.x,this.pos.z),vm=run*(gy>.1?.72:1)*(cr?.6:1);this.vel.x+=(m.x*vm-this.vel.x)*(1-Math.exp(-13*dt));this.vel.z+=(m.z*vm-this.vel.z)*(1-Math.exp(-13*dt));const ox=this.pos.x,oz=this.pos.z;
     this.pos.x+=this.vel.x*dt;this.pos.z+=this.vel.z*dt;const S=[...this.stat,...this.fixed,...this.leaf(),...this.solids().filter(b=>b.p!==this.hand?.p)];this.push(this.pos,this.girth||.165,S);this.escape(S);const sp=Math.hypot(this.vel.x,this.vel.z);{const q=this.stick();if(Math.hypot(q.x,q.z)>.08)this.aim=Math.atan2(q.x,q.z);else if(this.hand){this.aim=null;if(this.fs)this.fs.a_=0}}if(this.aim!=null){if(Math.hypot(m.x,m.z)<.08&&Math.abs(angle(this.face,this.aim))<.02)this.aim=null;else this.swing(this.aim,dt,.085)}
     if(sp>.1){const rx=(this.pos.x-ox)/dt,rz=(this.pos.z-oz)/dt,k=clamp(Math.hypot(rx,rz)/sp,0,1);this.vel.x=this.vel.x*.3+rx*.7;this.vel.z=this.vel.z*.3+rz*.7}
     // up on a mattress, and bouncing on it
     if(this.inp.hit('jump')&&this.y<=gy+.02&&!cr){this.vy=gy>.1?3.35:2.75;this.snd.play('whoosh',{gain:.25,rate:1.3});if(bed){bed.sqV=-1.2;this.snd.play('squish',{gain:.4})}}
-    if(this.y>gy+.001||this.vy>0){this.vy-=10.5*dt;this.y+=this.vy*dt;if(this.y<=gy&&this.vy<0){const v=-this.vy;this.y=gy;this.vy=0;this.land=Math.min(1,v/3);if(v>1){if(bed){bed.sqV=(bed.sqV||0)+v*.95;this.snd.play('squish',{gain:.25+.12*v});this.inp.rumble(.2,.3,60);if(this.inp.held.has('jump'))this.vy=Math.min(3.9,v*1.02)}else{this.snd.play('thudS',{gain:.35});this.bits.dust(this.pos.x,this.pos.z,.1,.1,5,.03,.6)}}}}
+    if(this.y>gy+.001||this.vy>0){this.vy-=10.5*dt;this.y+=this.vy*dt;if(this.y<=gy&&this.vy<0){const v=-this.vy;this.y=gy;this.vy=0;this.land=Math.min(1,v/3);if(v>1){if(bed){this.fun?.bounced(bed,v);bed.sqV=(bed.sqV||0)+v*.95;this.snd.play('squish',{gain:.25+.12*v});this.inp.rumble(.2,.3,60);if(this.inp.held.has('jump'))this.vy=Math.min(3.9,v*1.02)}else{this.snd.play('thudS',{gain:.35});this.bits.dust(this.pos.x,this.pos.z,.1,.1,5,.03,.6)}}}}
     else if(this.y<gy){if(gy-this.y>.25&&this.vy<=0&&this.y<.01){this.vy=2.95;this.snd.play('soft1',{gain:.4})}else if(this.vy<=0){this.y=gy}}
     this.cr=damp(this.cr||0,cr,10,dt)}
   open(x,z,S,r=.15){const A=this.A;if(x<r||x>A.w-r||z<r||z>A.h1-r||(z>A.d-r&&z<A.h0+r&&(x<A.dx0+r||x>A.dx1-r)))return false;for(const b of S){const dx=x-clamp(x,b.x0,b.x1),dz=z-clamp(z,b.z0,b.z1);if(dx*dx+dz*dz<r*r*.92)return false}return true}
@@ -178,7 +179,7 @@ export class Stage{
     else{const st=A.stand(L,vx,vz,dt,t,{crouch:this.cr||0,low:this.land*.10});this.foot(st);L.mood.smile=.55;L.mood.ang=0;L.mood.squint=0;L.mood.open=0;L.mood.brow=0;if(this.y>.02&&this.vy!==0){p.fL.y+=.05;p.fR.y+=.09;p.fR.z-=.06;p.hL.y+=.16;p.hR.y+=.16;p.hL.x+=.06;p.hR.x-=.06;L.mood.open=.5;L.mood.smile=1}
       if(H){const e=ease(H.k),rug=H.p.kind==='rug';if(rug){p.hL.set(.235*k,.735*k,.22);p.hR.set(-.235*k,.735*k,.22);p.hrL.set(-1.2,0,0);p.hrR.copy(p.hrL);p.spine.x-=.10}else{p.hL.set(.095*k,.60*k,.225);p.hR.set(-.095*k,.72*k,.215);p.hrL.set(-1.0,.3,.2);p.hrR.copy(p.hrL);p.spine.x-=.05}p.el=.3;look=new V3(H.land?.x??0,.1,H.land?.z??0)}
       else look=this.lookFor||(this.sel?new V3(this.sel.x,.5,this.sel.z):this.boys[(t/6|0)%this.boys.length].g.position.clone().setY(.85))}
-    if(!this.linaPose){A.lookAt(L,look,dt,this.carry?.7:.8)}L.g.updateMatrixWorld(true);L.pose(dt);this.byteBody(dt);this.boys.forEach(d=>this.boy(d,dt));this.toys(dt)}
+    if(!this.linaPose){A.lookAt(L,look,dt,this.carry?.7:.8)}this.fun?.body(L,dt);L.g.updateMatrixWorld(true);L.pose(dt);this.byteBody(dt);this.boys.forEach(d=>this.boy(d,dt));this.toys(dt)}
   byteBody(dt){const B=this.byte,t=this.time,h=this.carry;let tx,ty,tz,yaw,k=7;this.byteRest=Math.max(0,(this.byteRest||0)-dt);B.sad=0;B.wide=1;B.shut=false;
     if(this.bytePose){this.bytePose(B,dt,t)}
     else if(h?.byte){const q=h.byte,e=ease(h.t/.35);tx=q.x;tz=q.z;ty=q.y-.20*B.size-.02;yaw=q.yaw;k=h.t<.3?10:24;B.pos.x=damp(B.pos.x,tx,k,dt);B.pos.y=damp(B.pos.y,ty,k,dt);B.pos.z=damp(B.pos.z,tz,k,dt);B.yaw+=angle(B.yaw,yaw)*(1-Math.exp(-12*dt));const r=.30;B.hand(0,.19,.20+.1*e,r);B.hand(1,-.19,.20+.1*e,r);B.look.set(-.05,0,0);B.happy=0;B.sad=h.why?.0:0;B.wide=h.wob>.3?1.2:.94;B.tilt=clamp(h.vx*.05,-.1,.1)}
@@ -198,9 +199,9 @@ export class Stage{
           if(s){const k=this.sizeOf(s,s.up);this.chalk.set(s.x,.014,s.z,s.r*PI/2,k.w/2+.03,k.d/2+.03,{dash:1,a:.85});if(this.inp.hit('act')){if(s.use)this.use(s);else this.grab(s);if(this.carry)this.carryStep(dt)}else if(s.key2&&this.inp.hit('lift'))this.key2(s);else if(this.canSwap&&this.inp.hit('lift')){this.swapTo=this.swapTo?0:1;this.snd.play('move',{gain:.4})}}else this.chalk.ta=0}
       if(this.inp.hit('call'))this.ui.confirmCall?.();this.day=Math.min(1,this.day+dt/this.len);if(this.day>=1){if(!this.carry&&!this.hand)this.finish(true);else if((this.lateT=(this.lateT||0)+dt)>7){this.lateT=0;this.giveBack()}}this.hints(dt)}
     for(const p of[...this.all,...this.uses]){const hi=p===this.sel&&play&&!this.carry?.22+.08*Math.sin(this.time*5):0;if(p.hi!==hi){p.hi=hi;for(const q of p.parts)q.u.uHi.value=hi}}
-    this.drops(dt);this.extra(dt,play);
+    this.drops(dt);this.extra(dt,play);this.fun?.update(dt,play);
     this.bodies(dt);this.bits.update(dt);this.birdsStep();this.chalk.update(dt,this.time);day(this.day);this.lights(dt);this.camera(dt);this.W.update(dt,this.V.cam,this.day);this.glow(dt);this.snd.seq();this.snd.air(this.day,dt);this.ui.frame(this)}
-  begin(){this.co=[];this.aim=null;this.want=null;this.mode='play';this.shot=null;this.allDone=0;this.hd={};this.hintT=0;this.cam.az2=this.eye.az;this.cam.el2=this.eye.el;this.cam.zoom=1;this.J=this.R.judge(this.all,this);this.ui.wishes(this.J,true);this.ui.hud(true);this.t0=this.time;this.fresh()}
+  begin(){this.co=[];this.aim=null;this.want=null;this.mode='play';this.shot=null;this.allDone=0;this.hd={};this.hintT=0;this.cam.az2=this.eye.az;this.cam.el2=this.eye.el;this.cam.zoom=1;this.J=this.R.judge(this.all,this);this.ui.wishes(this.J,true);this.ui.hud(true);this.t0=this.time;this.fun?.reset();this.fresh()}
   path(d,to){const W=this.J.W,N=this.R.N,g=W.g,cell=p=>clamp(Math.round(p.z*10),1,N-2)*N+clamp(Math.round(p.x*10),1,N-2),p=d.g.position,N2=W.n2||N,hall=p.z>this.A.d+.06,from=hall?this.door.in:{x:p.x,z:p.z},D=new Int16Array(N*N).fill(-1);
     let s=cell(to);if(g[s]){let b=9e9,m=s;for(let k=0;k<N*N;k++)if(!g[k]&&W.d[k]>=0){const e=Math.hypot((k%N)*.1-to.x,(k/N|0)*.1-to.z);if(e<b){b=e;m=k}}s=m}D[s]=0;const q=[s];for(let h=0;h<q.length;h++){const k=q[h];for(const a of[1,-1,N,-N]){const m=k+a;if(m<0||m>=N*N||g[m]||D[m]>=0)continue;D[m]=D[k]+1;q.push(m)}}
     let k=cell(from);if(D[k]<0){let b=9e9,m=-1;for(let i=0;i<N*N;i++)if(D[i]>=0){const e=Math.hypot((i%N)*.1-from.x,(i/N|0)*.1-from.z);if(e<b){b=e;m=i}}k=m<0?s:m}const o=[];for(let n=0;D[k]>0&&n<400;n++){let m=k;for(const a of[1,-1,N,-N,N+1,N-1,-N+1,-N-1]){const c=k+a;if(c>=0&&c<N*N&&D[c]>=0&&D[c]<D[m])m=c}if(m===k)break;k=m;o.push({x:(k%N)*.1,z:(k/N|0)*.1})}
@@ -208,5 +209,5 @@ export class Stage{
   *go(d,to,sp=1.7){const pts=this.path(d,to);let p=d.g.position,i=0;d.v=0;const g=this;let arrived=false;d.act=(d,dt,t)=>{if(i<pts.length){const q=pts[i],dx=q.x-p.x,dz=q.z-p.z,l=Math.hypot(dx,dz);if(l<(i===pts.length-1?.04:.16)){i++;if(i>=pts.length)arrived=true}else{d.v=damp(d.v,i===pts.length-1&&l<.35?.8:sp,6,dt);const s=Math.min(l,d.v*dt);p.x+=dx/l*s;p.z+=dz/l*s;d.g.rotation.y+=angle(d.g.rotation.y,Math.atan2(dx,dz))*(1-Math.exp(-11*dt))}}else d.v=damp(d.v,0,10,dt);const st=A.stand(d,0,d.v,dt,t);if(st)g.snd.play('bare',{gain:.22,vary:.3});d.p.hip.y+=0;p.y=damp(p.y,0,14,dt);d.mood.smile=1;d.mood.open=.35;A.lookAt(d,new V3(to.x,.7,to.z),dt,.5)};yield()=>arrived}
   *hop(d,to,yaw,h=.35,T_=.42,end){const a=d.g.position.clone(),y0=d.g.rotation.y;let t=0,done=false;d.act=(d,dt,tt)=>{t+=dt;const u=clamp(t/T_,0,1);d.g.position.lerpVectors(a,to,ease(u));d.g.position.y=a.y+(to.y-a.y)*ease(u)+Math.sin(u*PI)*h;d.g.rotation.y=y0+angle(y0,yaw)*ease(u);A.stand(d,0,0,dt,tt);d.p.fL.y+=.10*Math.sin(u*PI);d.p.fR.y+=.16*Math.sin(u*PI);d.p.hL.y+=.3*Math.sin(u*PI);d.p.hR.y+=.3*Math.sin(u*PI);if(u>=1)done=true};yield()=>done;end?.()}
   finish(late){if(this.mode!=='play')return;if(this.carry){const h=this.carry;if(h.why){this.refused(h.p,h.why);return}this.put()}if(this.hand)return;this.mode='finale';this.sel=null;this.chalk.ta=0;this.ui.hud(false);this.light=1-this.day;const g=this;this.vel.set(0,0,0);this.run(this.ending(late))}
-  result(){const J=this.J,plan=J.plan,old=this.album[plan],top=this.album.best||0,score=J.n*1000+Math.round(Math.max(0,this.light)*1000)+Math.round(J.free*60)+Math.max(0,300-this.bumps*60)*(J.n>2?1:0);const r={n:J.n,ok:J.ok,plan,light:Math.max(0,this.light)*this.len/60,bumps:this.bumps,free:J.free,score,img:this.photo,newIdea:J.n>=4&&!old,newBest:score>top,best:Math.max(score,top)};if(J.n>=4&&(!old||score>=old.score))this.album[plan]={score,img:this.photo,n:J.n};this.album.best=r.best;this.saveAlbum();this.mode='result';this.ui.result(r)}
+  result(){const J=this.J,plan=J.plan,old=this.album[plan],top=this.album.best||0,score=J.n*1000+Math.round(Math.max(0,this.light)*1000)+Math.round(J.free*60)+Math.max(0,300-this.bumps*60)*(J.n>2?1:0);const r={n:J.n,ok:J.ok,plan,light:Math.max(0,this.light)*this.len/60,bumps:this.bumps,free:J.free,score,img:this.photo,newIdea:J.n>=4&&!old,newBest:score>top,best:Math.max(score,top)};if(J.n>=4&&(!old||score>=old.score))this.album[plan]={score,img:this.photo,n:J.n};this.album.best=r.best;if(this.fun)r.medals=this.fun.medals(r);this.saveAlbum();this.mode='result';this.ui.result(r)}
 }

@@ -17,6 +17,9 @@ const YEL=new V3(1.03,.86,.42),BLU=new V3(.52,.72,1.16);
 
 export class Roof extends Stage{
   static id='roof';static people=PEOPLE;static icon=ICON;static plan=PLAN;static ideas=IDEAS;static text=TEXT;static col=COL;
+  // what hangs, grows, glows and flies about here
+  dress(){return{
+    vines:[['vineT',-0.1,1.0,4.6,-PI/2,1.1],['vineJ',-0.1,1.0,6.5,-PI/2,1.1],['vineJ',1.2,1.0,7.55,PI,1.15],['vineT',3.2,1.0,7.55,0,1.15],['vineJ',5.2,1.0,7.55,PI,1.15]],perch:[[6.9,-.0,1.0],[7.4,0,2.0],[7.1,0,2.9],[7.8,0,1.4],[-1.2,-2,2.0],[5.8,.02,4.6],[5.2,.02,6.8]],noCat:['scr','kit'],noHide:['scr'],catFirst:'low',flock:[3.1,3.7,7.5,3.0],lit:g=>1}}
   setup({P,C,D},S){setSite(SITE);G.lampR.value=.30;
     Object.assign(this,{R,A:{w:6.2,wr:3.5,d:3.5,h0:3.62,h1:7.4,dx0:R.AX0,dx1:R.AX1},stat:STAT,fixed:[R.BATH,R.STAIR,R.BENCH,R.BOUG],len:10*60,store:'roof.album',eye:{x:2.75,zr:2.0,zh:4.2,d:13.4,dp:21.5,az:-.46,el:.86},door:{in:{x:1.55,z:3.2},way:[]},band:{hana:'oud',ali:'drum',sayed:'qan',mama:'box',byte:'riq'},castRest:5,girth:.16});
     this.W=new World(P,C);S.add(this.W.g);this.bits=new Bits(P,S,PEOPLE,COL);
@@ -25,7 +28,7 @@ export class Roof extends Stage{
     this.gh=[['mur',0],['mur',1],['sofa',1],['scr',1]].map(([id,n])=>{const c=new Chalk(S);c.u.col.value.copy(n?BLU:YEL);this.V.extra.push(c.g);return{id,n,c}});
     this.boys=WHO.map((k,i)=>{const d=new Doll(D,DOLL[k]);
       if(k==='hana'){const h=d.B.head,w=new V3;h.getWorldPosition(w);const v=this.veil=make(P.veil6,{side:T.DoubleSide,cast:0,defines:{FADE:1}});v.u.uFade.value=.94;v.position.set(d.rig.head[0]-w.x,d.rig.head[1]-w.y,d.rig.head[2]-w.z);v.scale.setScalar(d.rig.head[3]*1.10);h.add(v);v.visible=false}
-      d.add(S);d.i=i;d.off=i*1.7;d.st='sit';return d});
+      d.add(S);d.i=i;d.who=k;d.off=i*1.7;d.st='sit';return d});
     this.drum=make(P.tabla6,{cast:1});this.boyOf('sayed').g.add(this.drum);this.drum.visible=false;this.cake=make(P.cake6,{cast:1});S.add(this.cake);this.cake.visible=false;this.guests=[]}
   who={rwhat:'B',rlist:'B',rkit:'B',rbed:'B',rmum:'B',rroof:'B'};
   boyOf(k){return this.boys[WHO.indexOf(k)]}

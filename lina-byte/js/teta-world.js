@@ -30,7 +30,7 @@ export class World{
     on(add('fdoor',0,0,7.45,PI/2,{cast:0}),'hW');on(add('hpics5',3.799,0,7.85,-PI/2,{cast:0}),'hE');
     add('bench5',2.925,0,8.45,PI,{cast:0});
     // what came up the stairs with her
-    this.bags=[add('trunk5',3.53,0,7.58,-PI/2,{cast:0}),add('case5',2.02+.06,0,8.02,.35,{cast:0})];this.cat=add('cat5',3.55,.355,7.56,-1.9,{cast:0});
+    this.bags=[add('trunk5',3.53,0,7.58,-PI/2,{cast:0}),add('case5',2.02+.06,0,8.02,.35,{cast:0})];
     this.slip=add('slip5',2,0,1,0,{cast:0});this.slip.visible=false;this.feet=[add('slip1',0,0,0,0,{cast:0}),add('slip1',0,0,0,0,{cast:0})];for(const m of this.feet)m.visible=false;
     this.lump=make(P.lump5,{cast:0});this.lump.visible=false;g.add(this.lump);
     this.globe=new T.Group;this.globe.position.set(1.9,2.72,4.0);g.add(this.globe);this.shade=add('klamp',0,0,0,0,{cast:0},this.globe);

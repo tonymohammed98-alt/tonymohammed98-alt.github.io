@@ -14,13 +14,19 @@ const AIRS={bed:.11,ward:.07,desk:.11,steps:.08,mirror:.12},PACE={bed:1.5,ward:1
 
 export class Narrow extends Stage{
   static id='narrow';static people=PEOPLE;static icon=ICON;static plan=PLAN;static ideas=IDEAS;static text=TEXT;static col=COL;rise=1;
+  // what hangs, grows, glows and flies about here
+  dress(){return{
+    curtains:[['curtB',.28,2.27,.05,0,.72,'nN'],['curtB',1.22,2.27,.05,0,.72,'nN']],vines:[['vineT',.75,2.74,-.07,0,.9,'nN'],['vineT',-0.15,0.02,1.1,-PI/2,1.05],['vineJ',-0.15,0.02,3.1,-PI/2,1.05],['vineT',-0.15,0.02,5.4,-PI/2,1.05],['vineJ',1.6,0.02,6.87,PI,1.1]],
+    bulbs:[[1.455,2.52,.10,1.455,2.52,1.95,'nE'],[1.455,2.52,1.95,1.455,2.52,3.9,'nE']],
+    deco:[['rod',.75,2.275,.05,0,'nN'],['scarf',2.985,2.15,4.75,-PI/2,'mE',{cast:0}]],planes:[[1.05,2.25,1.3,.4],[.55,2.36,2.3,2.0]],
+    perch:[[.62,1.03,-.13,1],[.98,1.03,-.13,1]],noCat:['mirror'],noHide:['mirror','chair'],catFirst:'bed',flock:[.8,2.5,8,3.8],lit:g=>1,dark:g=>g.day<.92}}
   setup({P,C,D},S){setSite(SITE);G.wet.value=1;G.lampR.value=.45;
     Object.assign(this,{R,A:{w:3,wr:1.5,d:4,h0:4.12,h1:6.72,dx0:.36,dx1:1.16},stat:STAT,fixed:[SIT,WET,HOST,SHOES],len:7*60,store:'narrow.album',eye:{x:.95,zr:2.3,zh:3.75,d:10.2,dp:16.8,az:-.80,el:.78},door:{in:{x:.76,z:3.8},way:[{x:1.5,z:5.1},{x:.76,z:4.7},{x:.76,z:3.95}]},band:{omar:'oud',yassin:'qan',mazen:'drum',seif:'box',ziad:'riq'},castRest:7,girth:.15});
     this.W=new World(P,C);S.add(this.W.g);this.bits=new Bits(P,S,PEOPLE,COL);this.V.extra.push(this.W.rain.g,this.W.bow.m);
     for(const C_ of[Loft,Ward,Desk,Steps,Mirror,Chair]){const p=new C_(P);this.reg(p.kind,p)}this.V.extra.push(this.pc.mirror.glass);
     const hide=[this.chalk.g,this.W.c_far].filter(Boolean);this.V.pre=(r,cam,sc)=>this.pc.mirror.draw(r,cam,sc,hide);
     for(const[i,q]of R.SEATS.entries())this.W.seats[i].position.set(q.x+.02,0,q.z);
-    this.boys=WHO.map((k,i)=>{const d=new Doll(D,k,COL[k]).add(S);d.i=i;d.off=i*1.7;d.st=i?'sit':'host';return d});
+    this.boys=WHO.map((k,i)=>{const d=new Doll(D,k,COL[k]).add(S);d.i=i;d.who=k;d.off=i*1.7;d.st=i?'sit':'host';return d});
     this.legs=[0,1,2,3].map(()=>{const c=new Chalk(S);this.V.extra.push(c.g);return c});
     this.ball=make(P.ball);this.ball.cast=3;S.add(this.ball);
   }
